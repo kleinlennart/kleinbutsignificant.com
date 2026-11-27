@@ -7,8 +7,42 @@
     align-items: center;
     gap: 180px;
   }
-  .tile .clip {
-    height: 54%;
+  /* R package hex sticker: R-blue rim, white face, name at the bottom */
+  .hex {
+    --w: 520px;
+    width: var(--w);
+    height: calc(var(--w) * 1.1547);
+    filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.12)) drop-shadow(0 10px 20px rgb(0 0 0 / 0.06));
+  }
+  .hex > div,
+  .hex .face {
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .hex > div {
+    width: 100%;
+    height: 100%;
+    background: var(--cover-r-blue);
+    display: grid;
+    place-items: center;
+  }
+  .hex .face {
+    width: 90%;
+    height: 90%;
+    background: var(--cover-surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .hex .clip {
+    width: 42%;
+  }
+  .hex .name {
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--cover-r-blue);
+    letter-spacing: -0.01em;
   }
   .text {
     display: flex;
@@ -20,6 +54,7 @@
   }
   /* What the add-in pastes: the copied data as R code */
   .code {
+    margin: 0;
     padding: 52px 64px;
     border-radius: 36px;
     background: var(--cover-surface);
@@ -27,10 +62,9 @@
     font-family: ui-monospace, 'SF Mono', Menlo, monospace;
     font-size: 54px;
     line-height: 1.5;
-    margin: 0;
   }
   .code b {
-    color: var(--cover-blue);
+    color: var(--cover-r-blue);
     font-weight: 600;
   }
   .code span {
@@ -38,23 +72,28 @@
   }
 </style>
 <div class="row">
-  <div class="tile">
-    <svg
-      class="clip"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="var(--cover-ink)"
-      stroke-width="1.8"
-      stroke-linejoin="round"
-      stroke-linecap="round"
-    >
-      <rect x="5" y="4" width="14" height="17" rx="2" />
-      <rect x="9" y="2.5" width="6" height="3" rx="1" fill="var(--cover-surface)" />
-      <path d="M9 11h6M9 14.5h4" stroke="var(--cover-blue)" stroke-width="2.2" />
-    </svg>
+  <div class="hex">
+    <div>
+      <div class="face">
+        <svg
+          class="clip"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="var(--cover-ink)"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <rect x="5" y="4" width="14" height="17" rx="2" />
+          <rect x="9" y="2.5" width="6" height="3" rx="1" fill="var(--cover-surface)" />
+          <path d="M9 11h6M9 14.5h4" stroke="var(--cover-r-blue)" stroke-width="2.2" />
+        </svg>
+        <div class="name">cput</div>
+      </div>
+    </div>
   </div>
   <div class="text">
-    <h1 class="title">cput <span class="version">0.1.0</span></h1>
+    <h1 class="title"><span>{</span>cput<span>}</span> <span class="version">0.1.0</span></h1>
     <pre class="code"><b>structure</b>(<b>list</b>(
   country = <b>c</b>(<span>"Kenya"</span>, <span>"Peru"</span>),
   year = <b>c</b>(2023, 2024)

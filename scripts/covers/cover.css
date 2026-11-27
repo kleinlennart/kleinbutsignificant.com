@@ -32,6 +32,8 @@
   /* Brand colours, only for covers of that brand's projects. */
   --cover-un-blue: #009edb;
   --cover-crafd-yellow: #f1b434;
+  /* R logo blue, for R package covers (hex sticker border, code highlights). */
+  --cover-r-blue: #276dc3;
 }
 
 html,
