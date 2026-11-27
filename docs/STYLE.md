@@ -3,6 +3,13 @@
 ## Writing
 
 - use Oxford comma
+- R packages and functions follow the tidyverse style guide (§7.5–7.8): package names in plain lowercase, no code font; functions as `fn()` in code font.
+- Link each R function to its help page on first mention in a post. Get the URL from downlit rather than guessing it, since many functions live on a page named after another one (`read_csv()` is on readr's `read_delim` page):
+  ```sh
+  Rscript -e 'downlit::autolink_url("readr::read_csv()")'
+  # https://readr.tidyverse.org/reference/read_delim.html
+  ```
+  Then write `` [`read_csv()`](https://readr.tidyverse.org/reference/read_delim.html) ``. Code blocks in slide decks get this automatically with `code-link: true`.
 
 ## Project covers
 

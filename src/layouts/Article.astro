@@ -88,7 +88,10 @@ const { title, description, kicker, draft, source, page, image } = Astro.props;
     margin-bottom: var(--space-5);
   }
   .post-title {
-    font-size: var(--step-4);
+    /* smaller than --step-4 (4rem): long titles stay at two even lines */
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    line-height: 1.05;
+    text-wrap: balance;
     margin: 0;
     letter-spacing: -0.025em;
   }

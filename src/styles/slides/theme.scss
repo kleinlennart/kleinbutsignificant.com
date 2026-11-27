@@ -1,0 +1,64 @@
+// Shared theme for slide decks in writing posts (content/writing/<slug>/slides.qmd).
+// Quarto compiles it on its own, so the values from tokens.css are repeated here as Sass:
+// keep the two in sync. Decks use it with  theme: [default, ../../../src/styles/slides/theme.scss]
+// and embed-resources: true, so the fonts below end up inside the one HTML file.
+
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+$body-bg: #ffffff;
+$body-color: #111111;
+$link-color: #111111;
+$text-muted: #6b6b6b;
+
+$presentation-font-size-root: 34px;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-color: #111111;
+$presentation-heading-font-weight: 600;
+$presentation-h2-font-size: 1.4em;
+
+$code-block-bg: #f5f5f3;
+$code-block-border-color: #e2e2e2;
+$code-block-font-size: 0.75em;
+
+/*-- scss:rules --*/
+// The url is resolved from the compiled CSS, content/writing/<slug>/slides_files/libs/revealjs/dist/theme/,
+// so it climbs 8 levels to the repo root. It works for any deck at content/writing/<slug>/.
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  src: url("../../../../../../../../src/styles/slides/fonts/source-sans-3-latin-wght-normal.woff2")
+    format("woff2");
+}
+
+.reveal a {
+  text-decoration: underline;
+  text-decoration-color: #c4c4c4;
+  text-underline-offset: 0.15em;
+}
+.reveal a:hover {
+  text-decoration-color: currentColor;
+}
+
+.reveal .footer {
+  color: $text-muted;
+}
+
+// side notes next to code: smaller, with room between the points
+.reveal .note {
+  font-size: 0.85em;
+  padding-top: 0.8em;
+}
+.reveal .note li {
+  margin-bottom: 0.6em;
+}
+
+// show code and output in full: reveal caps code boxes at 400px and scrolls the rest
+.reveal pre code {
+  max-height: none;
+}
+.reveal .cell-output {
+  margin-bottom: 0.6em;
+}

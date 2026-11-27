@@ -99,7 +99,7 @@ Format: essay, ~1500 words.
 - Use bullets, not paragraphs. Quote the owner's phrases verbatim. Agent ideas the owner accepted go in as short neutral bullets.
 - Anything unsettled or skipped becomes a `TODO:` bullet in the section where it belongs. An unripe idea still gets a draft; it just has more TODOs.
 - Wikilinks and `[@key]` citations only where they came up in the grill. Use only keys that are in `content/references.json`; otherwise write `TODO: cite <what>`.
-- Name packages, libraries and functions the way their language's community does. For R, follow the tidyverse style guide (§7.8): package names in plain lowercase without code font, functions as `fn()`. Put the rule in the comment block so the owner keeps to it while writing.
+- Name packages, libraries and functions the way their language's community does. For R, follow the tidyverse style guide (§7.8): package names in plain lowercase without code font, functions as `fn()`. Put the rule in the comment block so the owner keeps to it while writing. The writing rules, including how to link R functions to their help pages with `downlit::autolink_url()`, are in `docs/STYLE.md`.
 
 **Revived draft.** Put the comment block at the top of the body, or extend it if one is already there. Add new outline sections and bullets around the existing text, never inside or instead of it.
 

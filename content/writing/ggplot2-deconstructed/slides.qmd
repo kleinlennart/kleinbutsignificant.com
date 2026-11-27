@@ -1,0 +1,495 @@
+---
+pagetitle: "A ggplot2 chart, deconstructed layer by layer"
+# Read, clean, model, plot. The plot slide is animated in the style of
+# Emil Hvitfeldt's ggplot2-deconstructed (github.com/EmilHvitfeldt/tidy-animations).
+# The animation code is in slides-anim.html.
+# Embedded in ggplot2-deconstructed.md; render with:
+#   uv run quarto render content/writing/ggplot2-deconstructed/slides.qmd
+format:
+  revealjs:
+    theme: [default, ../../../src/styles/slides/theme.scss]
+    embed-resources: true   # one file: fonts, images and scripts inside, for the iframe and for sharing
+    width: 1280
+    height: 720
+    slide-number: false
+    hash-type: number
+    code-overflow: wrap
+    code-line-numbers: false
+    code-link: true          # function names link to their help pages (downlit)
+    link-external-newwindow: true   # doc links open in a new tab, not inside the embedded deck
+    include-after-body:
+      - slides-anim.html   # not named slides.html: that name is the render output
+execute:
+  echo: false
+knitr:
+  opts_chunk:
+    comment: ""      # results print plainly, as in the Console
+    collapse: false  # each result appears below the code that produced it
+---
+
+```{r}
+#| include: false
+# the slide font, so the plot matches the slides
+fonts <- "../../../src/styles/slides/fonts"
+systemfonts::register_font(
+  name = "Source Sans Static",
+  plain = file.path(fonts, "SourceSans3-Regular.ttf"),
+  bold = file.path(fonts, "SourceSans3-Semibold.ttf")
+)
+```
+
+## 1. Read the data
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| echo: true
+#| message: false
+library(tidyverse)
+
+ess <- read_csv("data/ess.csv")
+
+glimpse(ess)
+```
+:::
+
+::: {.column width="45%" .note}
+- European Social Survey, round 11: one row per respondent, `r format(nrow(ess), big.mark = ",")` rows ([download](data/ess.csv))
+- `eduyrs`: years of education
+- `lrscale`: left-right self-placement, 0 = left, 10 = right
+- Both use 77, 88, 99 for missing answers
+:::
+::::
+
+## 2. Clean
+
+:::: {.columns}
+::: {.column width="58%"}
+```{r}
+#| echo: true
+ess <- ess |>
+  mutate(
+    # missing codes become NA
+    lrscale_clean = if_else(
+      lrscale %in% c(77, 88, 99), NA, lrscale
+    ),
+    # keep 4 to 24 years (the rest becomes NA)
+    edu = if_else(
+      between(eduyrs, 4, 24), eduyrs, NA
+    )
+  )
+
+# check: smallest and largest value
+range(ess$lrscale_clean, na.rm = TRUE)
+range(ess$edu, na.rm = TRUE)
+```
+:::
+
+::: {.column width="42%" .note}
+- Always check after cleaning: 0 to 10, and 4 to 24
+- Outside 4 to 24 years: `r round(100 * mean(ess$eduyrs < 4 | (ess$eduyrs > 24 & !ess$eduyrs %in% c(77, 88, 99))), 1)`% of respondents. Dropping them keeps the plot readable
+:::
+::::
+
+## 3. Model
+
+```{r}
+#| echo: true
+model <- lm(lrscale_clean ~ edu, data = ess)
+
+# coefficients with 95% confidence intervals
+parameters::model_parameters(model)
+```
+
+```{r}
+#| include: false
+# the plot in the listing, with every part switched on or off:
+# a part that is off is drawn transparent, so it still takes its space
+# and every card lines up exactly with the others
+card_plot <- function(on) {
+  col <- function(part, colour) {
+    if (part %in% on) colour else "transparent"
+  }
+  ess |>
+    ggplot(aes(x = edu, y = lrscale_clean)) +
+    stat_summary(
+      fun = mean,
+      geom = "point",
+      colour = col("points", "black")
+    ) +
+    geom_smooth(
+      method = "lm",
+      colour = col("line", "#3366FF"),
+      fill = col("line", "grey60")
+    ) +
+    scale_x_continuous(breaks = seq(4, 24, 4)) +
+    labs(
+      x = "Years of education",
+      y = "Left-right (0 = left, 10 = right)"
+    ) +
+    theme_minimal(
+      base_size = 21,
+      base_family = "Source Sans Static"
+    ) +
+    theme(
+      panel.grid = element_line(colour = col("grid", "grey92")),
+      axis.text.y = element_text(colour = col("y_text", "grey30")),
+      axis.text.x = element_text(colour = col("x_text", "grey30")),
+      axis.title = element_text(colour = col("titles", "black")),
+      # transparent card: ggplot2 4 gives theme_minimal() a white background
+      plot.background = element_rect(
+        fill = "transparent",
+        colour = NA
+      )
+    )
+}
+
+# check: geom_smooth(method = "lm") draws the model from step 3
+smooth <- suppressMessages(suppressWarnings(
+  ggplot_build(card_plot("line"))$data[[2]]
+))
+smooth_slope <- diff(range(smooth$y)) / diff(range(smooth$x))
+stopifnot(abs(smooth_slope - abs(coef(model)[["edu"]])) < 1e-9)
+
+# one card per block of code, in code order (bottom to top of the stack)
+cards <- list(
+  ggplot = "y_text",
+  stat_summary = "points",
+  geom_smooth = "line",
+  scale_x_continuous = "x_text",
+  labs = "titles",
+  theme_minimal = "grid"
+)
+
+# draw each card as a transparent PNG and keep it as a data URI
+card_uri <- function(on) {
+  f <- tempfile(fileext = ".png")
+  ragg::agg_png(
+    f,
+    width = 7,
+    height = 5.425,
+    units = "in",
+    res = 170,
+    background = "transparent"
+  )
+  suppressMessages(suppressWarnings(print(card_plot(on))))
+  dev.off()
+  knitr::image_uri(f)
+}
+card_images <- lapply(cards, card_uri)
+```
+
+## 4. Plot: how a ggplot is built {.ol-slide}
+
+:::::: {.columns}
+::::: {.column width="50%"}
+```{r}
+#| echo: true
+#| eval: false
+ess |>
+  ggplot(aes(x = edu, y = lrscale_clean)) +
+  stat_summary(fun = mean, geom = "point") +
+  geom_smooth(method = "lm") +
+  scale_x_continuous(breaks = seq(4, 24, 4)) +
+  labs(
+    x = "Years of education",
+    y = "Left-right (0 = left, 10 = right)"
+  ) +
+  theme_minimal(base_size = 21)
+```
+
+:::: {.ol-captions}
+::: {.ol-cap data-stage="0"}
+Each `+` adds one piece.
+:::
+::: {.ol-cap data-stage="1"}
+Lay the plot down…
+:::
+::: {.ol-cap data-stage="2"}
+…and pull it apart: one card per block of code.
+:::
+::: {.ol-cap data-stage="3"}
+`ess |> ggplot(aes(...))`: the data and the mapping, `edu` on x and `lrscale_clean` on y. This sets up the axes.
+:::
+::: {.ol-cap data-stage="4"}
+`stat_summary(fun = mean, geom = "point")`: one dot per year of education, the mean left-right position of everyone with that many years.
+:::
+::: {.ol-cap data-stage="5"}
+`geom_smooth(method = "lm")`: the regression line from step 3 (slope `r format(round(coef(model)[["edu"]], 3), nsmall = 3)`), fitted on all respondents, not on the dots. Grey band: its 95% confidence interval.
+:::
+::: {.ol-cap data-stage="6"}
+`scale_x_continuous()`: puts the x axis numbers at 4, 8, …, 24.
+:::
+::: {.ol-cap data-stage="7"}
+`labs()`: the axis titles.
+:::
+::: {.ol-cap data-stage="8"}
+`theme_minimal()`: the look. Here: no grey background, light grid lines, and text size 21.
+:::
+::: {.ol-cap data-stage="9"}
+Stack the cards again…
+:::
+::: {.ol-cap data-stage="10"}
+…and it is one plot.
+:::
+::::
+:::::
+
+::::: {.column width="50%"}
+```{=html}
+<div class="ol-stage-wrap"><div id="ol-stage"></div></div>
+```
+:::::
+::::::
+
+```{r}
+#| output: asis
+# hand the card images to the animation (slides-anim.html)
+cat(
+  "<script>window.OL_CARDS = ",
+  jsonlite::toJSON(
+    list(names = names(cards), images = unname(unlist(card_images))),
+    auto_unbox = TRUE
+  ),
+  "</script>",
+  sep = ""
+)
+```
+
+[]{.fragment .ol-frag}[]{.fragment .ol-frag}[]{.fragment .ol-frag}[]{.fragment .ol-frag}[]{.fragment .ol-frag}[]{.fragment .ol-frag}[]{.fragment .ol-frag}[]{.fragment .ol-frag}[]{.fragment .ol-frag}[]{.fragment .ol-frag}
+
+## 5. Make it publication ready {.pub-slide}
+
+```{r}
+#| include: false
+# the step 4 plot with the first `step` changes (0 = none, 6 = all)
+pub_plot <- function(step) {
+  means <- if (step >= 2) {
+    stat_summary(
+      fun.data = mean_se,
+      fun.args = list(mult = 1.96),
+      geom = "pointrange",
+      colour = "grey55"
+    )
+  } else {
+    stat_summary(
+      fun = mean,
+      geom = "point",
+      size = if (step >= 1) 2 else 1.5,
+      colour = if (step >= 1) "grey55" else "black"
+    )
+  }
+  p <- ess |>
+    ggplot(aes(x = edu, y = lrscale_clean)) +
+    means +
+    geom_smooth(
+      method = "lm",
+      colour = if (step >= 3) "black" else "#3366FF"
+    ) +
+    scale_x_continuous(breaks = seq(4, 24, 4)) +
+    labs(
+      x = "Years of education",
+      y = "Left-right (0 = left, 10 = right)"
+    ) +
+    theme_minimal(
+      base_size = 21,
+      base_family = if (step >= 6) "serif" else "Source Sans Static"
+    )
+  if (step >= 4) {
+    p <- p +
+      theme(
+        panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank()
+      )
+  }
+  if (step >= 5) {
+    p <- p +
+      geom_hline(yintercept = 0) +
+      scale_y_continuous(breaks = seq(0, 10, 2)) +
+      coord_cartesian(ylim = c(0, 10))
+  }
+  p
+}
+
+# respondents behind the mean at 24 years of education (for the CI caption)
+n_24 <- sum(ess$edu == 24 & !is.na(ess$lrscale_clean), na.rm = TRUE)
+
+# one image per step, as data URIs
+pub_uri <- function(step) {
+  f <- tempfile(fileext = ".png")
+  ragg::agg_png(f, width = 7, height = 5.425, units = "in", res = 170)
+  suppressMessages(suppressWarnings(print(pub_plot(step))))
+  dev.off()
+  knitr::image_uri(f)
+}
+pub_images <- lapply(0:6, pub_uri)
+```
+
+:::::: {.columns}
+::::: {.column width="50%"}
+```{r}
+#| echo: true
+#| eval: false
+ess |>
+  ggplot(aes(x = edu, y = lrscale_clean)) +
+  stat_summary(
+    fun.data = mean_se,
+    fun.args = list(mult = 1.96), # 95% CI
+    geom = "pointrange",
+    colour = "grey55"
+  ) +
+  geom_smooth(method = "lm", colour = "black") +
+  geom_hline(yintercept = 0) +
+  scale_x_continuous(breaks = seq(4, 24, 4)) +
+  scale_y_continuous(breaks = seq(0, 10, 2)) +
+  coord_cartesian(ylim = c(0, 10)) +
+  labs(
+    x = "Years of education",
+    y = "Left-right (0 = left, 10 = right)"
+  ) +
+  theme_minimal(
+    base_size = 21,
+    base_family = "serif" # optional: a Times-like font
+  ) +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank()
+  )
+```
+:::::
+
+::::: {.column width="50%"}
+:::: {.pub-captions}
+::: {.pub-cap data-stage="0"}
+We can make a couple of small fixes:
+:::
+::: {.pub-cap data-stage="1"}
+**1\.** Data in the background: grey dots
+:::
+::: {.pub-cap data-stage="2"}
+**2\.** Show how sure each mean is: a 95% confidence interval. At 24 years the mean rests on `r format(n_24, big.mark = ",")` people, in the middle on thousands.
+:::
+::: {.pub-cap data-stage="3"}
+**3\.** The result in front: a black line (prints in greyscale too)
+:::
+::: {.pub-cap data-stage="4"}
+**4\.** Less ink: only horizontal grid lines
+:::
+::: {.pub-cap data-stage="5"}
+**5\.** The whole 0 to 10 scale, with a baseline at 0: from 4 to 24 years, the line drops only `r format(round(20 * abs(coef(model)[["edu"]]), 1), nsmall = 1)` points. Significant, but small. `coord_cartesian()` zooms without dropping data.
+:::
+::: {.pub-cap data-stage="6"}
+No title inside the figure: in a journal, it goes in the caption.
+:::
+::: {.pub-cap data-stage="7"}
+**6\.** Optional: `base_family = "serif"` for a Times-like font, to match a paper in Times New Roman. Many journals want sans serif in figures: check their guidelines.
+:::
+::::
+
+```{=html}
+<div id="pub-stage"></div>
+```
+
+::: {.pub-figcap}
+**Figure 1.** Left-right self-placement by years of education. Dots: mean per year with 95% confidence interval. Line: OLS fit with 95% confidence interval (N = `r format(nobs(model), big.mark = ",")`). Data: European Social Survey, round 11.
+:::
+:::::
+::::::
+
+```{r}
+#| output: asis
+# hand the images to the animation (slides-anim.html)
+cat(
+  "<script>window.PUB_IMAGES = ",
+  jsonlite::toJSON(unlist(pub_images)),
+  "</script>",
+  sep = ""
+)
+```
+
+[]{.fragment .pub-frag}[]{.fragment .pub-frag}[]{.fragment .pub-frag}[]{.fragment .pub-frag}[]{.fragment .pub-frag}[]{.fragment .pub-frag}[]{.fragment .pub-frag}
+
+## 6. Export {.export-slide}
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| echo: true
+#| eval: false
+# the plot from step 5 in an object,
+# with print-size text (11 pt)
+p <- ess |>
+  ggplot(aes(x = edu, y = lrscale_clean)) +
+  # ... the other layers from step 5 ...
+  theme_minimal(base_size = 11)
+
+# for the paper: PDF (vector, sharp at any zoom),
+# with the fonts embedded
+ggsave(
+  "figure1.pdf",
+  p,
+  width = 16,
+  height = 11,
+  units = "cm",
+  device = cairo_pdf
+)
+
+# for Word or slides: PNG
+ggsave("figure1.png", p, width = 16, height = 11, units = "cm")
+```
+:::
+
+::: {.column width="45%" .note}
+- Save at the size it will be printed: one column is about 8 cm, a full page about 16 cm. Then 11 pt in R is 11 pt in the paper
+- PDF for the paper: lines and text stay sharp. `cairo_pdf` embeds the fonts, so it looks the same on every machine and printer
+- PNG (300 dpi by default) for Word and slides
+- Not the Export button of the Plots pane: the size depends on your window
+- Check the journal's guidelines: some ask for TIFF or EPS
+:::
+::::
+
+## Getting started {.start-slide}
+
+:::: {.columns}
+::: {.column width="40%"}
+**Install** (once per computer)
+
+```{r}
+#| echo: true
+#| eval: false
+install.packages("tidyverse")
+```
+
+**Load** (every session): ggplot2, dplyr, readr and more
+
+```{r}
+#| echo: true
+#| eval: false
+library(tidyverse)
+```
+
+::: {.credit}
+Animation style: [tidy-animations](https://github.com/EmilHvitfeldt/tidy-animations) by Emil Hvitfeldt
+:::
+:::
+
+::: {.column width="60%" .ol-links}
+**Learn more**
+
+- [ggplot2 website](https://ggplot2.tidyverse.org/): reference for every function, and [where to start learning](https://ggplot2.tidyverse.org/#learning-ggplot2)
+- [Cheat sheet: Data visualization with ggplot2](https://rstudio.github.io/cheatsheets/html/data-visualization.html)
+- *R for Data Science* (2e): [Data visualization](https://r4ds.hadley.nz/data-visualize) and [Communication](https://r4ds.hadley.nz/communication) (titles, labels, themes)
+- [*R Graphics Cookbook*, 2nd edition](https://r-graphics.org/) (Winston Chang): one recipe per plot problem
+- [*ggplot2: Elegant Graphics for Data Analysis*](https://ggplot2-book.org/) (3e): how ggplot2 works inside
+
+**Choose and check a chart** (Yan Holtz)
+
+- [From Data to Viz](https://www.data-to-viz.com/): which chart for which data
+- [R Graph Gallery](https://r-graph-gallery.com/): hundreds of ggplot2 examples with code
+- [Data to Viz caveats](https://www.data-to-viz.com/caveats.html): 61 common mistakes, one flashcard each, and [AI skills](https://www.data-to-viz.com/ai-skills.html) that check a chart against them
+
+**The theory**
+
+- [*The Grammar of Graphics*](https://link.springer.com/book/10.1007/0-387-28695-0) (Leland Wilkinson, 2005): the idea behind ggplot2's layers
+:::
+::::
