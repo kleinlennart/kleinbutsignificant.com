@@ -18,7 +18,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "lint": "oxlint",
+    "lint": "oxlint --ignore-pattern '.claude/**' --ignore-pattern '.agents/**'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "format:qmd": "node scripts/format-qmd.mjs",
