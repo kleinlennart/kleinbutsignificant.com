@@ -5,5 +5,5 @@ summary: Explore the UN programme budget, with the 2026 revised estimates compar
 years: "2025"
 url: https://programmebudget.info/
 cover: ./images/budget-explorer.jpg
-order: 1
+order: 5
 ---

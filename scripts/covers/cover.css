@@ -24,6 +24,11 @@
   --cover-muted: #8c8781;
   --cover-line: #dedbd6;
   --cover-font: 'Source Sans 3 Variable', system-ui, sans-serif;
+  /* Accents: one per cover, used sparingly (a mark, a picked option). Anki's answer buttons use all four. */
+  --cover-red: #e5484d;
+  --cover-orange: #f76b15;
+  --cover-green: #30a46c;
+  --cover-blue: #0090ff;
 }
 
 html,

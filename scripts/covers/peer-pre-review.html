@@ -1,0 +1,92 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="cover.css" />
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 180px;
+  }
+  .tile .doc {
+    height: 54%;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  .title {
+    margin-bottom: 36px;
+  }
+  /* The manuscript: lines of text, one flagged by a reviewer's margin note */
+  .page {
+    display: flex;
+    align-items: center;
+    gap: 72px;
+  }
+  .lines {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  /* The flagged line is underlined in red pen; the note card carries the same mark */
+  .flag {
+    align-self: flex-start;
+    padding-bottom: 20px;
+    margin-bottom: -20px;
+    background: linear-gradient(var(--cover-red), var(--cover-red)) left bottom / 100% 10px
+      no-repeat;
+  }
+  .note {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px 44px;
+    border-radius: 28px;
+    background: var(--cover-surface);
+    box-shadow: var(--cover-shadow);
+    border-left: 12px solid var(--cover-red);
+  }
+  .note .line i {
+    height: 28px;
+  }
+</style>
+<div class="row">
+  <div class="tile">
+    <svg
+      class="doc"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--cover-ink)"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <path d="M6 2.5h8.5L19 7v14.5H6z" />
+      <path d="M14.5 2.5V7H19" />
+      <path d="M9 11.5h7M9 18.5h4" />
+      <path d="M9 15h7" stroke="var(--cover-red)" stroke-width="2.2" />
+    </svg>
+  </div>
+  <div class="text">
+    <h1 class="title">peer-pre-review <span>skill</span></h1>
+    <div class="page">
+      <div class="lines">
+        <div class="line">
+          <i style="--w: 150"></i><i style="--w: 230"></i><i style="--w: 120"></i
+          ><i style="--w: 170"></i>
+        </div>
+        <div class="line flag">
+          <i style="--w: 200"></i><i style="--w: 140"></i><i style="--w: 230"></i>
+        </div>
+        <div class="line">
+          <i style="--w: 240"></i><i style="--w: 160"></i><i style="--w: 190"></i>
+        </div>
+      </div>
+      <div class="note">
+        <div class="line"><i style="--w: 150"></i><i style="--w: 90"></i></div>
+        <div class="line"><i style="--w: 110"></i><i style="--w: 130"></i></div>
+      </div>
+    </div>
+  </div>
+</div>

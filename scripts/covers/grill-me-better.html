@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="cover.css" />
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 180px;
+  }
+  .tile .q {
+    height: 52%;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .title {
+    margin-bottom: 44px;
+  }
+  /* A question dialog: options with radio dots, the first one picked (Recommended) */
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 28px 40px;
+    border-radius: 28px;
+    background: var(--cover-surface);
+    box-shadow: var(--cover-shadow);
+  }
+  .radio {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 6px solid var(--cover-line);
+    box-sizing: border-box;
+  }
+  .picked {
+    outline: 8px solid var(--cover-orange);
+  }
+  .picked .radio {
+    border: 14px solid var(--cover-orange);
+  }
+</style>
+<div class="row">
+  <div class="tile">
+    <svg
+      class="q"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--cover-orange)"
+      stroke-width="2.6"
+      stroke-linecap="round"
+    >
+      <path d="M8.5 8.5a3.5 3.5 0 1 1 5.2 3.06c-.97.54-1.7 1.4-1.7 2.5V15" />
+      <circle cx="12" cy="19.6" r="1.5" fill="var(--cover-orange)" stroke="none" />
+    </svg>
+  </div>
+  <div class="text">
+    <h1 class="title">grill-me-better <span>skill</span></h1>
+    <div class="option picked">
+      <span class="radio"></span>
+      <div class="line">
+        <i style="--w: 220"></i><i style="--w: 150"></i><i style="--w: 180"></i>
+      </div>
+    </div>
+    <div class="option">
+      <span class="radio"></span>
+      <div class="line"><i style="--w: 170"></i><i style="--w: 240"></i></div>
+    </div>
+    <div class="option">
+      <span class="radio"></span>
+      <div class="line">
+        <i style="--w: 260"></i><i style="--w: 120"></i><i style="--w: 140"></i>
+      </div>
+    </div>
+  </div>
+</div>

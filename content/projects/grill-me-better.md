@@ -1,0 +1,10 @@
+---
+title: grill-me-better
+group: Misc
+summary: An agent skill that interviews you about a plan in rounds of multiple-choice questions until every decision is settled.
+years: "2026"
+url: https://github.com/kleinlennart/grill-me-better
+repo: https://github.com/kleinlennart/grill-me-better
+order: 1
+cover: ./images/grill-me-better.png
+---

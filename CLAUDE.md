@@ -24,6 +24,7 @@ pnpm new           # new post from templates/ (md | r | python | mdx), draft, op
 pnpm render <slug> # render one computational post (= uv run quarto render content/writing/<slug>/<slug>.qmd)
 pnpm watch <slug>  # re-render it on every save (quarto preview --no-serve); with pnpm dev the page updates live
 pnpm cover <slug>  # render a made project cover: scripts/covers/<slug>.html → content/projects/images/<slug>.png (style: docs/STYLE.md)
+pnpm shot <slug> <url>  # screenshot a live site as a project cover: 2880×1800 JPG → content/projects/images/<slug>.jpg
 ./maintain.sh      # versions + dependency upgrades (pnpm, uv, rv) + check/build
 ```
 
@@ -38,7 +39,7 @@ pnpm cover <slug>  # render a made project cover: scripts/covers/<slug>.html →
 ## Content (`content/` is also an Obsidian vault)
 
 - `writing/<slug>/<slug>.md`: one folder per post. The folder name is the URL slug (`/writing/<slug>/`) and the note's file name, so Obsidian `[[wikilinks]]` resolve. Computational posts keep `<slug>.qmd` (or `.Rmd`) next to the rendered `<slug>.md` and `<slug>.markdown_strict_files/` (figures). Optional flags, both default `false`: `draft: true` (dev only) and `archive: true` (listed under Writing → Archive). For computational posts, set frontmatter in the `.qmd`/`.Rmd` too, or the next render overwrites it.
-- `projects/*.md` (files starting with `_` are templates and are not published), `art/*.md` + `art/images/`, `pages/*.md` (single pages; `pages/home.md` feeds the landing page, including the `portrait` headshot), and `attachments/` (Obsidian's paste target).
+- `projects/*.md` (files starting with `_` are templates and are not published; add or edit entries with the `repo-add-project` skill), `art/*.md` + `art/images/`, `pages/*.md` (single pages; `pages/home.md` feeds the landing page, including the `portrait` headshot), and `attachments/` (Obsidian's paste target).
 - Schemas are in [src/content.config.ts](src/content.config.ts) and use Zod from `astro/zod`. Unknown frontmatter keys are stripped rather than rejected.
 - `.qmd`/`.Rmd` are never loaded by Astro. Only `.md`/`.mdx` are.
 

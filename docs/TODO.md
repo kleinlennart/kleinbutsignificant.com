@@ -12,6 +12,12 @@
 - pick background material/vibe/color I like
 - make it interesting
 
+- better favicon
+- improve SEO
+- add friendly tracking?
+- avoid third party tracking?
+- skill for maintenance tasks
+
 
 
 Plot alt text is lost. Quarto's Markdown output turns #| fig-alt into data-fig-alt, so plots end up without real alt text. Existing posts have the same problem. It's a pipeline fix I can do separately.

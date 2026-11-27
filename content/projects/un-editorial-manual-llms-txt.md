@@ -5,6 +5,6 @@ summary: The UN Editorial Manual, made accessible to LLMs via the llms.txt stand
 years: "2026"
 url: https://github.com/kleinlennart/un-editorial-manual-llms-txt
 repo: https://github.com/kleinlennart/un-editorial-manual-llms-txt
-order: 5
+order: 9
 draft: true # the repo has only a README so far
 ---

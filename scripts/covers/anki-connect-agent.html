@@ -1,0 +1,87 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="cover.css" />
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 180px;
+  }
+  .tile .cards {
+    height: 52%;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  .title {
+    margin-bottom: 36px;
+  }
+  /* A flashcard: front and back, split by a rule */
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    width: 900px;
+    padding: 56px 64px;
+    border-radius: 36px;
+    background: var(--cover-surface);
+    box-shadow: var(--cover-shadow);
+  }
+  /* Anki's answer buttons under the card, in their usual colours */
+  .answers {
+    display: flex;
+    gap: 28px;
+    width: 1028px;
+  }
+  .answers b {
+    flex: 1;
+    padding: 26px 0;
+    border-radius: 24px;
+    background: var(--cover-surface);
+    box-shadow: var(--cover-shadow);
+    text-align: center;
+    font-size: 52px;
+    font-weight: 600;
+  }
+  .card hr {
+    width: 100%;
+    margin: 8px 0;
+    border: 0;
+    border-top: 6px solid var(--cover-blue);
+  }
+</style>
+<div class="row">
+  <div class="tile">
+    <svg
+      class="cards"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--cover-ink)"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+    >
+      <rect x="7" y="3" width="13" height="16" rx="2" />
+      <path d="M4 7v12a2 2 0 0 0 2 2h10" stroke-linecap="round" />
+      <path d="M10 11h7" stroke="var(--cover-blue)" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
+  </div>
+  <div class="text">
+    <h1 class="title">anki-connect <span>skill</span></h1>
+    <div class="card">
+      <div class="line">
+        <i style="--w: 230"></i><i style="--w: 150"></i><i style="--w: 190"></i>
+      </div>
+      <hr />
+      <div class="line"><i style="--w: 170"></i><i style="--w: 260"></i></div>
+      <div class="line">
+        <i style="--w: 210"></i><i style="--w: 120"></i><i style="--w: 160"></i>
+      </div>
+    </div>
+    <div class="answers">
+      <b style="color: var(--cover-red)">Again</b><b style="color: var(--cover-muted)">Hard</b
+      ><b style="color: var(--cover-green)">Good</b><b style="color: var(--cover-blue)">Easy</b>
+    </div>
+  </div>
+</div>
