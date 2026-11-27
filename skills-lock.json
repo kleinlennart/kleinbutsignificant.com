@@ -1,29 +1,77 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "alt-text": {
       "source": "posit-dev/skills",
       "sourceType": "github",
       "skillPath": "alt-text/SKILL.md",
-      "computedHash": "365666511811e75b8893de28116bb588e00d20a69988ee12cb643fbbd7ebc8cb"
+      "computedHash": "45e48e4a8bbc643f10edc066cf8a26b3f4213bdbec0bd22446a1ca2d269b421e"
     },
     "brand-yml": {
       "source": "posit-dev/skills",
       "sourceType": "github",
       "skillPath": "brand-yml/SKILL.md",
-      "computedHash": "947d07aae381c7d702e0abaa5bc9f589dd94ea43ec19cc36a4e40da85937186d"
+      "computedHash": "f55f0ac7d48d7a55d174f2f6e8bb44d3c880958f3c8fcae1b6f5815ffd46b125"
+    },
+    "d3": {
+      "source": "holtzy/dataviz-skills",
+      "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
+      "sourceType": "github",
+      "skillPath": "d3/SKILL.md",
+      "computedHash": "0e92cb3d9efcab5dc8d871f5e035ba289c0ba5092a8f31baedcb09968751bc30",
+      "installMode": "copy"
+    },
+    "ggplot2": {
+      "source": "holtzy/dataviz-skills",
+      "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
+      "sourceType": "github",
+      "skillPath": "ggplot2/SKILL.md",
+      "computedHash": "83bd4e978fae6220b72293594cd1e8f5929b9583e524957e0b9608a25383737b",
+      "installMode": "copy"
+    },
+    "inspiration": {
+      "source": "holtzy/dataviz-skills",
+      "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
+      "sourceType": "github",
+      "skillPath": "inspiration/SKILL.md",
+      "computedHash": "500ec7f659fdb95e9adee289e395328d478a07fee150400cfa1248b6e3b43b84",
+      "installMode": "copy"
+    },
+    "matplotlib": {
+      "source": "holtzy/dataviz-skills",
+      "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
+      "sourceType": "github",
+      "skillPath": "matplotlib/SKILL.md",
+      "computedHash": "3ea65d0597393368a190e8fe0bd9ac2984352bf72a3e6b3798ab7d2089a5437b",
+      "installMode": "copy"
+    },
+    "new-dataviz-project": {
+      "source": "holtzy/dataviz-skills",
+      "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
+      "sourceType": "github",
+      "skillPath": "new-dataviz-project/SKILL.md",
+      "computedHash": "8a97fda314789d864a5df51d6605ac25e0267ba9fd171f86e4448160675d192f",
+      "installMode": "copy"
     },
     "pr-create": {
       "source": "posit-dev/skills",
       "sourceType": "github",
       "skillPath": "github/pr-create/SKILL.md",
-      "computedHash": "dfc0568ee3338a204ceec3d9bd187c7638b6a5ae4605ec86fbe3ccbd32add7d4"
+      "computedHash": "322bd90c1a0b0fc03514dbfce65bc19a153c3569db0ea2757d63b5eb49ed8c37"
     },
     "quarto-authoring": {
       "source": "posit-dev/skills",
       "sourceType": "github",
       "skillPath": "quarto/quarto-authoring/SKILL.md",
-      "computedHash": "24ae1cc561222b945dea7b7b6a6be35f19e9238da8699251202c9715efb5d1cc"
+      "computedHash": "ea23ceb3855b942e139e654fca10d295655cccaba506b06a8950b3ebfb8de4e4"
+    },
+    "roast-my-chart": {
+      "source": "holtzy/dataviz-skills",
+      "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
+      "sourceType": "github",
+      "skillPath": "roast-my-chart/SKILL.md",
+      "computedHash": "d32b09453df6d219803636134775fd4d8174a34dd4f2c06bd26029a72464b101",
+      "installMode": "copy"
     }
   }
 }
