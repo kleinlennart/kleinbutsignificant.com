@@ -29,6 +29,9 @@
   --cover-orange: #f76b15;
   --cover-green: #30a46c;
   --cover-blue: #0090ff;
+  /* Brand colours, only for covers of that brand's projects. */
+  --cover-un-blue: #009edb;
+  --cover-crafd-yellow: #f1b434;
 }
 
 html,

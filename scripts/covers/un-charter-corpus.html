@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="cover.css" />
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 180px;
+  }
+  .tile .doc {
+    height: 54%;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  .title {
+    margin-bottom: 36px;
+  }
+  /* The six official UN languages, one text file each */
+  .langs {
+    display: flex;
+    gap: 28px;
+  }
+  .langs b {
+    padding: 22px 36px;
+    border-radius: 24px;
+    background: var(--cover-surface);
+    box-shadow: var(--cover-shadow);
+    font-size: 56px;
+    font-weight: 600;
+    color: var(--cover-muted);
+  }
+  .langs b.on {
+    color: var(--cover-surface);
+    background: var(--cover-un-blue);
+  }
+</style>
+<div class="row">
+  <div class="tile">
+    <svg
+      class="doc"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--cover-ink)"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <path d="M6 2.5h8.5L19 7v14.5H6z" />
+      <path d="M14.5 2.5V7H19" />
+      <path d="M9 11.5h7M9 15h7M9 18.5h4" stroke="var(--cover-un-blue)" />
+    </svg>
+  </div>
+  <div class="text">
+    <h1 class="title">UN Charter <span>corpus</span></h1>
+    <div class="langs"><b>ar</b><b>zh</b><b class="on">en</b><b>fr</b><b>ru</b><b>es</b></div>
+    <div class="line">
+      <i style="--w: 150"></i><i style="--w: 230"></i><i style="--w: 120"></i
+      ><i style="--w: 200"></i>
+    </div>
+    <div class="line"><i style="--w: 240"></i><i style="--w: 160"></i><i style="--w: 190"></i></div>
+  </div>
+</div>

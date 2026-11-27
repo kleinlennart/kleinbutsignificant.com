@@ -6,6 +6,6 @@ summary: An agent skill that writes a literature-checked expert review of an aca
 years: "2026"
 url: https://github.com/kleinlennart/peer-pre-review
 repo: https://github.com/kleinlennart/peer-pre-review
-order: 2
+order: 3
 cover: ./images/peer-pre-review.png
 ---

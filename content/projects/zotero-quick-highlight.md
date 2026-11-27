@@ -7,5 +7,5 @@ years: "2026"
 url: https://github.com/kleinlennart/zotero-quick-highlight
 repo: https://github.com/kleinlennart/zotero-quick-highlight
 cover: ./images/zotero-quick-highlight.png
-order: 4
+order: 5
 ---

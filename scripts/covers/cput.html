@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="cover.css" />
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 180px;
+  }
+  .tile .clip {
+    height: 54%;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  .title {
+    margin-bottom: 36px;
+  }
+  /* What the add-in pastes: the copied data as R code */
+  .code {
+    padding: 52px 64px;
+    border-radius: 36px;
+    background: var(--cover-surface);
+    box-shadow: var(--cover-shadow);
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 54px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .code b {
+    color: var(--cover-blue);
+    font-weight: 600;
+  }
+  .code span {
+    color: var(--cover-muted);
+  }
+</style>
+<div class="row">
+  <div class="tile">
+    <svg
+      class="clip"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--cover-ink)"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <rect x="9" y="2.5" width="6" height="3" rx="1" fill="var(--cover-surface)" />
+      <path d="M9 11h6M9 14.5h4" stroke="var(--cover-blue)" stroke-width="2.2" />
+    </svg>
+  </div>
+  <div class="text">
+    <h1 class="title">cput <span class="version">0.1.0</span></h1>
+    <pre class="code"><b>structure</b>(<b>list</b>(
+  country = <b>c</b>(<span>"Kenya"</span>, <span>"Peru"</span>),
+  year = <b>c</b>(2023, 2024)
+), class = <span>"data.frame"</span>)</pre>
+  </div>
+</div>

@@ -6,6 +6,6 @@ summary: An agent skill that creates, designs, and maintains Anki flashcards thr
 years: "2026"
 url: https://github.com/kleinlennart/anki-connect-agent
 repo: https://github.com/kleinlennart/anki-connect-agent
-order: 0
+order: 1
 cover: ./images/anki-connect-agent.png
 ---

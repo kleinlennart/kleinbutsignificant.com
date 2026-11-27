@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="cover.css" />
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 180px;
+  }
+  .tile .chart {
+    height: 52%;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .title {
+    margin-bottom: 36px;
+  }
+  /* An abstract dashboard: stat tiles over a bar chart, no real figures */
+  .stats {
+    display: flex;
+    gap: 36px;
+  }
+  .card {
+    padding: 44px 52px;
+    border-radius: 32px;
+    background: var(--cover-surface);
+    box-shadow: var(--cover-shadow);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .stat .big {
+    width: 200px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--cover-ink);
+  }
+  .stat .line i {
+    height: 28px;
+  }
+  .bars {
+    align-self: flex-start;
+    display: flex;
+    align-items: flex-end;
+    gap: 36px;
+    height: 300px;
+  }
+  .bars i {
+    width: 84px;
+    height: calc(var(--h) * 1%);
+    border-radius: 14px 14px 0 0;
+    background: var(--cover-line);
+  }
+  .bars i.on {
+    background: var(--cover-crafd-yellow);
+  }
+</style>
+<div class="row">
+  <div class="tile">
+    <svg
+      class="chart"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--cover-ink)"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    >
+      <path d="M4 20h16" />
+      <path d="M7 16v-4M12 16V7M17 16v-6" stroke="var(--cover-crafd-yellow)" stroke-width="2.6" />
+    </svg>
+  </div>
+  <div class="text">
+    <h1 class="title">Financial Dashboard <span>CRAF’d</span></h1>
+    <div class="stats">
+      <div class="card stat">
+        <div class="big"></div>
+        <div class="line"><i style="--w: 150"></i><i style="--w: 80"></i></div>
+      </div>
+      <div class="card stat">
+        <div class="big" style="width: 160px"></div>
+        <div class="line"><i style="--w: 110"></i><i style="--w: 120"></i></div>
+      </div>
+      <div class="card stat">
+        <div class="big" style="width: 230px"></div>
+        <div class="line"><i style="--w: 170"></i><i style="--w: 60"></i></div>
+      </div>
+    </div>
+    <div class="card bars">
+      <i style="--h: 45"></i><i style="--h: 70"></i><i class="on" style="--h: 100"></i
+      ><i style="--h: 60"></i><i style="--h: 85"></i><i style="--h: 35"></i><i style="--h: 55"></i
+      ><i class="on" style="--h: 90"></i><i style="--h: 50"></i>
+    </div>
+  </div>
+</div>

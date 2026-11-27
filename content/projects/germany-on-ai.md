@@ -5,6 +5,6 @@ summary: An open, sourced record of Germany's engagement on AI, from the Bundest
 years: "2026"
 url: https://kleinlennart.github.io/germany-on-ai/
 repo: https://github.com/kleinlennart/germany-on-ai
-order: 3
+order: 4
 cover: ./images/germany-on-ai.jpg
 ---
