@@ -3,4 +3,4 @@
 # (Quarto extension: "Quarto: Format Cell"), not by `air format`.
 [format]
 line-width = 120 # matches line_length_linter in .lintr
-exclude = ["rv/"] # rv's generated activation scripts
+exclude = [".rvenv/", ".rvenvlib/"] # rig's project library and activation shim

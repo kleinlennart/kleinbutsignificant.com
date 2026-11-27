@@ -3,7 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Article from '../../layouts/Article.astro';
 import Label from '../../components/Label.astro';
-import { sourceUrl, getProjects } from '../../lib/content';
+import { sourceUrl, getProjects, shareImageUrl } from '../../lib/content';
 
 export async function getStaticPaths() {
   const items = await getProjects();
@@ -18,11 +18,14 @@ const link = (href?: string) =>
     ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${new URL(href).host.replace(/^www\./, '')}</a>`
     : undefined;
 const summary = d.summary.startsWith('TODO') ? undefined : d.summary;
+// Share image: the cover (16:10, 1200 wide); SVG report covers fall back to the headshot.
+const shareImage = d.cover && (await shareImageUrl(d.cover, Astro.site, { width: 1200 }));
 ---
 
 <Article
   title={d.title}
   description={summary}
+  image={shareImage}
   kicker="Project"
   draft={d.draft}
   source={sourceUrl(project)}

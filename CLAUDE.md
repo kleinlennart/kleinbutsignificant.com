@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Personal site kleinbutsignificant.com, v2: a hand-built **Astro 7** static site (landing page, project portfolio, writing, CV, art). Hosted on **Vercel** (the domain stays on Netlify, serving v1, until cutover). v1 (Hugo + PaperMod + blogdown) is preserved as tag `v1` and branch `archive/v1`; v2 is developed on branch `v2`.
+Personal site kleinbutsignificant.com, v2: a hand-built **Astro 7** static site (landing page, project portfolio, writing, CV, art). Hosted on **Vercel**. v1 (Hugo + PaperMod + blogdown) is preserved as tag `v1` and branch `archive/v1`; v2 was developed on branch `v2` and is merged into `master`.
 
 The owner makes the design decisions. Don't change visual design, crops, colours or copy beyond what was asked; propose changes instead. Open design questions and feedback live in `notes/`.
 
@@ -25,7 +25,7 @@ pnpm render <slug> # render one computational post (= uv run quarto render conte
 pnpm watch <slug>  # re-render it on every save (quarto preview --no-serve); with pnpm dev the page updates live
 pnpm cover <slug>  # render a made project cover: scripts/covers/<slug>.html → content/projects/images/<slug>.png (style: docs/STYLE.md)
 pnpm shot <slug> <url>  # screenshot a live site as a project cover: 2880×1800 JPG → content/projects/images/<slug>.jpg
-./maintain.sh      # versions + dependency upgrades (pnpm, uv, rv) + check/build
+pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, uv, rig) + check/lint/build; the repo-maintenance skill drives it
 ```
 
 ## Dev server (agents: read this before starting one)
@@ -57,7 +57,8 @@ pnpm shot <slug> <url>  # screenshot a live site as a project cover: 2880×1800 
 
 - Render locally (`pnpm render <slug>`) and commit the `.md`, the `<slug>.markdown_strict_files/` and `_freeze/`. Vercel only runs `astro build` and has no R or Python.
 - [_quarto.yml](_quarto.yml) is a plain project rendering `content/**/*.qmd` to `hugo-md` (Markdown + YAML; the name is historical), with `freeze: auto`. `commit-badge` is excluded because its code reads the removed v1 theme submodule.
-- R packages: `rv` (`rproject.toml`, `rv.lock`, library in `rv/library/`, gitignored). `.Rprofile` sources rv's activation scripts.
+- R packages: `rig` project mode (`rproj.toml`, `rproj.lock`; library in `.rvenv/`, gitignored). `rig proj add <pkg>` adds one, `rig proj sync` installs from the lock. R finds the library through `.Renviron` and the committed shim in `.rvenvlib/`; `R --vanilla` skips it. `rig proj` is still experimental.
+- R MCP server: [btw](https://posit-dev.github.io/btw/) (`.mcp.json`, server `r-btw`; `btw` is in rproj.toml's `dev` group). It gives agents R help pages, vignettes, package NEWS, CRAN search, installed-package info and data-frame summaries from the project library. To work against a live R session instead of the server's own, run `btw::btw_mcp_session()` in that session. The server leaves out btw's files/git/web tools on purpose: Claude Code has its own.
 - Python: `uv` (`pyproject.toml`). Running `uv run quarto render` lets Quarto find the venv's Jupyter.
 
 ## Design system
@@ -67,4 +68,4 @@ Tokens are in [src/styles/tokens.css](src/styles/tokens.css). The palette is cur
 ## Redirects and deploy
 
 - v1 `/post/*` URLs redirect to `/writing/*` (`redirects` in the Astro config). Slugs that changed are mapped explicitly.
-- `netlify.toml` keeps deploying v1 from `master` until cutover: merge `v2` → `master`, point the Vercel production branch at `master`, move DNS, remove Netlify.
+- The domain is on Vercel, which serves `master`.

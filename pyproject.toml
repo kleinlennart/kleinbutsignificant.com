@@ -23,4 +23,4 @@ dev = [
 [tool.ruff]
 # Format .py scripts only. Markdown is prose (and content/*.md is Quarto output);
 # Python chunks in .qmd are formatted in the editor ("Quarto: Format Cell").
-extend-exclude = ["*.md", "rv/"]
+extend-exclude = ["*.md", ".rvenv/", ".rvenvlib/"]

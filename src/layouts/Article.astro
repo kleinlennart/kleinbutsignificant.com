@@ -11,11 +11,13 @@ interface Props {
   source?: string;
   /** A top-level page (Research, CV, ...): shared .page-title instead of the large post title. */
   page?: boolean;
+  /** Absolute URL of a share image (Open Graph); Base falls back to the headshot. */
+  image?: string;
 }
-const { title, description, kicker, draft, source, page } = Astro.props;
+const { title, description, kicker, draft, source, page, image } = Astro.props;
 ---
 
-<Base title={title} description={description} source={source}>
+<Base title={title} description={description} source={source} image={image}>
   <article>
     <header class="article-header">
       {kicker && (

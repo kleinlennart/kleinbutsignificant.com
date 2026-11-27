@@ -30,9 +30,9 @@
     },
     {
       "label": "dev:stop",
-      "detail": "Kill every Astro dev/preview server of this project (also orphans left by closed task terminals)",
+      "detail": "Stop this project's Astro dev and preview servers (astro dev stop / astro preview stop)",
       "type": "shell",
-      "command": "pkill -f '${workspaceFolder}/node_modules/.*astro\\.mjs (dev|preview)' && echo 'Stopped Astro dev/preview servers.' || echo 'No Astro dev/preview servers running.'",
+      "command": "pnpm -s astro dev stop; pnpm -s astro preview stop",
       "presentation": { "reveal": "silent", "close": true },
       "problemMatcher": []
     },

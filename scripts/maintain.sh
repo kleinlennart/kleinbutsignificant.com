@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Routine maintenance: print tool versions and upgrade dependencies.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 ## Versions
 node --version
@@ -9,7 +9,7 @@ pnpm --version
 quarto --version
 uv --version
 air --version
-rv --version
+rig --version
 R --version | head -1
 
 ## JavaScript (Astro)
@@ -21,7 +21,8 @@ uv lock --upgrade
 uv sync
 
 ## R (knitr engine for Quarto)
-rv upgrade
+rig proj lock --upgrade
+rig proj sync
 
 ## Sanity check
 pnpm check

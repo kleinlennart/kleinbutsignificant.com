@@ -1,0 +1,25 @@
+# Dependabot: security fixes only. Routine upgrades run locally (scripts/maintain.sh,
+# .claude/skills/repo-maintenance). `open-pull-requests-limit: 0` turns version-update PRs off;
+# security-update PRs (enabled in the repo settings) are not affected by it and
+# are grouped into one PR per ecosystem. R (rig) is not supported by Dependabot.
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm-lock.yaml
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: uv # uv.lock
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      uv-security:
+        applies-to: security-updates
+        patterns: ["*"]

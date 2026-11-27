@@ -1,7 +1,5 @@
-source("rv/scripts/rvr.R")
-source("rv/scripts/activate.R")
-# Project R profile. Package library is managed by rv (see rproject.toml);
-# The two source() lines above are rv's activation (added by `rv init`).
+# Project R profile. The package library is managed by rig (rproj.toml, rproj.lock);
+# rig activates it through .Renviron, so nothing is needed here.
 
 # Python chunks in R posts (knitr + reticulate) use the project's uv environment (pyproject.toml),
 # so packages added with `uv add` are available there too. This overrides Quarto, which points

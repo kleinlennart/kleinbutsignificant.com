@@ -66,7 +66,7 @@ and the R package installer
 from the [Rocker
 Project](https://rocker-project.org/ "https://rocker-project.org/").
 
-### Learn more
+## Learn more
 
 -   https://github.com/rocker-org/devcontainer-features/tree/main/src/r-packages
 

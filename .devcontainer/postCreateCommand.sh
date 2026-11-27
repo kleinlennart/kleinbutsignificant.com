@@ -12,6 +12,6 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 # Air, the R formatter
 curl -LsSf https://github.com/posit-dev/air/releases/latest/download/air-installer.sh | sh
 
-# R packages (rv) for Quarto's knitr engine
-curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh | bash
-rv sync
+# R packages (rig) for Quarto's knitr engine
+curl -Ls https://github.com/r-lib/rig/releases/download/latest/rig-linux-latest.tar.gz | sudo tar xz -C /usr/local
+rig proj sync

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Render one computational post with Quarto (R via rv, Python via the uv venv).
+// Render one computational post with Quarto (R via rig, Python via the uv venv).
 //
 //   pnpm render <slug>                 # content/writing/<slug>/<slug>.qmd (or .Rmd)
 //   pnpm render path/to/post.qmd       # a file path (the VS Code task passes the open file)

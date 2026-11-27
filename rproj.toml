@@ -1,0 +1,15 @@
+[project]
+name = "kleinbutsignificant.com"
+version = "0.1.0"
+type = "project"
+
+[dependencies]
+R = ">= 4.6"
+tidyverse = "*"
+paletteer = "*"
+knitr = "*"
+rmarkdown = "*"
+reticulate = "*"
+
+[dependency-groups.dev]
+btw = "*"

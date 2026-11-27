@@ -1,10 +1,10 @@
 ---
 import { getEntry, render } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SocialIcons from '../components/SocialIcons.astro';
 import { SITE, SOCIAL } from '../consts';
-import { sourceUrl } from '../lib/content';
+import { sourceUrl, portraitShareUrl } from '../lib/content';
 
 const home = await getEntry('pages', 'home');
 if (!home) throw new Error('content/pages/home.md is missing');
@@ -13,13 +13,7 @@ const { data } = home;
 const linkedin = SOCIAL.find((s) => s.label === 'LinkedIn');
 
 // Share/structured-data image: a 600px version of the headshot.
-const portraitUrl = data.portrait
-  ? new URL(
-      (await getImage({ src: data.portrait, width: 600, height: 600, fit: 'cover', format: 'jpg' }))
-        .src,
-      Astro.site,
-    ).href
-  : undefined;
+const portraitUrl = await portraitShareUrl(Astro.site);
 
 // schema.org Person (JSON-LD), driven by the `person` block in content/pages/home.md.
 const org = (o: { name: string; url?: string }) => ({

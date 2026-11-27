@@ -39,7 +39,7 @@ archive: true
 
 ### How it works
 
-<img src="index_files/figure-markdown_strict/mermaid-figure-1.png" style="width:6.84in;height:0.48in" />
+<img src="index_files/figure-markdown_strict/mermaid-figure-1.png" alt="Flowchart: get the HEAD SHA with git2r, put the badge in README.Rmd, render it to README.md" style="width:6.84in;height:0.48in" />
 
 -   NOTE: you can set up the baseline for this README workflow with the
     help of `usethis::use_readme_rmd()`

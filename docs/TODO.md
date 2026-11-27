@@ -1,11 +1,11 @@
 # TODOs
 
-- [ ] Migrate to `uv`
+- [x] Migrate to `uv`
 - [ ] Update info
 - [ ] Add/replace picture
 - [ ] Upgrade version
 
-- move v1 to branch for history?
+- [x] move v1 to branch for history (tag `v1`, branch `archive/v1`)
 
 - pick colors I like
 - pick fonts I like
@@ -16,7 +16,11 @@
 - improve SEO
 - add friendly tracking?
 - avoid third party tracking?
-- skill for maintenance tasks
+- improve accesibility
+    - colour contrast (Lighthouse): footer `--color-faint` #a3a3a3 on white is 2.52:1 (AA needs 4.5:1); Shiki light-theme comments on the #f5f5f3 code background ~4.2:1
+    - add alt texts 
+
+- Air formatter? precommit?
 
 
 

@@ -12,7 +12,7 @@ draft: true # remove to publish (drafts only show in `pnpm dev`)
 Hints (delete this block):
 - Render:    pnpm render {{slug}}   (or the "render post" task with this file open)
              then commit {{slug}}.md, {{slug}}.markdown_strict_files/ and _freeze/. Vercel never runs R.
-- Packages:  add them to rproject.toml, then `rv sync`.
+- Packages:  `rig proj add <pkg>` (writes rproj.toml + rproj.lock and installs).
 - Frontmatter lives HERE; the .md is overwritten on every render.
 - Cite:      [@citekey], [@citekey, 12], [@a; @b] or @citekey (keys from Zotero via Better BibTeX).
              References are listed at the end, or where you put [^ref].

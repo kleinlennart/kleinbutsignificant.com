@@ -3,6 +3,7 @@ import '@fontsource-variable/source-sans-3';
 import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
 import { SITE, NAV, STACK, EMAIL } from '../consts';
+import { portraitShareUrl } from '../lib/content';
 
 // Spam protection for email links: the address is never in the HTML. Links written as
 // [text](#email) in Markdown (or with data-email) get a mailto: only on first hover/focus/click.
@@ -13,13 +14,14 @@ interface Props {
   /** Full <title> override, used as-is. */
   fullTitle?: string;
   description?: string;
-  /** Absolute URL of a share image (Open Graph). */
+  /** Absolute URL of a share image (Open Graph); defaults to the headshot. */
   image?: string;
   /** This page's source file on GitHub; the footer "Source" link points here (else the repo). */
   source?: string;
 }
 
-const { title, fullTitle, description = SITE.description, image, source } = Astro.props;
+const { title, fullTitle, description = SITE.description, source } = Astro.props;
+const image = Astro.props.image ?? (await portraitShareUrl(Astro.site));
 const pageTitle = fullTitle ?? (title ? `${title} · ${SITE.title}` : SITE.title);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;

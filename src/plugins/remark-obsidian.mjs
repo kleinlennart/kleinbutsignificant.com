@@ -65,7 +65,7 @@ function buildIndex() {
   return { notes, files };
 }
 
-const WIKI = /(!?)\[\[([^\[\]|#]+)(#[^\[\]|]+)?(?:\|([^\[\]]+))?\]\]/g;
+const WIKI = /(!?)\[\[([^[\]|#]+)(#[^[\]|]+)?(?:\|([^[\]]+))?\]\]/g;
 
 export default function remarkObsidian() {
   return (tree, file) => {

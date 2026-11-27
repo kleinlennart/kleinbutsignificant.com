@@ -1,7 +1,31 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { SITE } from '../consts';
+
+/**
+ * Absolute URL of a share (Open Graph) image rendered from a content image, as JPG.
+ * Undefined for SVGs: Astro passes them through, and most link previews don't show SVG.
+ */
+export async function shareImageUrl(
+  src: ImageMetadata,
+  site: URL | undefined,
+  size: { width: number; height?: number },
+) {
+  if (src.format === 'svg') return undefined;
+  const img = await getImage({ src, ...size, fit: 'cover', format: 'jpg' });
+  return new URL(img.src, site).href;
+}
+
+/** The site-wide default share image: the headshot from content/pages/home.md, 600×600. */
+export async function portraitShareUrl(site: URL | undefined) {
+  const home = await getEntry('pages', 'home');
+  return home?.data.portrait
+    ? shareImageUrl(home.data.portrait, site, { width: 600, height: 600 })
+    : undefined;
+}
 
 /** Drafts are visible in `pnpm dev`, hidden in production builds and in `pnpm dev:public` (DRAFTS=hide). */
 export const hideDrafts = import.meta.env.PROD || process.env.DRAFTS === 'hide';
