@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { PROJECT_GROUPS } from './consts';
+import { PROJECT_GROUPS, PROJECT_TYPES } from './consts';
 
 // content/ is also an Obsidian vault. Sources (.qmd/.Rmd) live next to their rendered .md
 // and are ignored here; only .md/.mdx is loaded.
@@ -43,6 +43,8 @@ const projects = defineCollection({
       status: z.enum(['active', 'past']).default('active'),
       /** website: screenshot card that opens the live site. report: title page on the shelf. */
       kind: z.enum(['website', 'report']).default('website'),
+      /** Website cards only: subsection within the group (see PROJECT_TYPES in consts.ts). */
+      type: z.enum(PROJECT_TYPES).default('website'),
       /** Reports: publication date (shown as month + year; reports sort newest first). */
       published: z.coerce.date().optional(),
       cover: image().optional(),

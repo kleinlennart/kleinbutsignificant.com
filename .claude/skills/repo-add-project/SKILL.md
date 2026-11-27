@@ -11,6 +11,7 @@ The owner adds projects often and wants it quick and consistent. The agent does 
 
 - One file per project, `content/projects/<slug>.md`, **frontmatter only** (no body text; no entry has one). `_template.md` shows every field; the schema is `projects` in `src/content.config.ts`.
 - `group` is one of `PROJECT_GROUPS` in `src/consts.ts`: `United Nations`, `"CRAF'd"`, `Social Change Lab`, `Misc`, `Fun`. For personal repos, `Misc` means tools, packages, plugins, and reference sites, and `Fun` means games and toys. Look at the existing entries in a group if unsure.
+- `type` (cards only) picks the subsection within the group: `website` (default), `skill` (agent skills), `package` (R/Python packages and app plugins), `data` (datasets, corpora, llms.txt). Labels and order are `PROJECT_TYPES` / `PROJECT_TYPE_LABELS` in `src/consts.ts`. A group shows subheadings only once its entries span two or more subsections. If a project fits none of them, ask the owner instead of forcing it; a new type is one line in `consts.ts`.
 - `kind: website` (default) shows as a screenshot card that opens `url`. `kind: report` shows on a shelf by `published` date with a title-page cover.
 - Within a group, cards sort by `order` (ascending), then title. Newest goes on top.
 - Covers live in `content/projects/images/`, referenced as `cover: ./images/<file>`. The rules are in `docs/STYLE.md`.
@@ -20,7 +21,7 @@ The owner adds projects often and wants it quick and consistent. The agent does 
 ```yaml
 ---
 title: Cuisine Court              # the project's own name, styled as the project styles it (roamR, zoter)
-group: Fun
+group: Fun                        # + `type: skill | package | data` for non-websites
 summary: Rank cuisines head to head and get called out when your taste goes in circles.
 years: "2026"                     # quoted string; creation year, or "2024–2026" (en dash) if worked on across years
 url: https://kleinlennart.github.io/cuisine-court/   # live site; if there is none, the repo URL
@@ -30,7 +31,7 @@ cover: ./images/cuisine-court.jpg
 ---
 ```
 
-- Leave out `org` and `role` for personal projects, as the existing personal entries do. Leave out `status` (it defaults to `active`) and `kind` for websites.
+- Set `type` for anything that isn't a website (put it right after `group`). Leave out `org` and `role` for personal projects, as the existing personal entries do. Leave out `status` (it defaults to `active`) and `kind` for websites.
 - **Summary:** one plain sentence saying what the thing is or does, ending with a full stop. No "I", no marketing words (powerful, seamless, cutting-edge), and use the Oxford comma. Good examples from the repo:
   - "An R package for the Zotero API v3."
   - "A Zotero 10 plugin that snaps PDF selections to whole words and highlights them with one key."

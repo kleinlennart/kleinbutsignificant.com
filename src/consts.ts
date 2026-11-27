@@ -52,6 +52,20 @@ export const PROJECT_GROUPS = [
   'Fun',
 ] as const;
 
+// Subsections within a group on /projects/, in this order (reports, `kind: report`, come last).
+// Each card picks one via `type:` (default website). A group shows subheadings only when its
+// projects span two or more subsections. `anchor` becomes the id `#<group>-<anchor>`.
+export const PROJECT_TYPES = ['website', 'skill', 'package', 'data'] as const;
+export const PROJECT_TYPE_LABELS: Record<
+  (typeof PROJECT_TYPES)[number],
+  { label: string; anchor: string }
+> = {
+  website: { label: 'Websites', anchor: 'websites' },
+  skill: { label: 'Agent Skills', anchor: 'agent-skills' },
+  package: { label: 'Packages & Plugins', anchor: 'packages' },
+  data: { label: 'Data', anchor: 'data' },
+};
+
 // GitHub organisations linked at the end of each projects section.
 export const PROJECT_GITHUB: Partial<Record<(typeof PROJECT_GROUPS)[number], string[]>> = {
   'United Nations': ['united-nations', 'UN-EOSG-Analytics'],

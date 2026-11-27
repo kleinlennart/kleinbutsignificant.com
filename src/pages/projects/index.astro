@@ -3,7 +3,13 @@ import Base from '../../layouts/Base.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import ReportShelf from '../../components/ReportShelf.astro';
 import { getProjects } from '../../lib/content';
-import { PROJECT_GITHUB, PROJECT_GROUPS, SOCIAL } from '../../consts';
+import {
+  PROJECT_GITHUB,
+  PROJECT_GROUPS,
+  PROJECT_TYPE_LABELS,
+  PROJECT_TYPES,
+  SOCIAL,
+} from '../../consts';
 
 const all = await getProjects();
 const slug = (s: string) =>
@@ -14,20 +20,29 @@ const slug = (s: string) =>
     .replace(/^-|-$/g, '');
 const githubIcon = SOCIAL.find((s) => s.label === 'GitHub')?.icon;
 
-// Per section: websites first, then reports on a shelf, then the GitHub organisations.
+// Per section: card subsections by `type` (websites, agent skills, …), then reports on a shelf,
+// then the GitHub organisations.
 const groups = PROJECT_GROUPS.map((title) => {
+  const id = slug(title);
   const items = all.filter((p) => p.data.group === title);
-  return {
-    title,
-    id: slug(title),
-    websites: items.filter((p) => p.data.kind === 'website'),
-    reports: items.filter((p) => p.data.kind === 'report'),
-    github: PROJECT_GITHUB[title] ?? [],
-  };
-})
-  .filter((g) => g.websites.length || g.reports.length)
-  // Subheadings only when a section has both websites and reports.
-  .map((g) => ({ ...g, labelled: g.websites.length > 0 && g.reports.length > 0 }));
+  const cards = items.filter((p) => p.data.kind === 'website');
+  const subs = [
+    ...PROJECT_TYPES.map((type) => ({
+      id: `${id}-${PROJECT_TYPE_LABELS[type].anchor}`,
+      label: PROJECT_TYPE_LABELS[type].label,
+      shelf: false,
+      items: cards.filter((p) => p.data.type === type),
+    })),
+    {
+      id: `${id}-reports`,
+      label: 'Reports',
+      shelf: true,
+      items: items.filter((p) => p.data.kind === 'report'),
+    },
+  ].filter((s) => s.items.length > 0);
+  // Subheadings only when a section has more than one subsection.
+  return { title, id, subs, labelled: subs.length > 1, github: PROJECT_GITHUB[title] ?? [] };
+}).filter((g) => g.subs.length > 0);
 ---
 
 <Base title="Projects" description="Websites, tools and reports I've built and contributed to.">
@@ -52,12 +67,11 @@ const groups = PROJECT_GROUPS.map((title) => {
           <a href={`#${g.id}`}>{g.title.replace("'", '’')}</a>
           {g.labelled && (
             <ul class="toc-sub">
-              <li data-for={`${g.id}-websites`}>
-                <a href={`#${g.id}-websites`}>Websites, Platforms &amp; Tools</a>
-              </li>
-              <li data-for={`${g.id}-reports`}>
-                <a href={`#${g.id}-reports`}>Reports</a>
-              </li>
+              {g.subs.map((s) => (
+                <li data-for={s.id}>
+                  <a href={`#${s.id}`}>{s.label}</a>
+                </li>
+              ))}
             </ul>
           )}
         </li>
@@ -68,18 +82,12 @@ const groups = PROJECT_GROUPS.map((title) => {
   {groups.map((g) => (
     <section id={g.id}>
       <h2 class="section-title">{g.title.replace("'", '’')}</h2>
-      {g.websites.length > 0 && (
-        <div class="sub" id={`${g.id}-websites`}>
-          {g.labelled && <h3>Websites, Platforms &amp; Tools</h3>}
-          <ProjectGrid projects={g.websites} />
+      {g.subs.map((s) => (
+        <div class="sub" id={s.id}>
+          {g.labelled && <h3>{s.label}</h3>}
+          {s.shelf ? <ReportShelf reports={s.items} /> : <ProjectGrid projects={s.items} />}
         </div>
-      )}
-      {g.reports.length > 0 && (
-        <div class="sub" id={`${g.id}-reports`}>
-          {g.labelled && <h3>Reports</h3>}
-          <ReportShelf reports={g.reports} />
-        </div>
-      )}
+      ))}
       {g.github.length > 0 && (
         <p class="github">
           <span class="github-label">More on GitHub</span>

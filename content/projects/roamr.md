@@ -1,6 +1,7 @@
 ---
 title: roamR
 group: Misc
+type: package
 summary: An R package wrapping the Roam Research backend API.
 years: "2022"
 url: https://kleinlennart.github.io/roamR/
