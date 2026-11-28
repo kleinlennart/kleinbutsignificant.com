@@ -5,5 +5,5 @@ kind: report
 published: "2023-08-01" # cover: August 2023
 summary: "Social Change Lab · Ostarek, Özden, Rogers & Klein"
 url: https://www.socialchangelab.org/research/animal-rising-grand-national-protest.html
-cover: ./images/report-scl-animal-rising-grand-national-protest.svg
+cover: ./images/report-scl-animal-rising-grand-national-protest.png
 ---

@@ -18,6 +18,10 @@ name = "downlit"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "easystats"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "knitr"
 constraint = "*"
 
@@ -366,15 +370,22 @@ groups = ["main"]
 metadata = { RemoteHash = "d305a5fa11278b649d2d8edc5288bf28009be888a42be58ff8714018e49de0ef" }
 
 [[targets.packages]]
-package = "crayon"
-version = "1.5.3"
+package = "report"
+version = "0.6.4"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = []
-sources = ["https://p3m.dev/cran/2024-06-21/bin/macosx/sonoma-arm64/contrib/4.6/crayon_1.5.3.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/crayon_1.5.3-f2d80489.tgz"
+dependencies = [
+    "parameters",
+    "performance",
+    "datawizard",
+    "bayestestR",
+    "effectsize",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-05-05/bin/macosx/sonoma-arm64/contrib/4.6/report_0.6.4.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/report_0.6.4-d16bb5a6.tgz"
 groups = ["main"]
-metadata = { RemoteHash = "3e74a0685541efb5ea763b92cfd5c859df71c46b0605967a0b5dbb7326e9da69" }
+metadata = { RemoteHash = "a5cbe79f347b1dba58de38197b655664d92523e5b521dc0026a3190b15624819" }
 
 [[targets.packages]]
 package = "cli"
@@ -391,6 +402,17 @@ groups = [
 metadata = { RemoteHash = "b2b58d6dd82f5798b335e39c00591686a01fd3e94399ef898e146173e36f18f9" }
 
 [[targets.packages]]
+package = "datawizard"
+version = "1.5.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["insight"]
+sources = ["https://p3m.dev/cran/2026-11-05/bin/macosx/sonoma-arm64/contrib/4.6/datawizard_1.5.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/datawizard_1.5.0-426c85b5.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
+
+[[targets.packages]]
 package = "later"
 version = "1.4.8"
 binary = true
@@ -405,15 +427,32 @@ groups = ["dev"]
 metadata = { RemoteHash = "ce5d88b3fd1df409eaa21aa53bf20b1a9331f75cd69e7e9b2a27b40d2290d219", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
-package = "datawizard"
-version = "1.5.0"
+package = "patchwork"
+version = "1.3.2"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = ["insight"]
-sources = ["https://p3m.dev/cran/2026-11-05/bin/macosx/sonoma-arm64/contrib/4.6/datawizard_1.5.0.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/datawizard_1.5.0-426c85b5.tgz"
+dependencies = [
+    "ggplot2",
+    "gtable",
+    "cli",
+    "farver",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2025-08-26/bin/macosx/sonoma-arm64/contrib/4.6/patchwork_1.3.2.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/patchwork_1.3.2-74022778.tgz"
 groups = ["main"]
-metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
+metadata = { RemoteHash = "0ec469acfd69d1a4f1a6317c861e6bf000f768c2d5047e3aed6713df9afe27eb" }
+
+[[targets.packages]]
+package = "crayon"
+version = "1.5.3"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-06-21/bin/macosx/sonoma-arm64/contrib/4.6/crayon_1.5.3.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/crayon_1.5.3-f2d80489.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "3e74a0685541efb5ea763b92cfd5c859df71c46b0605967a0b5dbb7326e9da69" }
 
 [[targets.packages]]
 package = "DBI"
@@ -597,18 +636,19 @@ groups = [
 metadata = { RemoteHash = "ae5d0133421024da72e59a2c406fd63430cf0d74a0f833c40752b325f9875f8f" }
 
 [[targets.packages]]
-package = "evaluate"
-version = "1.0.5"
+package = "parameters"
+version = "0.30.0"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = []
-sources = ["https://p3m.dev/cran/2025-08-28/bin/macosx/sonoma-arm64/contrib/4.6/evaluate_1.0.5.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/evaluate_1.0.5-5d48b781.tgz"
-groups = [
-    "dev",
-    "main",
+dependencies = [
+    "bayestestR",
+    "datawizard",
+    "insight",
 ]
-metadata = { RemoteHash = "47aac79f889a828a5f8b4756cb972d7c2966bb984cbae17a4bd2389a73270794" }
+sources = ["https://p3m.dev/cran/2026-10-16/bin/macosx/sonoma-arm64/contrib/4.6/parameters_0.30.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/parameters_0.30.0-e55af7bb.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "f749ab534388681bd8e1861e3e7bace8a559ff50d3cce72f189871ebb6902d96" }
 
 [[targets.packages]]
 package = "glue"
@@ -625,19 +665,18 @@ groups = [
 metadata = { RemoteHash = "1c55905d3efc3d5c199ceb0bd12218e97f0d4c64df6038ff41ecef415478a122" }
 
 [[targets.packages]]
-package = "parameters"
-version = "0.30.0"
+package = "evaluate"
+version = "1.0.5"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = [
-    "bayestestR",
-    "datawizard",
-    "insight",
+dependencies = []
+sources = ["https://p3m.dev/cran/2025-08-28/bin/macosx/sonoma-arm64/contrib/4.6/evaluate_1.0.5.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/evaluate_1.0.5-5d48b781.tgz"
+groups = [
+    "dev",
+    "main",
 ]
-sources = ["https://p3m.dev/cran/2026-10-16/bin/macosx/sonoma-arm64/contrib/4.6/parameters_0.30.0.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/parameters_0.30.0-e55af7bb.tgz"
-groups = ["main"]
-metadata = { RemoteHash = "f749ab534388681bd8e1861e3e7bace8a559ff50d3cce72f189871ebb6902d96" }
+metadata = { RemoteHash = "47aac79f889a828a5f8b4756cb972d7c2966bb984cbae17a4bd2389a73270794" }
 
 [[targets.packages]]
 package = "rmarkdown"
@@ -983,6 +1022,22 @@ groups = ["main"]
 metadata = { RemoteHash = "5d38f288c752bbb9cea6ff830b8388bdd65a8571fd82d8d96064586bd588cf99" }
 
 [[targets.packages]]
+package = "modelbased"
+version = "0.19.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "parameters",
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-11-23/bin/macosx/sonoma-arm64/contrib/4.6/modelbased_0.19.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/modelbased_0.19.0-a660f3e9.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "162e6c4789f4abb6a97f161b26bbd0348173e37320bc6ff408bfd7f31fbf65c1" }
+
+[[targets.packages]]
 package = "mcptools"
 version = "1.0.3"
 binary = true
@@ -1045,6 +1100,28 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "8bf048b49b2d17077138fae758bda56bbd53278d9437f2fdeaedf979c90a13c9" }
+
+[[targets.packages]]
+package = "easystats"
+version = "0.7.6"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "datawizard",
+    "effectsize",
+    "parameters",
+    "see",
+    "performance",
+    "report",
+    "bayestestR",
+    "modelbased",
+    "correlation",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-05-25/bin/macosx/sonoma-arm64/contrib/4.6/easystats_0.7.6.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/easystats_0.7.6-f507fc3e.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "661e659f1e578b1f07a56a638dc1777524bb460b6988c8597bb792236278cf02" }
 
 [[targets.packages]]
 package = "bit"
@@ -1662,6 +1739,45 @@ groups = ["main"]
 metadata = { RemoteHash = "433be9bde66234dc76301fb4ffbbc9fc74bab5c14f4548d8ef2fc0065e121ef5" }
 
 [[targets.packages]]
+package = "effectsize"
+version = "1.0.3"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "parameters",
+    "performance",
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-07-09/bin/macosx/sonoma-arm64/contrib/4.6/effectsize_1.0.3.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/effectsize_1.0.3-28690ce4.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "38645ff1985461f386f7527b11a35ba946f27e047bfed95cf38f21e07247c52a" }
+
+[[targets.packages]]
+package = "see"
+version = "0.15.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "correlation",
+    "effectsize",
+    "insight",
+    "modelbased",
+    "parameters",
+    "performance",
+    "ggplot2",
+    "patchwork",
+    "datawizard",
+    "bayestestR",
+]
+sources = ["https://p3m.dev/cran/2026-10-17/bin/macosx/sonoma-arm64/contrib/4.6/see_0.15.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/see_0.15.0-6cb17784.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "10786c238f7f5eea1a81474e11bc5687d722d3b0dd3af699c3c11956f14de5f2" }
+
+[[targets.packages]]
 package = "commonmark"
 version = "2.0.0"
 binary = true
@@ -1671,17 +1787,6 @@ sources = ["https://p3m.dev/cran/2025-07-08/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/commonmark_2.0.0-0388f93a.tgz"
 groups = ["dev"]
 metadata = { RemoteHash = "7f47d7f9f4ff5d1e2a73a69f6e233d2ddbafae97944ddf664a6000aa94936904" }
-
-[[targets.packages]]
-package = "RcppTOML"
-version = "0.2.3"
-binary = true
-platform = "aarch64-apple-darwin"
-dependencies = ["Rcpp"]
-sources = ["https://p3m.dev/cran/2026-07-06/bin/macosx/sonoma-arm64/contrib/4.6/RcppTOML_0.2.3.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/RcppTOML_0.2.3-5ee930d7.tgz"
-groups = ["main"]
-metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "rappdirs"
@@ -1725,6 +1830,17 @@ sources = ["https://p3m.dev/cran/2026-10-19/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/readxl_1.6.0-4aa7742a.tgz"
 groups = ["main"]
 metadata = { RemoteHash = "16077587d5188449819a465c7b2065934653f80e36710da911ae238f772b36d1", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, progress@1.2.3=ea2b079b894de85c3ab12088c9c52aec06432245047a961d5b4b8aa6889f9276" }
+
+[[targets.packages]]
+package = "RcppTOML"
+version = "0.2.3"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["Rcpp"]
+sources = ["https://p3m.dev/cran/2026-07-06/bin/macosx/sonoma-arm64/contrib/4.6/RcppTOML_0.2.3.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/RcppTOML_0.2.3-5ee930d7.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "base64enc"
@@ -1951,6 +2067,21 @@ sources = ["https://p3m.dev/cran/2024-11-06/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/coro_1.1.0-1d04dd14.tgz"
 groups = ["dev"]
 metadata = { RemoteHash = "6c9a498006a8ead71ce1a12c492d663481e88cb6805b52bfb1cd688248716acf" }
+
+[[targets.packages]]
+package = "performance"
+version = "0.20.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-11-21/bin/macosx/sonoma-arm64/contrib/4.6/performance_0.20.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/performance_0.20.0-c869ab0f.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "37fd1d590fd4a4d6caaa4732ca78f9568fa5847366c6e2a0f3d62b879c391bdf" }
 
 [[targets.packages]]
 package = "ggplot2"
@@ -2184,25 +2315,20 @@ groups = [
 metadata = { RemoteHash = "06e87a9c387da33f4ce8de91d037c090b924689b5ff487d3c0c7506bd4c3f1b6" }
 
 [[targets.packages]]
-package = "reticulate"
-version = "1.47.0"
+package = "correlation"
+version = "0.8.8"
 binary = true
 platform = "aarch64-apple-darwin"
 dependencies = [
-    "RcppTOML",
-    "here",
-    "rappdirs",
-    "rlang",
-    "jsonlite",
-    "png",
-    "withr",
-    "Rcpp",
-    "Matrix",
+    "parameters",
+    "bayestestR",
+    "datawizard",
+    "insight",
 ]
-sources = ["https://p3m.dev/cran/2026-09-04/bin/macosx/sonoma-arm64/contrib/4.6/reticulate_1.47.0.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/reticulate_1.47.0-7f1412a7.tgz"
+sources = ["https://p3m.dev/cran/2025-07-09/bin/macosx/sonoma-arm64/contrib/4.6/correlation_0.8.8.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/correlation_0.8.8-91c43f79.tgz"
 groups = ["main"]
-metadata = { RemoteHash = "5f566b8226b1c12cd4cf833b8c0750a414ca56fa4c5fe5d9a6f71b97147a7619", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+metadata = { RemoteHash = "00cbc42d2310b5941a362feb7e81fb8f67d1e9548a5877117f798d67b867aad4" }
 
 [[targets.packages]]
 package = "blob"
@@ -2229,6 +2355,27 @@ target = "bin/macosx/sonoma-arm64/4.6/insight_1.7.0-a441919b.tgz"
 groups = ["main"]
 metadata = { RemoteHash = "eaeb3c9d23d9478e0902c3d7c30f57a20a2d346d89ad4d7427a274ad4fbe38db" }
 
+[[targets.packages]]
+package = "reticulate"
+version = "1.47.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "RcppTOML",
+    "here",
+    "rappdirs",
+    "rlang",
+    "jsonlite",
+    "png",
+    "withr",
+    "Rcpp",
+    "Matrix",
+]
+sources = ["https://p3m.dev/cran/2026-09-04/bin/macosx/sonoma-arm64/contrib/4.6/reticulate_1.47.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/reticulate_1.47.0-7f1412a7.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "5f566b8226b1c12cd4cf833b8c0750a414ca56fa4c5fe5d9a6f71b97147a7619", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
 [[targets]]
 r_version = "4.6.2"
 platform = "source"
@@ -2236,6 +2383,10 @@ bioc-version = "3.23"
 
 [[targets.direct_dependencies]]
 name = "downlit"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -2589,15 +2740,50 @@ groups = ["main"]
 metadata = { RemoteHash = "d305a5fa11278b649d2d8edc5288bf28009be888a42be58ff8714018e49de0ef" }
 
 [[targets.packages]]
-package = "crayon"
-version = "1.5.3"
+package = "report"
+version = "0.6.4"
 binary = false
 platform = "source"
-dependencies = []
-sources = ["https://p3m.dev/cran/2024-06-21/src/contrib/crayon_1.5.3.tar.gz"]
-target = "src/crayon_1.5.3-f2d80489.tar.gz"
+dependencies = [
+    "parameters",
+    "performance",
+    "datawizard",
+    "bayestestR",
+    "effectsize",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-05-05/src/contrib/report_0.6.4.tar.gz"]
+target = "src/report_0.6.4-d16bb5a6.tar.gz"
 groups = ["main"]
-metadata = { RemoteHash = "3e74a0685541efb5ea763b92cfd5c859df71c46b0605967a0b5dbb7326e9da69" }
+metadata = { RemoteHash = "a5cbe79f347b1dba58de38197b655664d92523e5b521dc0026a3190b15624819" }
+
+[[targets.packages]]
+package = "patchwork"
+version = "1.3.2"
+binary = false
+platform = "source"
+dependencies = [
+    "ggplot2",
+    "gtable",
+    "cli",
+    "farver",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2025-08-26/src/contrib/patchwork_1.3.2.tar.gz"]
+target = "src/patchwork_1.3.2-74022778.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "0ec469acfd69d1a4f1a6317c861e6bf000f768c2d5047e3aed6713df9afe27eb" }
+
+[[targets.packages]]
+package = "datawizard"
+version = "1.5.0"
+binary = false
+platform = "source"
+dependencies = ["insight"]
+sources = ["https://p3m.dev/cran/2026-11-05/src/contrib/datawizard_1.5.0.tar.gz"]
+target = "src/datawizard_1.5.0-426c85b5.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
 
 [[targets.packages]]
 package = "cli"
@@ -2628,15 +2814,15 @@ groups = ["dev"]
 metadata = { RemoteHash = "ce5d88b3fd1df409eaa21aa53bf20b1a9331f75cd69e7e9b2a27b40d2290d219", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
-package = "datawizard"
-version = "1.5.0"
+package = "crayon"
+version = "1.5.3"
 binary = false
 platform = "source"
-dependencies = ["insight"]
-sources = ["https://p3m.dev/cran/2026-11-05/src/contrib/datawizard_1.5.0.tar.gz"]
-target = "src/datawizard_1.5.0-426c85b5.tar.gz"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-06-21/src/contrib/crayon_1.5.3.tar.gz"]
+target = "src/crayon_1.5.3-f2d80489.tar.gz"
 groups = ["main"]
-metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
+metadata = { RemoteHash = "3e74a0685541efb5ea763b92cfd5c859df71c46b0605967a0b5dbb7326e9da69" }
 
 [[targets.packages]]
 package = "DBI"
@@ -2824,18 +3010,19 @@ groups = [
 metadata = { RemoteHash = "ae5d0133421024da72e59a2c406fd63430cf0d74a0f833c40752b325f9875f8f" }
 
 [[targets.packages]]
-package = "evaluate"
-version = "1.0.5"
+package = "parameters"
+version = "0.30.0"
 binary = false
 platform = "source"
-dependencies = []
-sources = ["https://p3m.dev/cran/2025-08-28/src/contrib/evaluate_1.0.5.tar.gz"]
-target = "src/evaluate_1.0.5-5d48b781.tar.gz"
-groups = [
-    "dev",
-    "main",
+dependencies = [
+    "bayestestR",
+    "datawizard",
+    "insight",
 ]
-metadata = { RemoteHash = "47aac79f889a828a5f8b4756cb972d7c2966bb984cbae17a4bd2389a73270794" }
+sources = ["https://p3m.dev/cran/2026-10-16/src/contrib/parameters_0.30.0.tar.gz"]
+target = "src/parameters_0.30.0-e55af7bb.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "f749ab534388681bd8e1861e3e7bace8a559ff50d3cce72f189871ebb6902d96" }
 
 [[targets.packages]]
 package = "glue"
@@ -2852,19 +3039,18 @@ groups = [
 metadata = { RemoteHash = "1c55905d3efc3d5c199ceb0bd12218e97f0d4c64df6038ff41ecef415478a122" }
 
 [[targets.packages]]
-package = "parameters"
-version = "0.30.0"
+package = "evaluate"
+version = "1.0.5"
 binary = false
 platform = "source"
-dependencies = [
-    "bayestestR",
-    "datawizard",
-    "insight",
+dependencies = []
+sources = ["https://p3m.dev/cran/2025-08-28/src/contrib/evaluate_1.0.5.tar.gz"]
+target = "src/evaluate_1.0.5-5d48b781.tar.gz"
+groups = [
+    "dev",
+    "main",
 ]
-sources = ["https://p3m.dev/cran/2026-10-16/src/contrib/parameters_0.30.0.tar.gz"]
-target = "src/parameters_0.30.0-e55af7bb.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "f749ab534388681bd8e1861e3e7bace8a559ff50d3cce72f189871ebb6902d96" }
+metadata = { RemoteHash = "47aac79f889a828a5f8b4756cb972d7c2966bb984cbae17a4bd2389a73270794" }
 
 [[targets.packages]]
 package = "rmarkdown"
@@ -3224,6 +3410,22 @@ groups = ["dev"]
 metadata = { RemoteHash = "0deaf4e6caeed17c7430e754990eda0113c9c8c8ac7a04395342f31fdd1852a2" }
 
 [[targets.packages]]
+package = "modelbased"
+version = "0.19.0"
+binary = false
+platform = "source"
+dependencies = [
+    "parameters",
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-11-23/src/contrib/modelbased_0.19.0.tar.gz"]
+target = "src/modelbased_0.19.0-a660f3e9.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "162e6c4789f4abb6a97f161b26bbd0348173e37320bc6ff408bfd7f31fbf65c1" }
+
+[[targets.packages]]
 package = "cellranger"
 version = "1.1.0"
 binary = false
@@ -3277,6 +3479,28 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "8bf048b49b2d17077138fae758bda56bbd53278d9437f2fdeaedf979c90a13c9" }
+
+[[targets.packages]]
+package = "easystats"
+version = "0.7.6"
+binary = false
+platform = "source"
+dependencies = [
+    "datawizard",
+    "effectsize",
+    "parameters",
+    "see",
+    "performance",
+    "report",
+    "bayestestR",
+    "modelbased",
+    "correlation",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-05-25/src/contrib/easystats_0.7.6.tar.gz"]
+target = "src/easystats_0.7.6-f507fc3e.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "661e659f1e578b1f07a56a638dc1777524bb460b6988c8597bb792236278cf02" }
 
 [[targets.packages]]
 package = "bit"
@@ -3365,6 +3589,17 @@ system_requirements = "Cargo (Rust's package manager), rustc >= 1.71.0, xz. On W
 metadata = { RemoteHash = "a8a1d28aacd448520db73692b0d6b18adbb156b46b19bfa3a712bfef8f9777cd" }
 
 [[targets.packages]]
+package = "farver"
+version = "2.1.2"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-05-14/src/contrib/farver_2.1.2.tar.gz"]
+target = "src/farver_2.1.2-473ba4c4.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "528823b95daab4566137711f1c842027a952bea1b2ae6ff098e2ca512b17fe25" }
+
+[[targets.packages]]
 package = "readr"
 version = "2.2.0"
 binary = false
@@ -3414,17 +3649,6 @@ sources = ["https://p3m.dev/cran/2026-04-01/src/contrib/vroom_1.7.1.tar.gz"]
 target = "src/vroom_1.7.1-0a78d83a.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "7d64f6227fdac3ee64c506654bb1d919e407f92fc2d0d5a2398dbb83001e8790", RemoteLinkingToHashes = "tzdb@0.5.0=380d5237dbfa722fddb7d1d9ad8520a2b26331dbbb77d51850ded332fcf347db, cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, progress@1.2.3=ea2b079b894de85c3ab12088c9c52aec06432245047a961d5b4b8aa6889f9276" }
-
-[[targets.packages]]
-package = "farver"
-version = "2.1.2"
-binary = false
-platform = "source"
-dependencies = []
-sources = ["https://p3m.dev/cran/2024-05-14/src/contrib/farver_2.1.2.tar.gz"]
-target = "src/farver_2.1.2-473ba4c4.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "528823b95daab4566137711f1c842027a952bea1b2ae6ff098e2ca512b17fe25" }
 
 [[targets.packages]]
 package = "tidyselect"
@@ -3899,6 +4123,45 @@ groups = ["main"]
 metadata = { RemoteHash = "433be9bde66234dc76301fb4ffbbc9fc74bab5c14f4548d8ef2fc0065e121ef5" }
 
 [[targets.packages]]
+package = "effectsize"
+version = "1.0.3"
+binary = false
+platform = "source"
+dependencies = [
+    "parameters",
+    "performance",
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-07-09/src/contrib/effectsize_1.0.3.tar.gz"]
+target = "src/effectsize_1.0.3-28690ce4.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "38645ff1985461f386f7527b11a35ba946f27e047bfed95cf38f21e07247c52a" }
+
+[[targets.packages]]
+package = "see"
+version = "0.15.0"
+binary = false
+platform = "source"
+dependencies = [
+    "correlation",
+    "effectsize",
+    "insight",
+    "modelbased",
+    "parameters",
+    "performance",
+    "ggplot2",
+    "patchwork",
+    "datawizard",
+    "bayestestR",
+]
+sources = ["https://p3m.dev/cran/2026-10-17/src/contrib/see_0.15.0.tar.gz"]
+target = "src/see_0.15.0-6cb17784.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "10786c238f7f5eea1a81474e11bc5687d722d3b0dd3af699c3c11956f14de5f2" }
+
+[[targets.packages]]
 package = "commonmark"
 version = "2.0.0"
 binary = false
@@ -3908,18 +4171,6 @@ sources = ["https://p3m.dev/cran/2025-07-08/src/contrib/commonmark_2.0.0.tar.gz"
 target = "src/commonmark_2.0.0-0388f93a.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "7f47d7f9f4ff5d1e2a73a69f6e233d2ddbafae97944ddf664a6000aa94936904" }
-
-[[targets.packages]]
-package = "RcppTOML"
-version = "0.2.3"
-binary = false
-platform = "source"
-dependencies = ["Rcpp"]
-sources = ["https://p3m.dev/cran/2025-03-09/src/contrib/RcppTOML_0.2.3.tar.gz"]
-target = "src/RcppTOML_0.2.3-a6f2cba4.tar.gz"
-groups = ["main"]
-system_requirements = "A C++17 compiler"
-metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "rappdirs"
@@ -3964,6 +4215,18 @@ sources = ["https://p3m.dev/cran/2026-10-19/src/contrib/readxl_1.6.0.tar.gz"]
 target = "src/readxl_1.6.0-8e2e8bb4.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "16077587d5188449819a465c7b2065934653f80e36710da911ae238f772b36d1", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, progress@1.2.3=ea2b079b894de85c3ab12088c9c52aec06432245047a961d5b4b8aa6889f9276" }
+
+[[targets.packages]]
+package = "RcppTOML"
+version = "0.2.3"
+binary = false
+platform = "source"
+dependencies = ["Rcpp"]
+sources = ["https://p3m.dev/cran/2025-03-09/src/contrib/RcppTOML_0.2.3.tar.gz"]
+target = "src/RcppTOML_0.2.3-a6f2cba4.tar.gz"
+groups = ["main"]
+system_requirements = "A C++17 compiler"
+metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "base64enc"
@@ -4041,20 +4304,6 @@ groups = [
 metadata = { RemoteHash = "56102222347f91ef0446dfb203016ff5935d6d6b0bff3b8776673c5e46a94baf" }
 
 [[targets.packages]]
-package = "cpp11"
-version = "0.5.5"
-binary = false
-platform = "source"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-05-07/src/contrib/cpp11_0.5.5.tar.gz"]
-target = "src/cpp11_0.5.5-73034f81.tar.gz"
-groups = [
-    "dev",
-    "main",
-]
-metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
-
-[[targets.packages]]
 package = "vctrs"
 version = "0.7.3"
 binary = false
@@ -4116,6 +4365,20 @@ groups = ["main"]
 metadata = { RemoteHash = "3d3c2d135056333247d309d1c2cc98cc0d87e2c781f4c6fbceab28d28c0728e5" }
 
 [[targets.packages]]
+package = "cpp11"
+version = "0.5.5"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-05-07/src/contrib/cpp11_0.5.5.tar.gz"]
+target = "src/cpp11_0.5.5-73034f81.tar.gz"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+
+[[targets.packages]]
 package = "skimr"
 version = "2.2.2"
 binary = false
@@ -4154,6 +4417,32 @@ groups = [
 metadata = { RemoteHash = "3fcfca6f950dadeb9448bcf17ba51d21a0f891130d5196e469085e6cc78c9a31" }
 
 [[targets.packages]]
+package = "performance"
+version = "0.20.0"
+binary = false
+platform = "source"
+dependencies = [
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-11-21/src/contrib/performance_0.20.0.tar.gz"]
+target = "src/performance_0.20.0-c869ab0f.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "37fd1d590fd4a4d6caaa4732ca78f9568fa5847366c6e2a0f3d62b879c391bdf" }
+
+[[targets.packages]]
+package = "coro"
+version = "1.1.0"
+binary = false
+platform = "source"
+dependencies = ["rlang"]
+sources = ["https://p3m.dev/cran/2024-11-06/src/contrib/coro_1.1.0.tar.gz"]
+target = "src/coro_1.1.0-1d04dd14.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "6c9a498006a8ead71ce1a12c492d663481e88cb6805b52bfb1cd688248716acf" }
+
+[[targets.packages]]
 package = "tidyr"
 version = "1.3.2"
 binary = false
@@ -4179,17 +4468,6 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "04c0e6daf0af682af73763a42c027d7171761cdbdbf9ff7a77a0e421343d665a", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
-
-[[targets.packages]]
-package = "coro"
-version = "1.1.0"
-binary = false
-platform = "source"
-dependencies = ["rlang"]
-sources = ["https://p3m.dev/cran/2024-11-06/src/contrib/coro_1.1.0.tar.gz"]
-target = "src/coro_1.1.0-1d04dd14.tar.gz"
-groups = ["dev"]
-metadata = { RemoteHash = "6c9a498006a8ead71ce1a12c492d663481e88cb6805b52bfb1cd688248716acf" }
 
 [[targets.packages]]
 package = "ggplot2"
@@ -4427,26 +4705,20 @@ system_requirements = "xclip (https://github.com/astrand/xclip) or xsel (http://
 metadata = { RemoteHash = "06e87a9c387da33f4ce8de91d037c090b924689b5ff487d3c0c7506bd4c3f1b6" }
 
 [[targets.packages]]
-package = "reticulate"
-version = "1.47.0"
+package = "correlation"
+version = "0.8.8"
 binary = false
 platform = "source"
 dependencies = [
-    "RcppTOML",
-    "here",
-    "rappdirs",
-    "rlang",
-    "jsonlite",
-    "png",
-    "withr",
-    "Rcpp",
-    "Matrix",
+    "parameters",
+    "bayestestR",
+    "datawizard",
+    "insight",
 ]
-sources = ["https://p3m.dev/cran/2026-09-04/src/contrib/reticulate_1.47.0.tar.gz"]
-target = "src/reticulate_1.47.0-ee106fb3.tar.gz"
+sources = ["https://p3m.dev/cran/2025-07-09/src/contrib/correlation_0.8.8.tar.gz"]
+target = "src/correlation_0.8.8-91c43f79.tar.gz"
 groups = ["main"]
-system_requirements = "Python (>= 2.7.0)"
-metadata = { RemoteHash = "5f566b8226b1c12cd4cf833b8c0750a414ca56fa4c5fe5d9a6f71b97147a7619", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+metadata = { RemoteHash = "00cbc42d2310b5941a362feb7e81fb8f67d1e9548a5877117f798d67b867aad4" }
 
 [[targets.packages]]
 package = "blob"
@@ -4473,6 +4745,28 @@ target = "src/insight_1.7.0-a441919b.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "eaeb3c9d23d9478e0902c3d7c30f57a20a2d346d89ad4d7427a274ad4fbe38db" }
 
+[[targets.packages]]
+package = "reticulate"
+version = "1.47.0"
+binary = false
+platform = "source"
+dependencies = [
+    "RcppTOML",
+    "here",
+    "rappdirs",
+    "rlang",
+    "jsonlite",
+    "png",
+    "withr",
+    "Rcpp",
+    "Matrix",
+]
+sources = ["https://p3m.dev/cran/2026-09-04/src/contrib/reticulate_1.47.0.tar.gz"]
+target = "src/reticulate_1.47.0-ee106fb3.tar.gz"
+groups = ["main"]
+system_requirements = "Python (>= 2.7.0)"
+metadata = { RemoteHash = "5f566b8226b1c12cd4cf833b8c0750a414ca56fa4c5fe5d9a6f71b97147a7619", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
 [[targets]]
 r_version = "4.6.2"
 platform = "x86_64-unknown-linux-gnu"
@@ -4480,6 +4774,10 @@ bioc-version = "3.23"
 
 [[targets.direct_dependencies]]
 name = "downlit"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -4831,15 +5129,22 @@ groups = ["main"]
 metadata = { RemoteHash = "d305a5fa11278b649d2d8edc5288bf28009be888a42be58ff8714018e49de0ef" }
 
 [[targets.packages]]
-package = "crayon"
-version = "1.5.3"
+package = "report"
+version = "0.6.4"
 binary = true
 platform = "x86_64-unknown-linux-gnu"
-dependencies = []
-sources = ["https://p3m.dev/cran/2024-06-21/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/crayon_1.5.3.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/crayon_1.5.3-f2d80489.tar.gz"
+dependencies = [
+    "parameters",
+    "performance",
+    "datawizard",
+    "bayestestR",
+    "effectsize",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-05-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/report_0.6.4.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/report_0.6.4-d16bb5a6.tar.gz"
 groups = ["main"]
-metadata = { RemoteHash = "3e74a0685541efb5ea763b92cfd5c859df71c46b0605967a0b5dbb7326e9da69" }
+metadata = { RemoteHash = "a5cbe79f347b1dba58de38197b655664d92523e5b521dc0026a3190b15624819" }
 
 [[targets.packages]]
 package = "cli"
@@ -4856,6 +5161,17 @@ groups = [
 metadata = { RemoteHash = "b2b58d6dd82f5798b335e39c00591686a01fd3e94399ef898e146173e36f18f9" }
 
 [[targets.packages]]
+package = "datawizard"
+version = "1.5.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = ["insight"]
+sources = ["https://p3m.dev/cran/2026-11-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/datawizard_1.5.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/datawizard_1.5.0-426c85b5.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
+
+[[targets.packages]]
 package = "later"
 version = "1.4.8"
 binary = true
@@ -4870,15 +5186,32 @@ groups = ["dev"]
 metadata = { RemoteHash = "ce5d88b3fd1df409eaa21aa53bf20b1a9331f75cd69e7e9b2a27b40d2290d219", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
-package = "datawizard"
-version = "1.5.0"
+package = "patchwork"
+version = "1.3.2"
 binary = true
 platform = "x86_64-unknown-linux-gnu"
-dependencies = ["insight"]
-sources = ["https://p3m.dev/cran/2026-11-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/datawizard_1.5.0.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/datawizard_1.5.0-426c85b5.tar.gz"
+dependencies = [
+    "ggplot2",
+    "gtable",
+    "cli",
+    "farver",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2025-08-26/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/patchwork_1.3.2.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/patchwork_1.3.2-74022778.tar.gz"
 groups = ["main"]
-metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
+metadata = { RemoteHash = "0ec469acfd69d1a4f1a6317c861e6bf000f768c2d5047e3aed6713df9afe27eb" }
+
+[[targets.packages]]
+package = "crayon"
+version = "1.5.3"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-06-21/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/crayon_1.5.3.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/crayon_1.5.3-f2d80489.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "3e74a0685541efb5ea763b92cfd5c859df71c46b0605967a0b5dbb7326e9da69" }
 
 [[targets.packages]]
 package = "DBI"
@@ -5062,18 +5395,19 @@ groups = [
 metadata = { RemoteHash = "ae5d0133421024da72e59a2c406fd63430cf0d74a0f833c40752b325f9875f8f" }
 
 [[targets.packages]]
-package = "evaluate"
-version = "1.0.5"
+package = "parameters"
+version = "0.30.0"
 binary = true
 platform = "x86_64-unknown-linux-gnu"
-dependencies = []
-sources = ["https://p3m.dev/cran/2025-08-28/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/evaluate_1.0.5.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/evaluate_1.0.5-5d48b781.tar.gz"
-groups = [
-    "dev",
-    "main",
+dependencies = [
+    "bayestestR",
+    "datawizard",
+    "insight",
 ]
-metadata = { RemoteHash = "47aac79f889a828a5f8b4756cb972d7c2966bb984cbae17a4bd2389a73270794" }
+sources = ["https://p3m.dev/cran/2026-10-16/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/parameters_0.30.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/parameters_0.30.0-e55af7bb.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "f749ab534388681bd8e1861e3e7bace8a559ff50d3cce72f189871ebb6902d96" }
 
 [[targets.packages]]
 package = "glue"
@@ -5090,19 +5424,18 @@ groups = [
 metadata = { RemoteHash = "1c55905d3efc3d5c199ceb0bd12218e97f0d4c64df6038ff41ecef415478a122" }
 
 [[targets.packages]]
-package = "parameters"
-version = "0.30.0"
+package = "evaluate"
+version = "1.0.5"
 binary = true
 platform = "x86_64-unknown-linux-gnu"
-dependencies = [
-    "bayestestR",
-    "datawizard",
-    "insight",
+dependencies = []
+sources = ["https://p3m.dev/cran/2025-08-28/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/evaluate_1.0.5.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/evaluate_1.0.5-5d48b781.tar.gz"
+groups = [
+    "dev",
+    "main",
 ]
-sources = ["https://p3m.dev/cran/2026-10-16/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/parameters_0.30.0.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/parameters_0.30.0-e55af7bb.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "f749ab534388681bd8e1861e3e7bace8a559ff50d3cce72f189871ebb6902d96" }
+metadata = { RemoteHash = "47aac79f889a828a5f8b4756cb972d7c2966bb984cbae17a4bd2389a73270794" }
 
 [[targets.packages]]
 package = "rmarkdown"
@@ -5448,6 +5781,22 @@ groups = ["main"]
 metadata = { RemoteHash = "5d38f288c752bbb9cea6ff830b8388bdd65a8571fd82d8d96064586bd588cf99" }
 
 [[targets.packages]]
+package = "modelbased"
+version = "0.19.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "parameters",
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-11-23/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/modelbased_0.19.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/modelbased_0.19.0-a660f3e9.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "162e6c4789f4abb6a97f161b26bbd0348173e37320bc6ff408bfd7f31fbf65c1" }
+
+[[targets.packages]]
 package = "mcptools"
 version = "1.0.3"
 binary = true
@@ -5510,6 +5859,28 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "8bf048b49b2d17077138fae758bda56bbd53278d9437f2fdeaedf979c90a13c9" }
+
+[[targets.packages]]
+package = "easystats"
+version = "0.7.6"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "datawizard",
+    "effectsize",
+    "parameters",
+    "see",
+    "performance",
+    "report",
+    "bayestestR",
+    "modelbased",
+    "correlation",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-05-25/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/easystats_0.7.6.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/easystats_0.7.6-f507fc3e.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "661e659f1e578b1f07a56a638dc1777524bb460b6988c8597bb792236278cf02" }
 
 [[targets.packages]]
 package = "bit"
@@ -6127,6 +6498,45 @@ groups = ["main"]
 metadata = { RemoteHash = "433be9bde66234dc76301fb4ffbbc9fc74bab5c14f4548d8ef2fc0065e121ef5" }
 
 [[targets.packages]]
+package = "effectsize"
+version = "1.0.3"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "parameters",
+    "performance",
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-07-09/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/effectsize_1.0.3.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/effectsize_1.0.3-28690ce4.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "38645ff1985461f386f7527b11a35ba946f27e047bfed95cf38f21e07247c52a" }
+
+[[targets.packages]]
+package = "see"
+version = "0.15.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "correlation",
+    "effectsize",
+    "insight",
+    "modelbased",
+    "parameters",
+    "performance",
+    "ggplot2",
+    "patchwork",
+    "datawizard",
+    "bayestestR",
+]
+sources = ["https://p3m.dev/cran/2026-10-17/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/see_0.15.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/see_0.15.0-6cb17784.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "10786c238f7f5eea1a81474e11bc5687d722d3b0dd3af699c3c11956f14de5f2" }
+
+[[targets.packages]]
 package = "commonmark"
 version = "2.0.0"
 binary = true
@@ -6136,17 +6546,6 @@ sources = ["https://p3m.dev/cran/2025-07-08/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/commonmark_2.0.0-0388f93a.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "7f47d7f9f4ff5d1e2a73a69f6e233d2ddbafae97944ddf664a6000aa94936904" }
-
-[[targets.packages]]
-package = "RcppTOML"
-version = "0.2.3"
-binary = true
-platform = "x86_64-unknown-linux-gnu"
-dependencies = ["Rcpp"]
-sources = ["https://p3m.dev/cran/2026-07-06/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/RcppTOML_0.2.3.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/RcppTOML_0.2.3-5ee930d7.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "rappdirs"
@@ -6190,6 +6589,17 @@ sources = ["https://p3m.dev/cran/2026-10-19/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/readxl_1.6.0-4aa7742a.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "16077587d5188449819a465c7b2065934653f80e36710da911ae238f772b36d1", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, progress@1.2.3=ea2b079b894de85c3ab12088c9c52aec06432245047a961d5b4b8aa6889f9276" }
+
+[[targets.packages]]
+package = "RcppTOML"
+version = "0.2.3"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = ["Rcpp"]
+sources = ["https://p3m.dev/cran/2026-07-06/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/RcppTOML_0.2.3.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/RcppTOML_0.2.3-5ee930d7.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "base64enc"
@@ -6416,6 +6826,21 @@ sources = ["https://p3m.dev/cran/2024-11-06/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/coro_1.1.0-1d04dd14.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "6c9a498006a8ead71ce1a12c492d663481e88cb6805b52bfb1cd688248716acf" }
+
+[[targets.packages]]
+package = "performance"
+version = "0.20.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-11-21/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/performance_0.20.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/performance_0.20.0-c869ab0f.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "37fd1d590fd4a4d6caaa4732ca78f9568fa5847366c6e2a0f3d62b879c391bdf" }
 
 [[targets.packages]]
 package = "ggplot2"
@@ -6649,25 +7074,20 @@ groups = [
 metadata = { RemoteHash = "06e87a9c387da33f4ce8de91d037c090b924689b5ff487d3c0c7506bd4c3f1b6" }
 
 [[targets.packages]]
-package = "reticulate"
-version = "1.47.0"
+package = "correlation"
+version = "0.8.8"
 binary = true
 platform = "x86_64-unknown-linux-gnu"
 dependencies = [
-    "RcppTOML",
-    "here",
-    "rappdirs",
-    "rlang",
-    "jsonlite",
-    "png",
-    "withr",
-    "Rcpp",
-    "Matrix",
+    "parameters",
+    "bayestestR",
+    "datawizard",
+    "insight",
 ]
-sources = ["https://p3m.dev/cran/2026-09-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/reticulate_1.47.0.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/reticulate_1.47.0-7f1412a7.tar.gz"
+sources = ["https://p3m.dev/cran/2025-07-09/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/correlation_0.8.8.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/correlation_0.8.8-91c43f79.tar.gz"
 groups = ["main"]
-metadata = { RemoteHash = "5f566b8226b1c12cd4cf833b8c0750a414ca56fa4c5fe5d9a6f71b97147a7619", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+metadata = { RemoteHash = "00cbc42d2310b5941a362feb7e81fb8f67d1e9548a5877117f798d67b867aad4" }
 
 [[targets.packages]]
 package = "blob"
@@ -6694,6 +7114,27 @@ target = "bin/linux/manylinux_2_28-x86_64/4.6/insight_1.7.0-a441919b.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "eaeb3c9d23d9478e0902c3d7c30f57a20a2d346d89ad4d7427a274ad4fbe38db" }
 
+[[targets.packages]]
+package = "reticulate"
+version = "1.47.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "RcppTOML",
+    "here",
+    "rappdirs",
+    "rlang",
+    "jsonlite",
+    "png",
+    "withr",
+    "Rcpp",
+    "Matrix",
+]
+sources = ["https://p3m.dev/cran/2026-09-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/reticulate_1.47.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/reticulate_1.47.0-7f1412a7.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "5f566b8226b1c12cd4cf833b8c0750a414ca56fa4c5fe5d9a6f71b97147a7619", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
 [[targets]]
 r_version = "4.6.2"
 platform = "x86_64-w64-mingw32"
@@ -6701,6 +7142,10 @@ bioc-version = "3.23"
 
 [[targets.direct_dependencies]]
 name = "downlit"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -7052,15 +7497,22 @@ groups = ["main"]
 metadata = { RemoteHash = "d305a5fa11278b649d2d8edc5288bf28009be888a42be58ff8714018e49de0ef" }
 
 [[targets.packages]]
-package = "crayon"
-version = "1.5.3"
+package = "report"
+version = "0.6.4"
 binary = true
 platform = "x86_64-w64-mingw32"
-dependencies = []
-sources = ["https://p3m.dev/cran/2024-06-21/bin/windows/contrib/4.6/crayon_1.5.3.zip"]
-target = "bin/windows/4.6/crayon_1.5.3-f2d80489.zip"
+dependencies = [
+    "parameters",
+    "performance",
+    "datawizard",
+    "bayestestR",
+    "effectsize",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-05-05/bin/windows/contrib/4.6/report_0.6.4.zip"]
+target = "bin/windows/4.6/report_0.6.4-d16bb5a6.zip"
 groups = ["main"]
-metadata = { RemoteHash = "3e74a0685541efb5ea763b92cfd5c859df71c46b0605967a0b5dbb7326e9da69" }
+metadata = { RemoteHash = "a5cbe79f347b1dba58de38197b655664d92523e5b521dc0026a3190b15624819" }
 
 [[targets.packages]]
 package = "cli"
@@ -7077,6 +7529,17 @@ groups = [
 metadata = { RemoteHash = "b2b58d6dd82f5798b335e39c00591686a01fd3e94399ef898e146173e36f18f9" }
 
 [[targets.packages]]
+package = "datawizard"
+version = "1.5.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["insight"]
+sources = ["https://p3m.dev/cran/2026-11-05/bin/windows/contrib/4.6/datawizard_1.5.0.zip"]
+target = "bin/windows/4.6/datawizard_1.5.0-426c85b5.zip"
+groups = ["main"]
+metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
+
+[[targets.packages]]
 package = "later"
 version = "1.4.8"
 binary = true
@@ -7091,15 +7554,32 @@ groups = ["dev"]
 metadata = { RemoteHash = "ce5d88b3fd1df409eaa21aa53bf20b1a9331f75cd69e7e9b2a27b40d2290d219", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
-package = "datawizard"
-version = "1.5.0"
+package = "patchwork"
+version = "1.3.2"
 binary = true
 platform = "x86_64-w64-mingw32"
-dependencies = ["insight"]
-sources = ["https://p3m.dev/cran/2026-11-05/bin/windows/contrib/4.6/datawizard_1.5.0.zip"]
-target = "bin/windows/4.6/datawizard_1.5.0-426c85b5.zip"
+dependencies = [
+    "ggplot2",
+    "gtable",
+    "cli",
+    "farver",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2025-08-26/bin/windows/contrib/4.6/patchwork_1.3.2.zip"]
+target = "bin/windows/4.6/patchwork_1.3.2-74022778.zip"
 groups = ["main"]
-metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
+metadata = { RemoteHash = "0ec469acfd69d1a4f1a6317c861e6bf000f768c2d5047e3aed6713df9afe27eb" }
+
+[[targets.packages]]
+package = "crayon"
+version = "1.5.3"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-06-21/bin/windows/contrib/4.6/crayon_1.5.3.zip"]
+target = "bin/windows/4.6/crayon_1.5.3-f2d80489.zip"
+groups = ["main"]
+metadata = { RemoteHash = "3e74a0685541efb5ea763b92cfd5c859df71c46b0605967a0b5dbb7326e9da69" }
 
 [[targets.packages]]
 package = "DBI"
@@ -7283,18 +7763,19 @@ groups = [
 metadata = { RemoteHash = "ae5d0133421024da72e59a2c406fd63430cf0d74a0f833c40752b325f9875f8f" }
 
 [[targets.packages]]
-package = "evaluate"
-version = "1.0.5"
+package = "parameters"
+version = "0.30.0"
 binary = true
 platform = "x86_64-w64-mingw32"
-dependencies = []
-sources = ["https://p3m.dev/cran/2025-08-28/bin/windows/contrib/4.6/evaluate_1.0.5.zip"]
-target = "bin/windows/4.6/evaluate_1.0.5-5d48b781.zip"
-groups = [
-    "dev",
-    "main",
+dependencies = [
+    "bayestestR",
+    "datawizard",
+    "insight",
 ]
-metadata = { RemoteHash = "47aac79f889a828a5f8b4756cb972d7c2966bb984cbae17a4bd2389a73270794" }
+sources = ["https://p3m.dev/cran/2026-10-16/bin/windows/contrib/4.6/parameters_0.30.0.zip"]
+target = "bin/windows/4.6/parameters_0.30.0-e55af7bb.zip"
+groups = ["main"]
+metadata = { RemoteHash = "f749ab534388681bd8e1861e3e7bace8a559ff50d3cce72f189871ebb6902d96" }
 
 [[targets.packages]]
 package = "glue"
@@ -7311,19 +7792,18 @@ groups = [
 metadata = { RemoteHash = "1c55905d3efc3d5c199ceb0bd12218e97f0d4c64df6038ff41ecef415478a122" }
 
 [[targets.packages]]
-package = "parameters"
-version = "0.30.0"
+package = "evaluate"
+version = "1.0.5"
 binary = true
 platform = "x86_64-w64-mingw32"
-dependencies = [
-    "bayestestR",
-    "datawizard",
-    "insight",
+dependencies = []
+sources = ["https://p3m.dev/cran/2025-08-28/bin/windows/contrib/4.6/evaluate_1.0.5.zip"]
+target = "bin/windows/4.6/evaluate_1.0.5-5d48b781.zip"
+groups = [
+    "dev",
+    "main",
 ]
-sources = ["https://p3m.dev/cran/2026-10-16/bin/windows/contrib/4.6/parameters_0.30.0.zip"]
-target = "bin/windows/4.6/parameters_0.30.0-e55af7bb.zip"
-groups = ["main"]
-metadata = { RemoteHash = "f749ab534388681bd8e1861e3e7bace8a559ff50d3cce72f189871ebb6902d96" }
+metadata = { RemoteHash = "47aac79f889a828a5f8b4756cb972d7c2966bb984cbae17a4bd2389a73270794" }
 
 [[targets.packages]]
 package = "rmarkdown"
@@ -7669,6 +8149,22 @@ groups = ["main"]
 metadata = { RemoteHash = "5d38f288c752bbb9cea6ff830b8388bdd65a8571fd82d8d96064586bd588cf99" }
 
 [[targets.packages]]
+package = "modelbased"
+version = "0.19.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "parameters",
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-11-23/bin/windows/contrib/4.6/modelbased_0.19.0.zip"]
+target = "bin/windows/4.6/modelbased_0.19.0-a660f3e9.zip"
+groups = ["main"]
+metadata = { RemoteHash = "162e6c4789f4abb6a97f161b26bbd0348173e37320bc6ff408bfd7f31fbf65c1" }
+
+[[targets.packages]]
 package = "mcptools"
 version = "1.0.3"
 binary = true
@@ -7731,6 +8227,28 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "8bf048b49b2d17077138fae758bda56bbd53278d9437f2fdeaedf979c90a13c9" }
+
+[[targets.packages]]
+package = "easystats"
+version = "0.7.6"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "datawizard",
+    "effectsize",
+    "parameters",
+    "see",
+    "performance",
+    "report",
+    "bayestestR",
+    "modelbased",
+    "correlation",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-05-25/bin/windows/contrib/4.6/easystats_0.7.6.zip"]
+target = "bin/windows/4.6/easystats_0.7.6-f507fc3e.zip"
+groups = ["main"]
+metadata = { RemoteHash = "661e659f1e578b1f07a56a638dc1777524bb460b6988c8597bb792236278cf02" }
 
 [[targets.packages]]
 package = "bit"
@@ -8348,6 +8866,45 @@ groups = ["main"]
 metadata = { RemoteHash = "433be9bde66234dc76301fb4ffbbc9fc74bab5c14f4548d8ef2fc0065e121ef5" }
 
 [[targets.packages]]
+package = "effectsize"
+version = "1.0.3"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "parameters",
+    "performance",
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-07-09/bin/windows/contrib/4.6/effectsize_1.0.3.zip"]
+target = "bin/windows/4.6/effectsize_1.0.3-28690ce4.zip"
+groups = ["main"]
+metadata = { RemoteHash = "38645ff1985461f386f7527b11a35ba946f27e047bfed95cf38f21e07247c52a" }
+
+[[targets.packages]]
+package = "see"
+version = "0.15.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "correlation",
+    "effectsize",
+    "insight",
+    "modelbased",
+    "parameters",
+    "performance",
+    "ggplot2",
+    "patchwork",
+    "datawizard",
+    "bayestestR",
+]
+sources = ["https://p3m.dev/cran/2026-10-17/bin/windows/contrib/4.6/see_0.15.0.zip"]
+target = "bin/windows/4.6/see_0.15.0-6cb17784.zip"
+groups = ["main"]
+metadata = { RemoteHash = "10786c238f7f5eea1a81474e11bc5687d722d3b0dd3af699c3c11956f14de5f2" }
+
+[[targets.packages]]
 package = "commonmark"
 version = "2.0.0"
 binary = true
@@ -8357,17 +8914,6 @@ sources = ["https://p3m.dev/cran/2025-07-08/bin/windows/contrib/4.6/commonmark_2
 target = "bin/windows/4.6/commonmark_2.0.0-0388f93a.zip"
 groups = ["dev"]
 metadata = { RemoteHash = "7f47d7f9f4ff5d1e2a73a69f6e233d2ddbafae97944ddf664a6000aa94936904" }
-
-[[targets.packages]]
-package = "RcppTOML"
-version = "0.2.3"
-binary = true
-platform = "x86_64-w64-mingw32"
-dependencies = ["Rcpp"]
-sources = ["https://p3m.dev/cran/2026-07-06/bin/windows/contrib/4.6/RcppTOML_0.2.3.zip"]
-target = "bin/windows/4.6/RcppTOML_0.2.3-5ee930d7.zip"
-groups = ["main"]
-metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "rappdirs"
@@ -8411,6 +8957,17 @@ sources = ["https://p3m.dev/cran/2026-10-19/bin/windows/contrib/4.6/readxl_1.6.0
 target = "bin/windows/4.6/readxl_1.6.0-4aa7742a.zip"
 groups = ["main"]
 metadata = { RemoteHash = "16077587d5188449819a465c7b2065934653f80e36710da911ae238f772b36d1", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, progress@1.2.3=ea2b079b894de85c3ab12088c9c52aec06432245047a961d5b4b8aa6889f9276" }
+
+[[targets.packages]]
+package = "RcppTOML"
+version = "0.2.3"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["Rcpp"]
+sources = ["https://p3m.dev/cran/2026-07-06/bin/windows/contrib/4.6/RcppTOML_0.2.3.zip"]
+target = "bin/windows/4.6/RcppTOML_0.2.3-5ee930d7.zip"
+groups = ["main"]
+metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "base64enc"
@@ -8637,6 +9194,21 @@ sources = ["https://p3m.dev/cran/2024-11-06/bin/windows/contrib/4.6/coro_1.1.0.z
 target = "bin/windows/4.6/coro_1.1.0-1d04dd14.zip"
 groups = ["dev"]
 metadata = { RemoteHash = "6c9a498006a8ead71ce1a12c492d663481e88cb6805b52bfb1cd688248716acf" }
+
+[[targets.packages]]
+package = "performance"
+version = "0.20.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-11-21/bin/windows/contrib/4.6/performance_0.20.0.zip"]
+target = "bin/windows/4.6/performance_0.20.0-c869ab0f.zip"
+groups = ["main"]
+metadata = { RemoteHash = "37fd1d590fd4a4d6caaa4732ca78f9568fa5847366c6e2a0f3d62b879c391bdf" }
 
 [[targets.packages]]
 package = "ggplot2"
@@ -8870,25 +9442,20 @@ groups = [
 metadata = { RemoteHash = "06e87a9c387da33f4ce8de91d037c090b924689b5ff487d3c0c7506bd4c3f1b6" }
 
 [[targets.packages]]
-package = "reticulate"
-version = "1.47.0"
+package = "correlation"
+version = "0.8.8"
 binary = true
 platform = "x86_64-w64-mingw32"
 dependencies = [
-    "RcppTOML",
-    "here",
-    "rappdirs",
-    "rlang",
-    "jsonlite",
-    "png",
-    "withr",
-    "Rcpp",
-    "Matrix",
+    "parameters",
+    "bayestestR",
+    "datawizard",
+    "insight",
 ]
-sources = ["https://p3m.dev/cran/2026-09-04/bin/windows/contrib/4.6/reticulate_1.47.0.zip"]
-target = "bin/windows/4.6/reticulate_1.47.0-7f1412a7.zip"
+sources = ["https://p3m.dev/cran/2025-07-09/bin/windows/contrib/4.6/correlation_0.8.8.zip"]
+target = "bin/windows/4.6/correlation_0.8.8-91c43f79.zip"
 groups = ["main"]
-metadata = { RemoteHash = "5f566b8226b1c12cd4cf833b8c0750a414ca56fa4c5fe5d9a6f71b97147a7619", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+metadata = { RemoteHash = "00cbc42d2310b5941a362feb7e81fb8f67d1e9548a5877117f798d67b867aad4" }
 
 [[targets.packages]]
 package = "blob"
@@ -8914,3 +9481,24 @@ sources = ["https://p3m.dev/cran/2026-10-31/bin/windows/contrib/4.6/insight_1.7.
 target = "bin/windows/4.6/insight_1.7.0-a441919b.zip"
 groups = ["main"]
 metadata = { RemoteHash = "eaeb3c9d23d9478e0902c3d7c30f57a20a2d346d89ad4d7427a274ad4fbe38db" }
+
+[[targets.packages]]
+package = "reticulate"
+version = "1.47.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "RcppTOML",
+    "here",
+    "rappdirs",
+    "rlang",
+    "jsonlite",
+    "png",
+    "withr",
+    "Rcpp",
+    "Matrix",
+]
+sources = ["https://p3m.dev/cran/2026-09-04/bin/windows/contrib/4.6/reticulate_1.47.0.zip"]
+target = "bin/windows/4.6/reticulate_1.47.0-7f1412a7.zip"
+groups = ["main"]
+metadata = { RemoteHash = "5f566b8226b1c12cd4cf833b8c0750a414ca56fa4c5fe5d9a6f71b97147a7619", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }

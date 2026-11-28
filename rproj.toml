@@ -12,6 +12,7 @@ rmarkdown = "*"
 reticulate = "*"
 parameters = "*"
 downlit = "*"
+easystats = "*"
 
 [dependency-groups.dev]
 btw = "*"

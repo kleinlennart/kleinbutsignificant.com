@@ -47,7 +47,13 @@ const projects = defineCollection({
       type: z.enum(PROJECT_TYPES).default('website'),
       /** Reports: publication date (shown as month + year; reports sort newest first). */
       published: z.coerce.date().optional(),
+      /** Reports: the report file itself. When set, the shelf cover opens it and `url` becomes a link below. */
+      pdf: z.url().optional(),
+      /** Reports with a `pdf`: text of the link to `url` below the cover. */
+      urlLabel: z.string().default('Press release'),
       cover: image().optional(),
+      /** Reports: inner pages the shelf riffles through on hover/focus (rendered like the cover). */
+      peek: z.array(image()).optional(),
       draft: z.boolean().default(false),
     }),
 });

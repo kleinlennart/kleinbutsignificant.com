@@ -84,12 +84,13 @@ A repo counts as listed if its name matches a `repo:` (case-insensitive) or its 
 
 Reports are publications the owner wrote or contributed to.
 
-- Get the PDF (from the owner, or linked from the report page) into the scratchpad. Render page 1 as the cover:
+- Get the PDF (from the owner, or linked from the report page) into `data/<org>/` (gitignored, so it's there for re-renders). Render page 1 as the cover, a 150 dpi PNG (Astro serves sized WebP; SVG renders of PDF pages run to megabytes):
   ```sh
-  pdftocairo -svg -f 1 -l 1 report.pdf content/projects/images/report-<org>-<slug>.svg
+  pdftocairo -png -r 150 -singlefile -f 1 -l 1 data/<org>/<slug>.pdf content/projects/images/report-<org>-<slug>
   ```
+- Optional `peek`: 3–4 inner pages the shelf riffles through on hover (design and dataviz pages, not the foreword or contents). Render a contact sheet of all pages, propose picks to the owner, then render each pick as a 75 dpi JPEG (`pdftoppm -r 75 -jpeg -jpegopt quality=90 -singlefile`; it only shows at shelf size, and pages with photos are heavy as PNG) named `report-<org>-<slug>-p<NN>` (NN = PDF page, zero-padded) and list them under `peek:` in the frontmatter.
   For Social Change Lab reports, `uv run python scripts/scl-reports.py --covers --only <slug>` does the search and the cover in one step.
-- Frontmatter: `kind: report`, `published: "YYYY-MM-DD"` (with a short comment on where the date comes from, e.g. `# cover: August 2024`), `url` pointing to the report page, and `cover`. No `order` or `years`. The `summary` follows the group's pattern: SCL uses `"Social Change Lab · Authors"`, UN uses `"Report of the Secretary-General · …"`, CRAF'd uses the report's own tagline. Quote titles that contain a colon.
+- Frontmatter: `kind: report`, `published: "YYYY-MM-DD"` (with a short comment on where the date comes from, e.g. `# cover: August 2024`), `url` pointing to the report page, `pdf` with the report file's own URL when there is one (the shelf cover then opens the PDF and `url` shows as a "Press release ↗" link below), and `cover`. No `order` or `years`. The `summary` follows the group's pattern: SCL uses `"Social Change Lab · Authors"`, UN uses `"Report of the Secretary-General · …"`, CRAF'd uses the report's own tagline. Quote titles that contain a colon.
 
 ## Editing existing entries
 

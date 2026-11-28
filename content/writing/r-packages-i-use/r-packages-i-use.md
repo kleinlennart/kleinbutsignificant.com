@@ -57,6 +57,7 @@ Sibling: "Python packages I use", same structure, later.
 
 ## Data import and wrangling
 
+- [tidylog](https://github.com/elbersb/tidylog): TODO why
 - TODO: picks beyond the tidyverse basics
 
 ## Modelling and stats
@@ -77,6 +78,9 @@ Sibling: "Python packages I use", same structure, later.
 
 Table 1
 </div>
+
+- [gtsummary](https://www.danieldsjoberg.com/gtsummary/): TODO why
+  - [gt](https://gt.rstudio.com/): TODO why
 
 ## Plots and colour
 

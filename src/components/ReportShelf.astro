@@ -1,7 +1,9 @@
 ---
-// Reports as title pages standing on a shelf, newest first. Covers are vector SVGs of the
-// PDF's first page (crisp at any zoom); without a cover, a typographic stand-in is drawn.
+// Reports as title pages standing on a shelf, newest first. Covers are raster renders of the
+// PDF's first page; without a cover, a typographic stand-in is drawn. Reports with `peek` pages
+// riffle through them on hover (mouse/pen) or keyboard focus; the pages load on first use.
 import type { CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import { capsSafe } from '../lib/text';
 
 interface Props {
@@ -13,22 +15,36 @@ const reports = [...Astro.props.reports].sort(
 const real = (v?: string) => (v && !v.startsWith('TODO') ? v : undefined);
 const monthYear = (d?: Date) =>
   d?.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Covers are at most 13.5rem wide (--cover-w); 432px covers 2× screens.
+const sizes = '(min-width: 48rem) 13.5rem, 28vw';
+const peekUrls = async (r: CollectionEntry<'projects'>) =>
+  r.data.peek?.length
+    ? JSON.stringify(
+        await Promise.all(
+          r.data.peek.map(async (src) => (await getImage({ src, width: 432 })).src),
+        ),
+      )
+    : undefined;
+const items = await Promise.all(reports.map(async (r) => ({ r, peek: await peekUrls(r) })));
 ---
 
 <ul class="books">
-  {reports.map((r) => {
-    const href = r.data.url;
+  {items.map(({ r, peek }) => {
+    // The cover opens the report itself; its web page (if both exist) gets a link below.
+    const href = r.data.pdf ?? r.data.url;
+    const page = r.data.pdf && r.data.url;
     const Tag = href ? 'a' : 'div';
     const cover = r.data.cover;
     return (
       <li class:list={[{ draft: r.data.draft }]}>
         <Tag class="book" {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}>
-          <div class="cover">
+          <div class="cover" data-peek={cover && peek}>
             {cover ? (
-              <img
-                src={cover.src}
-                width={cover.width}
-                height={cover.height}
+              <Image
+                src={cover}
+                width={432}
+                widths={[216, 432]}
+                sizes={sizes}
                 alt={`Title page: ${r.data.title}`}
                 loading="lazy"
                 decoding="async"
@@ -52,10 +68,111 @@ const monthYear = (d?: Date) =>
             {monthYear(r.data.published)}
           </time>
         )}
+        {page && (
+          <a class="page-link" href={page} target="_blank" rel="noopener noreferrer">
+            {r.data.urlLabel} <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </li>
     );
   })}
 </ul>
+
+<script>
+  // One pass on hover or keyboard focus: cover → peek pages → back to the cover, then rest.
+  const PACE = 800; // ms per page
+  const FADE = 400; // crossfade duration
+  const START = 150; // short enough that the first page shows while the pointer is still arriving
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  class Riffle {
+    layers: HTMLImageElement[];
+    ready: Promise<unknown>[] = [Promise.resolve()];
+    idx = 0;
+    z = 1;
+    active = false;
+    timer?: ReturnType<typeof setTimeout>;
+    loaded = false;
+
+    constructor(
+      readonly box: HTMLElement,
+      readonly urls: string[],
+    ) {
+      this.layers = [box.querySelector('img')!];
+    }
+
+    load() {
+      if (this.loaded) return;
+      this.loaded = true;
+      for (const url of this.urls) {
+        const img = new Image();
+        img.className = 'page';
+        img.alt = '';
+        img.decoding = 'async';
+        img.src = url;
+        this.box.append(img);
+        this.layers.push(img);
+        this.ready.push(img.decode().catch(() => {}));
+      }
+    }
+
+    start() {
+      if (reduceMotion.matches || this.active) return;
+      this.load();
+      this.active = true;
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.step(), START);
+    }
+
+    async step() {
+      if (!this.active) return;
+      const next = (this.idx + 1) % this.layers.length;
+      await this.ready[next];
+      if (!this.active) return;
+      this.show(next);
+      // Back on the cover: the pass is over until the next hover.
+      if (next === 0) this.active = false;
+      else this.timer = setTimeout(() => this.step(), PACE);
+    }
+
+    stop() {
+      this.active = false;
+      clearTimeout(this.timer);
+      if (this.idx !== 0) this.show(0);
+    }
+
+    /** Finish any running fade and show exactly the current layer. */
+    settle() {
+      this.layers.forEach((l, i) => {
+        l.getAnimations().forEach((a) => a.cancel());
+        l.style.opacity = i === this.idx ? '1' : '0';
+      });
+      this.layers[this.idx].style.zIndex = String(this.z);
+    }
+
+    show(next: number) {
+      this.settle();
+      const layer = this.layers[next];
+      this.idx = next;
+      layer.style.zIndex = String(++this.z);
+      layer.style.opacity = '1';
+      layer
+        .animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE, easing: 'ease' })
+        .finished.then(() => this.idx === next && this.settle())
+        .catch(() => {});
+    }
+  }
+
+  for (const box of document.querySelectorAll<HTMLElement>('.cover[data-peek]')) {
+    const riffle = new Riffle(box, JSON.parse(box.dataset.peek!));
+    const book = box.closest<HTMLElement>('.book')!;
+    // Mouse and pen only: on touch a tap opens the report.
+    book.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && riffle.start());
+    book.addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && riffle.stop());
+    book.addEventListener('focusin', () => book.matches(':focus-visible') && riffle.start());
+    book.addEventListener('focusout', () => riffle.stop());
+  }
+</script>
 
 <style>
   .books {
@@ -81,6 +198,7 @@ const monthYear = (d?: Date) =>
   }
   /* The title page stands on a ledge: portrait page, spine shading, soft drop shadow. */
   .cover {
+    position: relative;
     aspect-ratio: 612 / 792;
     background: #fff;
     border-radius: 2px 4px 4px 2px;
@@ -94,11 +212,19 @@ const monthYear = (d?: Date) =>
       transform 0.2s ease,
       box-shadow 0.2s ease;
   }
-  .cover img {
+  /* Riffle pages are added by the script, so these rules can't be scoped. */
+  .cover :global(img) {
+    position: relative;
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    background: #fff;
+  }
+  .cover :global(img.page) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
   }
   a.book:hover .cover,
   a.book:focus-visible .cover {
@@ -134,6 +260,18 @@ const monthYear = (d?: Date) =>
     font-size: 0.8125rem;
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
+  }
+  .page-link {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+  .page-link:hover,
+  .page-link:focus-visible {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
   .standin {

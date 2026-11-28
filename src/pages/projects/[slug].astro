@@ -18,7 +18,7 @@ const link = (href?: string) =>
     ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${new URL(href).host.replace(/^www\./, '')}</a>`
     : undefined;
 const summary = d.summary.startsWith('TODO') ? undefined : d.summary;
-// Share image: the cover (16:10, 1200 wide); SVG report covers fall back to the headshot.
+// Share image: the cover, 1200 wide (website covers are 16:10, report title pages portrait).
 const shareImage = d.cover && (await shareImageUrl(d.cover, Astro.site, { width: 1200 }));
 ---
 
