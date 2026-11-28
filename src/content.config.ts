@@ -52,6 +52,13 @@ const projects = defineCollection({
       /** Reports with a `pdf`: text of the link to `url` below the cover. */
       urlLabel: z.string().default('Press release'),
       cover: image().optional(),
+      /** Website cards: muted video in content/projects/videos/ (e.g. ./videos/x.mp4), played over the cover on hover. */
+      clip: z
+        .string()
+        .regex(/^\.\/videos\/[^/]+\.mp4$/)
+        .optional(),
+      /** Website cards: launch/announcement post, linked as "Launch post ↗" below the card. */
+      post: z.url().optional(),
       /** Reports: inner pages the shelf riffles through on hover/focus (rendered like the cover). */
       peek: z.array(image()).optional(),
       draft: z.boolean().default(false),

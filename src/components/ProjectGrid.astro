@@ -1,6 +1,7 @@
 ---
 // Website cards: screenshot, year · domain, title, blurb, collaborators.
 // A card opens the live site in a new tab; projects with a written-up body open their detail page instead.
+// Optional: `clip` plays a muted video over the screenshot on hover; `post` links a launch post below.
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { SOCIAL } from '../consts';
@@ -24,6 +25,18 @@ const isGitHub = (url?: string) => Boolean(url) && new URL(url!).host === 'githu
 const githubIcon = SOCIAL.find((s) => s.label === 'GitHub')?.icon;
 const hasBody = (p: CollectionEntry<'projects'>) =>
   Boolean(p.body?.replace(/<!--[\s\S]*?-->/g, '').trim());
+// Hover clips live in content/projects/videos/; Vite bundles them under a hashed URL.
+const clipUrls = import.meta.glob<string>('/content/projects/videos/*.mp4', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const clipUrl = (clip?: string) => {
+  if (!clip) return undefined;
+  const url = clipUrls[`/content/projects/videos/${clip.replace('./videos/', '')}`];
+  if (!url) throw new Error(`Project clip not found: ${clip}`);
+  return url;
+};
 ---
 
 <ul class="grid">
@@ -32,6 +45,7 @@ const hasBody = (p: CollectionEntry<'projects'>) =>
     const href = external ? p.data.url : `/projects/${p.id}/`;
     const host = domain(p.data.url);
     const year = real(p.data.years);
+    const clip = p.data.cover && clipUrl(p.data.clip);
     return (
       <li class:list={[{ draft: p.data.draft }]}>
         <a
@@ -49,6 +63,16 @@ const hasBody = (p: CollectionEntry<'projects'>) =>
               />
             ) : (
               <span class="placeholder">{domain(p.data.url) ?? p.data.title}</span>
+            )}
+            {clip && (
+              <video
+                class="clip"
+                data-src={clip}
+                muted
+                playsinline
+                preload="none"
+                aria-hidden="true"
+              />
             )}
           </div>
           {(host || year) && (
@@ -82,10 +106,54 @@ const hasBody = (p: CollectionEntry<'projects'>) =>
           </span>
           {real(p.data.summary) && <span class="summary">{p.data.summary}</span>}
         </a>
+        {p.data.post && (
+          <a class="post-link" href={p.data.post} target="_blank" rel="noopener noreferrer">
+            Launch post <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </li>
     );
   })}
 </ul>
+
+<script>
+  // Hover clips: one muted pass over the screenshot, then back to it. The video loads on first hover.
+  const START = 150; // ms; quick enough that hovering visibly does something
+  const FADE = 400; // matches the .clip opacity transition
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const video of document.querySelectorAll<HTMLVideoElement>('video.clip[data-src]')) {
+    const card = video.closest<HTMLElement>('.card')!;
+    let on = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    video.addEventListener('playing', () => on && video.classList.add('playing'));
+    video.addEventListener('ended', () => {
+      on = false;
+      video.classList.remove('playing');
+    });
+    const start = () => {
+      if (reduceMotion.matches || on) return;
+      on = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!video.getAttribute('src')) video.src = video.dataset.src!;
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }, START);
+    };
+    const stop = () => {
+      on = false;
+      clearTimeout(timer);
+      video.classList.remove('playing');
+      timer = setTimeout(() => video.pause(), FADE);
+    };
+    // Mouse and pen only: on touch a tap opens the site.
+    card.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && start());
+    card.addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && stop());
+    card.addEventListener('focusin', () => card.matches(':focus-visible') && start());
+    card.addEventListener('focusout', stop);
+  }
+</script>
 
 <style>
   .grid {
@@ -104,6 +172,7 @@ const hasBody = (p: CollectionEntry<'projects'>) =>
     color: inherit;
   }
   .shot {
+    position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-radius: 6px;
@@ -120,6 +189,32 @@ const hasBody = (p: CollectionEntry<'projects'>) =>
     height: 100%;
     object-fit: cover;
     object-position: top;
+  }
+  .clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .clip.playing {
+    opacity: 1;
+  }
+  .post-link {
+    display: inline-block;
+    margin-top: var(--space-1);
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+  .post-link:hover,
+  .post-link:focus-visible {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
   .placeholder {
     display: grid;

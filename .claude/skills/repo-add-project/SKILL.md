@@ -15,6 +15,7 @@ The owner adds projects often and wants it quick and consistent. The agent does 
 - `kind: website` (default) shows as a screenshot card that opens `url`. `kind: report` shows on a shelf by `published` date with a title-page cover.
 - Within a group, cards sort by `order` (ascending), then title. Newest goes on top.
 - Covers live in `content/projects/images/`, referenced as `cover: ./images/<file>`. The rules are in `docs/STYLE.md`.
+- Website cards can opt into `clip: ./videos/<slug>.mp4` (a muted video in `content/projects/videos/`, played once over the cover on hover; encode 16:10, H.264, no audio, `-movflags +faststart`, keep it around 1–2 MB; a square social video gets blurred edge-smear side bars, see `un-mandate-registry`) and `post: <url>` (a launch/announcement post, shown as "Launch post ↗" below the card). Source videos go in the gitignored `data/`.
 
 ## Field conventions (website)
 

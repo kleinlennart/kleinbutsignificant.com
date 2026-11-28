@@ -51,3 +51,5 @@ scripts/scl-reports.py
 # in .rvenvlib instead.
 /.rvenv/
 # rig rvenv end
+
+private/
