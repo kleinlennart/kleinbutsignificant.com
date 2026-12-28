@@ -24,6 +24,7 @@ const shareImage = d.cover && (await shareImageUrl(d.cover, Astro.site, { width:
 
 <Article
   title={d.title}
+  subtitle={summary}
   description={summary}
   image={shareImage}
   kicker="Project"

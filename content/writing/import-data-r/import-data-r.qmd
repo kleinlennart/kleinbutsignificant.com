@@ -2,7 +2,7 @@
 title: "A Political Scientist's Guide to Getting Data into R"
 date: '2026-12-28'
 # updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
-description: Best practices for importing social science data
+subtitle: Best practices for importing social science data
 tags: [R, tidyverse, packages, data, surveys, political science, guide] # from src/tags.json
 showToc: true # table of contents beside the post
 numberSections: true # 1, 2, 3 beside the section headings

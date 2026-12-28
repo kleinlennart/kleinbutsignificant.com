@@ -6,6 +6,10 @@ Each entry: what was decided, why, what else was considered. If a decision chang
 
 ## 2026-12-28
 
+### Subtitle and description are separate
+
+`subtitle` shows under the title, `description` only where a post is shared (link previews, search results, RSS, `llms.txt`). One field did both before, so a post without a subtitle was shared with the site's general text. Without a `description`, the subtitle is used. Project and other pages keep one field.
+
 ### Small signs after links: ↗ to other sites, ° to other posts
 
 The ↗ is the one from the project cards; the ° marks links between posts, as on LessWrong. An → like on the home page was tried first. Only links in running text get a sign. Not {packages} (they have their hex), functions in code font, or written-out URLs: those already show what they are, and an arrow on each would clutter the text.
@@ -30,7 +34,7 @@ Posts use the tags in [tags.json](../src/tags.json); `pnpm lint:prose` reports a
 
 ### Share images: a title card per post
 
-`shareImage` in the frontmatter, made with `pnpm cover posts/<slug>`: title, name, and the packages the post is about. Posts without one keep the site's default image.
+`shareImage` in the frontmatter, made with `pnpm cover posts/<slug>`: title, name, and the packages the post is about. Posts without one keep the site's default image; `pnpm lint:prose` lists them, since every published post should have one.
 
 ### Real survey data stays out of the repo
 

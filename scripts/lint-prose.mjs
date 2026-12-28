@@ -5,7 +5,7 @@
 //   pnpm lint:prose <slug> | <file>  # one post
 //
 // Errors (exit 1; the rule can't be wrong):
-//   subtitle-full-stop  `description` ends with a full stop
+//   subtitle-full-stop  `subtitle` ends with a full stop
 //   function-link       an R function in the text, like `read_csv()`, without a link
 //   tag-unknown         a tag that isn't in src/tags.json (new tag? add it there)
 //   code-width          an R or Python line longer than 60 characters (lines with a URL are fine)
@@ -13,6 +13,8 @@
 //   package-braces      a package from src/r-packages.json that isn't written as {readr}
 //   package-unknown     {pkg} that isn't in src/r-packages.json, so it gets no link
 //   oxford-comma        "a, b and c"
+//   share-image         no `shareImage` (not checked in drafts and the archive)
+//   share-description   neither `description` nor `subtitle`, so link previews show the site's text (same)
 // In drafts, everything is a warning. To allow one case, put this on the line above it:
 //   <!-- lint-ignore function-link -->
 import fs from 'node:fs';
@@ -62,8 +64,15 @@ function lint(raw) {
   const text = raw.replace(/<!--[\s\S]*?-->/g, blank);
 
   const frontmatter = text.match(/^---\n[\s\S]*?\n---/)?.[0] ?? '';
-  const subtitle = frontmatter.match(/^description:.*?\.(['"]?)[ \t]*(#.*)?$/m);
+  const subtitle = frontmatter.match(/^subtitle:.*?\.(['"]?)[ \t]*(#.*)?$/m);
   if (subtitle) add(subtitle.index, 'subtitle-full-stop', 'No full stop at the end of a subtitle');
+
+  if (!/^(draft|archive): *true\b/m.test(frontmatter)) {
+    if (!/^shareImage:/m.test(frontmatter))
+      add(0, 'share-image', 'No share image: see "Share images" in docs/STYLE.md');
+    if (!/^(description|subtitle):/m.test(frontmatter))
+      add(0, 'share-description', 'No description for link previews and search results');
+  }
 
   // `tags: [a, b]` or one `- a` per line
   const tags = frontmatter.match(/^tags:[ \t]*(\[[^\]]*\]|(?:#.*)?(?:\n[ \t]*- .*)+)/m);

@@ -2,12 +2,13 @@
 
 ## Writing
 
-`pnpm lint:prose` checks the rules marked with ✓; Oxford commas and package names are warnings, because the script can be wrong. To allow a case, put `<!-- lint-ignore <rule> -->` on the line above.
+`pnpm lint:prose` checks the rules marked with ✓; Oxford commas, package names, and missing share images or descriptions are warnings. To allow a case, put `<!-- lint-ignore <rule> -->` on the line above.
 
 - use Oxford comma ✓
 - describe tests without "I": "When running the same task …", not "I ran the same task …"
 - title case for short titles: "Research Stack", "Getting Data into R"
-- no full stop at the end of subtitles (`description`) ✓
+- `subtitle` is the line under the title; optional, no full stop at the end ✓
+- `description` is only for sharing: link previews, search results, RSS, and `llms.txt`. 50–170 characters; without it, the subtitle is used ✓
 - tags come from `src/tags.json`; add a new one there first ✓
 - numbers from data are computed, not typed: `` `r num(ess$people)` ``. They then show in semibold Source Sans, like in the charts; for percentages, put the sign in the code (`pct()`). Slow tests save their results as a CSV next to the post. Where words depend on a number ("five variables differ"), a `stopifnot()` in the setup chunk stops the render when it no longer holds (example: `duckdb-for-social-science.qmd`)
 - results stay as R prints them (no `df-print: kable`): it looks more analytical
@@ -40,7 +41,7 @@ R posts load [scripts/theme-blog.R](../scripts/theme-blog.R) in their setup chun
 
 ## Share images
 
-A post shows the headshot in link previews unless it sets `shareImage: ./share.png`. Copy `scripts/covers/posts/import-data-r.html`, change the title and hexes, and run `pnpm cover posts/<slug>`.
+Every published post gets a title card ✓ (`shareImage: ./share.png`); without one, link previews show the headshot. Copy `scripts/covers/posts/import-data-r.html`, change the title and hexes, and run `pnpm cover posts/<slug>`. Something without a hex sticker gets a tile like `duckdb.svg` there. Posts in the archive don't need a card.
 
 ## Project covers
 

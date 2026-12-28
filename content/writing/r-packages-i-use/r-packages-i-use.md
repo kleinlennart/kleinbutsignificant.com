@@ -1,7 +1,7 @@
 ---
 title: R packages I use
 date: '2026-11-27'
-description: >-
+subtitle: >-
   The R packages I currently reach for, and why each one replaced what I used
   before
 tags:

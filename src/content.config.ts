@@ -14,22 +14,27 @@ const writing = defineCollection({
     generateId: ({ entry }) => entry.split('/')[0],
   }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      date: z.coerce.date(),
-      /** Last substantial revision; shown next to the original `date`, which stays the publish date. */
-      updated: z.coerce.date().optional(),
-      description: z.string().optional(),
-      tags: z.array(z.string()).default([]),
-      /** Older posts: listed under Writing → Archive, kicker "Writing · Archive". */
-      archive: z.boolean().default(false),
-      /** Table of contents beside the post; not `toc`, which Quarto would act on itself (src/components/PostToc.astro). */
-      showToc: z.boolean().default(false),
-      numberSections: z.boolean().default(false),
-      /** Picture for link previews (LinkedIn, Bluesky); without it, the headshot. `pnpm cover posts/<slug>`. */
-      shareImage: image().optional(),
-      draft: z.boolean().default(false),
-    }),
+    z
+      .object({
+        title: z.string(),
+        date: z.coerce.date(),
+        /** Last substantial revision; shown next to the original `date`, which stays the publish date. */
+        updated: z.coerce.date().optional(),
+        /** Shown under the title. */
+        subtitle: z.string().optional(),
+        /** Not shown on the page: link previews, search results, RSS and llms.txt. Without it, the subtitle. */
+        description: z.string().optional(),
+        tags: z.array(z.string()).default([]),
+        /** Older posts: listed under Writing → Archive, kicker "Writing · Archive". */
+        archive: z.boolean().default(false),
+        /** Table of contents beside the post; not `toc`, which Quarto would act on itself (src/components/PostToc.astro). */
+        showToc: z.boolean().default(false),
+        numberSections: z.boolean().default(false),
+        /** Title card for link previews (LinkedIn, Bluesky); without it, the headshot. `pnpm cover posts/<slug>`. */
+        shareImage: image().optional(),
+        draft: z.boolean().default(false),
+      })
+      .transform((post) => ({ ...post, description: post.description ?? post.subtitle })),
 });
 
 const projects = defineCollection({

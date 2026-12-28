@@ -2,7 +2,9 @@
 title: {{title}}
 date: '{{date}}'
 # updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
-# description: One line under the title, no full stop
+# subtitle: One line under the title, no full stop
+# description: One or two sentences for link previews and search results; without it, the subtitle
+# shareImage: ./share.png # link previews; made with `pnpm cover posts/{{slug}}`
 tags: [] # from src/tags.json
 draft: true # remove to publish (drafts only show in `pnpm dev`)
 # showToc: true   # table of contents beside the post

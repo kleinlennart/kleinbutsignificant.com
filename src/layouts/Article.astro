@@ -4,6 +4,9 @@ import '../styles/prose.css';
 
 interface Props {
   title: string;
+  /** Shown under the title. */
+  subtitle?: string;
+  /** For search results and link previews only. */
   description?: string;
   kicker?: string;
   draft?: boolean;
@@ -18,7 +21,8 @@ interface Props {
   /** How the main sections (h2) stand out: a line or a number in the left margin. Styles: prose.css. */
   sections?: 'line' | 'number';
 }
-const { title, description, kicker, draft, source, page, image, markdown, sections } = Astro.props;
+const { title, subtitle, description, kicker, draft, source, page, image, markdown, sections } =
+  Astro.props;
 ---
 
 <Base title={title} description={description} source={source} image={image} markdown={markdown}>
@@ -33,7 +37,7 @@ const { title, description, kicker, draft, source, page, image, markdown, sectio
         {title}
         {draft && <span class="draft">Draft</span>}
       </h1>
-      {description && <p class="lede">{description}</p>}
+      {subtitle && <p class="lede">{subtitle}</p>}
       <slot name="meta" />
     </header>
     <div class:list={['prose', sections && `sections-${sections}`]}>

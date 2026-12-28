@@ -17,6 +17,7 @@ const { Content } = await render(page);
 <Article
   page
   title={page.data.title}
+  subtitle={page.data.description}
   description={page.data.description}
   source={sourceUrl(page)}
   markdown={MARKDOWN_PAGES.includes(page.id) ? `/${page.id}.md` : undefined}

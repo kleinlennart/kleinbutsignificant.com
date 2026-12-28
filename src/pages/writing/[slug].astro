@@ -28,6 +28,7 @@ const time = (date: Date) => `<time datetime="${isoDate(date)}">${fmtDate(date)}
 
 <Article
   title={d.title}
+  subtitle={d.subtitle}
   description={d.description}
   kicker={d.archive ? 'Writing · Archive' : 'Writing'}
   draft={d.draft}

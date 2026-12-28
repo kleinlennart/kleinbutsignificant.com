@@ -1,7 +1,7 @@
 ---
 title: A Political Scientist's Guide to Getting Data into R
 date: '2026-12-28'
-description: Best practices for importing social science data
+subtitle: Best practices for importing social science data
 tags:
   - R
   - tidyverse

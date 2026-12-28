@@ -2,7 +2,7 @@
 title: "A ggplot2 chart, deconstructed layer by layer"
 date: '2026-11-27'
 # updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
-description: How I would explain ggplot2 in 2026
+subtitle: How I would explain ggplot2 in 2026
 tags: [R, ggplot2, dataviz]
 ---
 

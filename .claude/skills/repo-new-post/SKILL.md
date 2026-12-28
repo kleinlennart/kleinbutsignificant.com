@@ -27,7 +27,7 @@ Load the `grill-me-better` skill (installed globally, not in this repo) and run 
 3. **Structure and examples.** The sections, the strongest example or anecdote, the counterargument worth answering, and how it ends.
 4. **Packaging.**
    - 2–3 title candidates in the owner's register (plain, a bit dry), plus a short slug if the title is long.
-   - A one-line `description`.
+   - A `description` for link previews and search results (50–170 characters), and whether the post gets a `subtitle` under the title. Many don't need one.
    - Tags: pick from `src/tags.json`. Propose a new one only when none fits, and add it there once the owner agrees.
    - Related posts and projects to `[[wikilink]]`: find them by grepping titles in `content/writing` and `content/projects`.
    - Sources to cite: search Zotero with `zotero-cli` for `[@key]` citations.
@@ -66,7 +66,7 @@ It refuses if the folder exists. In that case, pick another slug or treat the ex
 
 Then edit the created file:
 
-- **Frontmatter:** set `tags`, uncomment `description` and fill it in, and keep `draft: true`. Leave the template's hint comment in place; the owner uses it.
+- **Frontmatter:** set `tags`, uncomment `description` and fill it in (`subtitle` only if the owner wants one), and keep `draft: true`. Leave the template's hint comment in place; the owner uses it.
 - **Body:** replace "Start writing here." with the comment block and the outline. In `.qmd` templates, keep the setup chunk and the empty plot chunk after the outline.
 
 ```markdown
