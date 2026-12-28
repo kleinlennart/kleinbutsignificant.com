@@ -11,6 +11,7 @@ Marks: **[tested]** = checked here by running or reading it; **[docs]** = stated
 - **Drop: the full MCP server** (`https://mcp.vercel.com`). 327 tools, read and write, with your account's own access; no read-only mode. The CLI does the same jobs.
 - **Remove both together.** The plugin brings its own copy of the MCP server, so deleting only the `.mcp.json` entry leaves the server connected.
 - **Try, on the platform side:** Web Analytics, real redirects in `vercel.json`, Deployment Checks, Markdown for agents. These improve the site; none of them needs the plugin or MCP.
+- **Decided:** redirects move to `vercel.json`, Markdown for agents becomes static files and an `llms.txt`, Web Analytics waits.
 
 ## Context cost
 
@@ -116,7 +117,7 @@ They run on three events. All are local Node scripts, and none blocks or changes
 
 ## 3. Vercel CLI
 
-Installed, version 69.6.1 [tested]. This folder is not linked to a Vercel project, so project commands need `--project <name>` or a one-time `vercel link` (creates a `.vercel/` folder, not yet in `.gitignore`).
+Installed, version 69.6.1 [tested]. This folder is not linked to a Vercel project, so project commands need `--project <name>` or a one-time `vercel link` (creates a `.vercel/` folder, already in `.gitignore`).
 
 | Command | What it does | For this site |
 |---|---|---|
@@ -138,7 +139,7 @@ Plan data comes from Vercel's pricing table [11] and the linked pages.
 | Feature | Benefit here | Hobby | Effort | Already there? | Rating |
 |---|---|---|---|---|---|
 | Web Analytics | Visitors, pages and referrers without third-party cookies [12]. Fits the "friendly tracking" to-do | yes: 50,000 events/month, 1 month of history, no overage charges [13] | small: enable it, add one component to the base layout; no adapter needed | not in the code | **use** |
-| Real redirects | The v1 redirects are HTML pages with a meta refresh [tested in `dist/`], because Astro cannot send status codes without an adapter [14]. In `vercel.json` they become proper permanent redirects, better for search engines and feeds | yes | small: 7 rules | partly | **use** |
+| Real redirects | The v1 redirects are HTML pages with a meta refresh [tested in `dist/`], because Astro cannot send status codes without an adapter [14]. In `vercel.json` they become proper permanent redirects, better for search engines and feeds | yes | small: 10 rules; two public posts are missing from the current ones and return 404 at their v1 address [tested] | partly | **use** |
 | Deployment Checks | Vercel deploys `master` whether or not CI passes. This holds the release until the chosen GitHub checks are green [15] | [unverified]: the page names no plan limit | small: dashboard setting | [unverified] | **use** |
 | Markdown for agents | Serves posts as Markdown to agents that ask for it. Fits the "optimize for LLM processing" to-do. `@vercel/agent-readability` 0.7.0 lists Astro and plain static sites as supported | yes, uses the function allowance | medium: Markdown routes, plus middleware on an otherwise static site | no | **maybe** |
 | `llms.txt` | Index of pages for agents. Cheap, but Vercel notes it does not replace readable HTML, which this site already has [16] | yes | small | no | maybe |
@@ -176,7 +177,7 @@ If you add `vercel.json` redirects, keep the list in one place: either move the 
 ## Not verified
 
 - The project's dashboard settings: whether Web Analytics, preview protection, Deployment Checks or bot rules are already on.
-- The live site's response headers. The caching and redirect notes come from the build output and Vercel's source.
+- The live site's cache headers. The caching notes come from Vercel's source. The redirects are confirmed on the live site: they answer `200` with a meta refresh and `noindex` [tested].
 - Whether Deployment Checks are included in Hobby.
 - What the MCP consent screen lets you limit beyond the choice of teams.
 - Whether `buy_credits` works, given that the docs rule it out.

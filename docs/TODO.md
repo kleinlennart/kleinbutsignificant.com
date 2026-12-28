@@ -15,7 +15,7 @@
 - better favicon
 - improve SEO
 - add friendly tracking?
-    - Vercel Web Analytics: no third-party cookies, free up to 50,000 events/month (see `docs/research/vercel-tooling.md`)
+    - option for later: Vercel Web Analytics: no third-party cookies, free up to 50,000 events/month (see `docs/research/vercel-tooling.md`)
 - avoid third party tracking?
 - improve accesibility
     - colour contrast (Lighthouse): footer `--color-faint` #a3a3a3 on white is 2.52:1 (AA needs 4.5:1); Shiki light-theme comments on the #f5f5f3 code background ~4.2:1
@@ -26,9 +26,10 @@
 - spell out CRAF’d on subsection, but not TOC or side
 
 - optimize all pages for LLM processing
-    - Markdown for agents: `@vercel/agent-readability`, needs middleware
-- move the v1 redirects to `vercel.json`: they are meta-refresh pages now, not real permanent redirects
+    - Markdown copies of posts, CV and about plus `llms.txt`, written during the build (no middleware)
 - make my class Quartos into blog posts
+
+- maybe: more path-scoped rules in `.claude/rules/`: `writing.md` (writing part of `docs/STYLE.md`, `docs/CITATION.md`), `design.md` (design system, check phone width and light/dark)
 
 
 Plot alt text is lost. Quarto's Markdown output turns #| fig-alt into data-fig-alt, so plots end up without real alt text. Existing posts have the same problem. It's a pipeline fix I can do separately.
