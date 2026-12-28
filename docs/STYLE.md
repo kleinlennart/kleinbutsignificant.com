@@ -13,7 +13,7 @@
 - numbers from data are computed, not typed: `` `r num(ess$people)` ``. They then show in semibold Source Sans, like in the charts; for percentages, put the sign in the code (`pct()`). Slow tests save their results as a CSV next to the post. Where words depend on a number ("five variables differ"), a `stopifnot()` in the setup chunk stops the render when it no longer holds (example: `duckdb-for-social-science.qmd`)
 - results stay as R prints them (no `df-print: kable`): it looks more analytical
 - code in posts: at most 60 characters per line, which fits the text column; longer lines wrap ✓
-- LaTeX in posts always names its file: ` ```{.latex filename="main.tex"} ` in a `.qmd`; in a `.md`, a bold line `**main.tex**` right before the block
+- LaTeX in posts always names its file: ` ```{.latex filename="main.tex"} ` in a `.qmd`; in a `.md`, a bold line `**main.tex**` right before the block. R code only when readers save it as a file: `#| filename: "R/utils/reg_table.R"`
 - R code in text follows the [tidyverse style guide](https://style.tidyverse.org/documentation.html):
   - ✓ packages in braces, every time: `{readr}`. No code font and no "the {readr} package". The site links it to the package's website and mutes the braces; add new packages to `src/r-packages.json`, and their hex sticker to `src/assets/hex/<name>.webp` for the mini hex.
   - package names keep their own spelling, lowercase at the start of a sentence too
@@ -27,6 +27,8 @@
   ```
   Then write `` [`read_csv()`](https://readr.tidyverse.org/reference/read_delim.html) ``. Code blocks in slide decks get this automatically with `code-link: true`.
 
+- an object explained in the text, away from its code, can link to the line that makes it: ``[`labels`](#labels)`` jumps to `labels <-`, and ``[`vcov`](#vcov)`` to the argument `vcov = …`
+
 ## Charts
 
 R posts load [scripts/theme-blog.R](../scripts/theme-blog.R) in their setup chunk (the template does). It sets `theme_blog()`, the default size, and saves a dark copy of each chart. After changing it, render older posts again with `pnpm render <slug>`.
@@ -39,6 +41,11 @@ R posts load [scripts/theme-blog.R](../scripts/theme-blog.R) in their setup chun
 - reference lines thin, solid, and grey, with a short label
 - left edge flush with the text, no indent; 5.5 inches wide (the default), so the text stays readable on phones; check phone width and dark mode
 - every chart has a `fig-alt` with its key numbers
+
+## Output from LaTeX
+
+- show a picture of the compiled page that links to the PDF (`<figure class="paper">`), not an embedded viewer. A script makes both from the code in the post, so they are proof: `Rscript scripts/test-regression-tables.R --save`
+- a file that R writes and nobody edits, such as the `.tex` of a table: folded (`<details>`), from the real file with `{{< include >}}`, with a download link
 
 ## Explainer drawings
 

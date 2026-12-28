@@ -147,6 +147,14 @@
   margin-top: var(--space-2);
 }
 
+/* A page of a compiled paper: white in dark mode too */
+.prose .paper img {
+  display: block;
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.1);
+}
+
 .prose iframe {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -220,6 +228,11 @@
   border-bottom-color: var(--color-fg);
 }
 /* Regression tables: rules only at the top, below the head, before the fit statistics, and at the end. */
+.prose [id^='tbl-'] > p {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
 .prose .regression :is(th, td) {
   padding-block: 0.15em;
   border: 0;
@@ -648,6 +661,28 @@
   .prose .chain > .chain-out::before {
     content: none;
   }
+}
+/* Folded parts, such as a data step */
+.prose summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  color: var(--color-muted);
+}
+.prose summary:hover {
+  color: var(--color-fg);
+}
+.prose .file-link {
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+}
+/* A line of code that a link in the text jumped to (rehype-code-links.mjs) */
+.prose .line[id] {
+  scroll-margin-top: 8rem;
+}
+.prose .line:target {
+  background: light-dark(rgb(0 158 219 / 0.16), rgb(0 158 219 / 0.3));
+  box-shadow: 0 0 0 0.2em light-dark(rgb(0 158 219 / 0.16), rgb(0 158 219 / 0.3));
 }
 /* What code printed (rehype-code-output.mjs): on the bare page, on a line, like a margin note. */
 .prose pre.output {

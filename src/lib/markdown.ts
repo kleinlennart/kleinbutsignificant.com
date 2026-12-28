@@ -21,7 +21,7 @@ const slim = (text: string) =>
       (tag) => `![${attr(tag, 'alt') || attr(tag, 'data-fig-alt')}](${attr(tag, 'src')})`,
     )
     .replace(/<\/?(figure|figcaption|section)\b[^>]*>/g, '')
-    .replace(/!\[\]\([^)]*\) ?/g, '') // decoration, such as a hex
+    .replace(/!\[\]\([^)]*src\/assets\/[^)]*\) ?/g, '') // the site's own decoration: hexes, logos
     .replace(/<span class="chain-hex">[^<]*<\/span>/g, '')
     // the drawn steps of a workflow (.steps): keep only the captions
     .replace(/<svg\b[^]*?<\/svg>/g, '')

@@ -1,8 +1,9 @@
 // A code block with a file name gets a header bar (src/styles/prose.css). In a .qmd, write
 //   ```{.latex filename="main.tex"}
 // which Quarto turns into a bold line before the code; in a .md, write that line: **main.tex**
-// LaTeX is also named in the bar, so it doesn't pass for R code.
-const LABELS = { latex: 'LaTeX', tex: 'LaTeX' };
+// or, for a chunk that runs, `#| filename: "R/utils/reg_table.R"`. The bar also names the language, so LaTeX
+// doesn't pass for R code.
+const LABELS = { latex: 'LaTeX', tex: 'LaTeX', r: 'R' };
 
 const isSpace = (node) => node.type === 'text' && !node.value.trim();
 

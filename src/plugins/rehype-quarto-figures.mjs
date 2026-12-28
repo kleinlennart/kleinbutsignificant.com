@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Plots from Quarto, which are still raw HTML at this point:
+// Plots and tables from Quarto, which are still raw HTML at this point:
 // - `#| fig-alt` arrives as data-fig-alt, which screen readers ignore: make it `alt`.
 // - A chart with a dark copy next to it (plot-1.svg, plot-1-dark.svg; scripts/theme-blog.R) follows
 //   the reader's light or dark mode (ThemeToggle.astro rewrites `media` when they switch).
+// - A table's title goes above it (APSA). Quarto's Markdown has it below and ignores tbl-cap-location.
 export default function rehypeQuartoFigures() {
   return (tree, file) => {
     const withDarkCopy = (img) => {
@@ -23,5 +24,14 @@ export default function rehypeQuartoFigures() {
       node.children?.forEach(visit);
     };
     visit(tree);
+
+    const nodes = tree.children;
+    const isRaw = (node, start) => node.type === 'raw' && node.value.trimStart().startsWith(start);
+    nodes.forEach((node, i) => {
+      if (!isRaw(node, '<div id="tbl-')) return;
+      const end = nodes.findIndex((other, j) => j > i && isRaw(other, '</div>'));
+      const title = nodes.slice(i, end).findLastIndex((other) => other.tagName === 'p') + i;
+      if (title > i) nodes.splice(i + 1, 0, ...nodes.splice(title, 1));
+    });
   };
 }
