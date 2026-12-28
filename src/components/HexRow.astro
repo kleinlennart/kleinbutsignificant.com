@@ -1,5 +1,5 @@
 ---
-// The hexes of the /research-stack/ cluster that links to this post, shown under the post's title.
+// The main hexes of a post, under its title: chosen in the /research-stack/ cluster that links to it.
 import Hex from './Hex.astro';
 import { hideDrafts } from '../lib/content';
 import { CLUSTERS, hue, website, type Pick } from '../research-stack';
@@ -8,16 +8,23 @@ interface Props {
   post: string;
 }
 const cluster = CLUSTERS.find(({ post }) => post === Astro.props.post);
+const all = CLUSTERS.flatMap((c) => c.picks.map((pick) => ({ pick, hue: hue(c) })));
+const names = cluster?.postHexes ?? cluster?.picks.map(({ name }) => name) ?? [];
+const hexes = names.map((name) => {
+  const hex = all.find(({ pick }) => pick.name === name);
+  if (!hex) throw new Error(`${cluster!.title}: ${name} is not on the map`);
+  return hex;
+});
 // The map is a draft: without it, a hex leads to the package's website.
 const link = (pick: Pick) => (hideDrafts ? website(pick) : `/research-stack/#${pick.name}`);
 ---
 
-{cluster && (
+{hexes.length > 0 && (
   <ul>
-    {cluster.picks.map((pick) => (
+    {hexes.map(({ pick, hue }) => (
       <li>
         <a href={link(pick)} title={pick.name} aria-label={pick.name}>
-          <Hex name={pick.name} hue={hue(cluster)} />
+          <Hex name={pick.name} hue={hue} />
         </a>
       </li>
     ))}

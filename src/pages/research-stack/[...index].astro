@@ -42,9 +42,12 @@ const partners = (name: string) => [...links.get(name)!].filter((n) => status[n]
 const replaces = (name: string) => picks.filter((p) => p.replacedBy === name).map((p) => p.name);
 ---
 
-<Base title="Research Stack" description="What I use for quantitative political science, as a map.">
+<Base
+  title="Research Stack Map"
+  description="What I use for quantitative political science, as a map."
+>
   <meta slot="head" name="robots" content="noindex" />
-  <h1 class="page-title">Research Stack</h1>
+  <h1 class="page-title">Research Stack Map</h1>
   <p class="status">Rough draft. The picks are placeholders.</p>
 
   <div class="layout">
@@ -54,8 +57,8 @@ const replaces = (name: string) => picks.filter((p) => p.replacedBy === name).ma
           <div class="heading">
             <h2 id={slug(cluster.title)}>{cluster.title}</h2>
             {cluster.post && (
-              <a href={cluster.post.href} aria-label={`Post: ${cluster.post.title}`}>
-                Post
+              <a href={cluster.post.href} aria-label={`See Post: ${cluster.post.title}`}>
+                See Post
               </a>
             )}
           </div>

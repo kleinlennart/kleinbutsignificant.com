@@ -37,6 +37,8 @@ export interface Cluster {
   title: string;
   /** Slug of the post about this cluster. The map links to it, and it shows the cluster's hexes. */
   post?: string;
+  /** The few main hexes under the post's title, from any cluster; default: the cluster's own picks. */
+  postHexes?: string[];
   picks: Pick[];
 }
 
@@ -77,6 +79,34 @@ export const CLUSTERS: Cluster[] = [
     ],
   },
   {
+    title: 'Large data',
+    post: 'duckdb-for-social-science',
+    postHexes: ['duckdb', 'duckplyr', 'dbplyr', 'dplyr'], // as on its share image
+    picks: [
+      {
+        name: 'duckdb',
+        job: 'a fast database inside R',
+        goesWith: ['nanoparquet'],
+      },
+      {
+        name: 'dbplyr',
+        job: 'dplyr code on a database',
+        goesWith: ['duckdb', 'dplyr'],
+      },
+      {
+        name: 'duckplyr',
+        job: 'dplyr, run by DuckDB',
+        status: 'trying',
+        goesWith: ['dplyr'],
+      },
+      {
+        name: 'DBI',
+        job: 'connect to a database, send SQL',
+        goesWith: ['duckdb', 'dbplyr'],
+      },
+    ],
+  },
+  {
     title: 'Scraping',
     picks: [
       {
@@ -96,6 +126,12 @@ export const CLUSTERS: Cluster[] = [
     title: 'Everywhere',
     picks: [
       { name: 'tidyverse', job: 'clean, reshape, plot' },
+      {
+        name: 'dplyr',
+        job: 'filter, join and summarise tables',
+        goesWith: ['tidyverse'],
+      },
+      { name: 'here', job: 'file paths that work on every computer' },
       {
         name: 'easystats',
         job: 'model summaries and checks',
@@ -251,6 +287,8 @@ export const CLUSTERS: Cluster[] = [
   },
   {
     title: 'Report',
+    post: 'regression-tables-r',
+    postHexes: ['modelsummary', 'tinytable', 'easystats', 'LaTeX', 'Quarto'],
     picks: [
       {
         name: 'modelsummary',
@@ -263,6 +301,7 @@ export const CLUSTERS: Cluster[] = [
         goesWith: ['Quarto'],
       },
       { name: 'Quarto', href: 'https://quarto.org', job: 'papers, slides and websites' },
+      { name: 'LaTeX', href: 'https://www.latex-project.org', job: 'typeset papers' },
       {
         name: 'stargazer',
         job: 'regression tables',

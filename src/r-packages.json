@@ -1,5 +1,6 @@
 {
   "brms": "https://paulbuerkner.com/brms/",
+  "btw": "https://posit-dev.github.io/btw/",
   "countrycode": "https://vincentarelbundock.github.io/countrycode/",
   "DBI": "https://dbi.r-dbi.org",
   "dbplyr": "https://dbplyr.tidyverse.org",
