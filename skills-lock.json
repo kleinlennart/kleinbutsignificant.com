@@ -16,14 +16,6 @@
       "source": "posit-dev/skills",
       "sourceType": "github"
     },
-    "d3": {
-      "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
-      "computedHash": "0e92cb3d9efcab5dc8d871f5e035ba289c0ba5092a8f31baedcb09968751bc30",
-      "installMode": "copy",
-      "skillPath": "d3/SKILL.md",
-      "source": "holtzy/dataviz-skills",
-      "sourceType": "github"
-    },
     "defuddle": {
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
       "computedHash": "d2a7c7818a403ebca2e9740c2eabed8ac31a9927a697791570843f0a4ca998bf",
@@ -46,14 +38,6 @@
       "installMode": "copy",
       "skillPath": "ggsql/ggsql/SKILL.md",
       "source": "posit-dev/skills",
-      "sourceType": "github"
-    },
-    "grill-me-better": {
-      "commit": "af44d89f025ec6694320e84bf57693fa8bfca0fc",
-      "computedHash": "7da6a1afb8fe1609426ef09c0fcea849d1fa0b002c0ba452d7dff3f6f88f33d0",
-      "installMode": "copy",
-      "skillPath": "skills/grill-me-better/SKILL.md",
-      "source": "kleinlennart/grill-me-better",
       "sourceType": "github"
     },
     "handoff": {
@@ -101,14 +85,6 @@
       "computedHash": "3ea65d0597393368a190e8fe0bd9ac2984352bf72a3e6b3798ab7d2089a5437b",
       "installMode": "copy",
       "skillPath": "matplotlib/SKILL.md",
-      "source": "holtzy/dataviz-skills",
-      "sourceType": "github"
-    },
-    "new-dataviz-project": {
-      "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
-      "computedHash": "8a97fda314789d864a5df51d6605ac25e0267ba9fd171f86e4448160675d192f",
-      "installMode": "copy",
-      "skillPath": "new-dataviz-project/SKILL.md",
       "source": "holtzy/dataviz-skills",
       "sourceType": "github"
     },

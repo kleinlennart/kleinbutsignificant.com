@@ -1,0 +1,19 @@
+{
+  "skillOverrides": {
+    "r-tidyverse-style": "user-invocable-only",
+    "skill-creator": "user-invocable-only",
+    "ggplot2-deconstructed": "user-invocable-only",
+    "roast-my-chart": "user-invocable-only",
+    "ggsql": "user-invocable-only",
+    "obsidian-cli": "user-invocable-only",
+    "dataviz": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "humanizer": "user-invocable-only",
+    "brand-yml": "user-invocable-only",
+    "obsidian-bases": "user-invocable-only",
+    "obsidian-headless": "user-invocable-only",
+    "obsidian-markdown": "user-invocable-only",
+    "json-canvas": "user-invocable-only",
+    "knap": "user-invocable-only"
+  }
+}

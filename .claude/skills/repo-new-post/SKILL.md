@@ -18,7 +18,7 @@ Anything counts as a seed. Take what the owner gave and move on quickly:
 
 ## 2. Grill
 
-Read `.claude/skills/grill-me-better/SKILL.md` and run the session by its rules: rounds of AskUserQuestion covering the current frontier, the recommended option first, "the agent" / "the user" voice, and every call ending with the open "Anything else?" question. This section only adds what is specific to posts.
+Load the `grill-me-better` skill (installed globally, not in this repo) and run the session by its rules: rounds of AskUserQuestion covering the current frontier, the recommended option first, "the agent" / "the user" voice, and every call ending with the open "Anything else?" question. This section only adds what is specific to posts.
 
 **The tree.** Work these branches roughly in this order, since later ones hang off the claim:
 
