@@ -16,3 +16,7 @@ easystats = "*"
 
 [dependency-groups.dev]
 btw = "*"
+
+[tool.rig]
+# Only lock releases that are at least 7 days old (see pnpm-workspace.yaml).
+exclude-newer = "7 days"

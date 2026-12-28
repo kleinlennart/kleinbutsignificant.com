@@ -2,12 +2,16 @@
 # .claude/skills/repo-maintenance). `open-pull-requests-limit: 0` turns version-update PRs off;
 # security-update PRs (enabled in the repo settings) are not affected by it and
 # are grouped into one PR per ecosystem. R (rig) is not supported by Dependabot.
+# The 7-day cooldown matches pnpm-workspace.yaml. It only matters if version updates are ever
+# turned on; security updates don't wait.
 version: 2
 updates:
   - package-ecosystem: npm # pnpm-lock.yaml
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     groups:
       npm-security:
@@ -18,8 +22,22 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     groups:
       uv-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions # .github/workflows, actions.lock
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 0
+    groups:
+      actions-security:
         applies-to: security-updates
         patterns: ["*"]
