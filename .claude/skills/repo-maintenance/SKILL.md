@@ -14,7 +14,7 @@ The owner runs this every few weeks or months. It should be done properly, but i
 - **New releases wait 7 days.** `pnpm-workspace.yaml`, `pyproject.toml`, `rproj.toml` and `.github/dependabot.yml` set this. pnpm, uv and rig then skip younger releases by themselves, so "Latest" in `pnpm outdated` can be newer than what gets installed. That's expected. For tools without the setting (GitHub Actions, Node, Quarto), check the release date. The only exceptions are security fixes, see [Alerts](#alerts).
 - **Stay proportional.** Each area has a budget below. When something needs real investigation (a rewrite for a major version, a design-level Lighthouse issue), stop at a one-line finding with a suggested next step, and list it under "Open" in the report. Don't chase it.
 - **Repo files the agent may change freely:** lockfiles, version pins, broken code, factual errors in docs. **The owner decides** design, copy (titles, descriptions, alt text wording), deleting or moving files, major-version upgrades, and anything installed machine-wide (R via `rig add`, Quarto, Node, Homebrew). Ask with `AskUserQuestion`, grouping the questions of one area into one call.
-- **The repo is public**, and so is everything the run writes to `docs/MAINTENANCE.md` and `notes/IDEAS.md`. Follow the allowlist in [Log](#log).
+- **The repo is public**, and so is everything the run writes to `docs/MAINTENANCE.md`. Follow the allowlist in [Log](#log).
 - **Leave the owner's dev server alone** (`pnpm astro dev status`). After dependency upgrades, tell the owner it may need a restart. Don't restart it. The Lighthouse script runs its own preview on port 4322 and stops it again. If a run is interrupted, check `pnpm astro preview status` and run `pnpm astro preview stop` if one was left behind.
 - Keep large command output out of context: redirect it to a temp file outside the repo and read the tail or grep it.
 
@@ -105,7 +105,7 @@ Bump repo pins (pnpm patch/minor with `pnpm self-update <version>`, devcontainer
 
 ### 3. Vendored skills
 
-The third-party skills in `.claude/skills/` are copies tracked in `skills-lock.json`. Skills not in the lock (`repo-add-project`, `repo-maintenance`) are this repo's own and are never touched.
+The third-party skills in `.claude/skills/` are copies tracked in `skills-lock.json`. Skills not in the lock (e.g. `repo-add-project`, `repo-maintenance`) are this repo's own and are never touched.
 
 1. `git status --short .claude/skills skills-lock.json` must be clean first. A local edit to a vendored skill would be overwritten, so if anything shows, ask before going on.
 2. `npx -y skills update -p -y` (it may list other agents it detected on the machine in "Updating for: …"; only `.claude/skills` matters)
@@ -187,13 +187,13 @@ Add an entry to `docs/MAINTENANCE.md` right below the intro paragraph, so the ne
 - **Security:** 2 Dependabot alerts resolved by the upgrade
 - **Audit:** 0 errors; warnings: no og:image (43 pages), description length (7), no robots.txt
 - **Lighthouse (mobile; perf/a11y/best/SEO):** / 100/95/100/100 · /projects/ 89/95/100/100 · newest post 100/94/100/100
-- **Ideas:** 2, see notes/IDEAS.md
+- **Ideas:** [`rig audit`](https://github.com/r-lib/rig/releases/tag/v0.12.0) could check the R packages
 - **Open:** projects TBT 450 ms (embedded maps?); colour contrast (design call, since 2026-11-27); 1 override (since 2026-11-27)
 ```
 
-**Allowlist** (the log and IDEAS.md are public): dates, package and tool names with versions, counts, scores, paths of *published* pages and repo files, and short descriptions of fixes and findings. **Never** write alert details (advisory ids, vulnerable versions, severity), absolute paths, user, machine or host names, tokens or environment values, private repo names, or titles and slugs of draft posts. When unsure, leave it in the chat report.
+**Allowlist** (the log is public): dates, package and tool names with versions, counts, scores, paths of *published* pages and repo files, and short descriptions of fixes and findings. **Never** write alert details (advisory ids, vulnerable versions, severity), absolute paths, user, machine or host names, tokens or environment values, private repo names, or titles and slugs of draft posts. When unsure, leave it in the chat report.
 
-Ideas from step 5 go into `notes/IDEAS.md` as well, under a heading `## From maintenance <date>`, one bullet each with its link (the file is tracked even though `notes/*` is ignored).
+Ideas from step 5 go on the "Ideas" line, each with its link.
 
 #### Chat report
 

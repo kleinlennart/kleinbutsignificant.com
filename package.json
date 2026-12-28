@@ -27,13 +27,13 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.10",
-    "@astrojs/mdx": "^8.1.6",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
-    "@fontsource-variable/source-sans-3": "^5.3.1",
-    "@fontsource-variable/source-serif-4": "^5.3.1",
-    "astro": "^7.4.13",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "astro": "^7.5.2",
     "github-slugger": "^2.0.0",
     "hastscript": "^9.0.3",
     "mdast-util-find-and-replace": "^3.0.5",
@@ -44,8 +44,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.66.1",
-    "oxlint": "^1.95.0",
-    "prettier": "^3.10.1",
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3"
   }
