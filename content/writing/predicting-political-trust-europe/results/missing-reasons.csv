@@ -1,0 +1,207 @@
+name,reason,n,share
+able_active,Don't know,530,0.013431663245393953
+able_active,No answer,12,3.041131300843914e-4
+able_active,Refusal,76,0.001926049823867812
+activity,Don't know,49,0.0012417952811779316
+activity,No answer,89,0.0022555057147925694
+activity,Refusal,66,0.0016726222154641527
+age,Not available,302,0.007653513773790517
+allow_different,Don't know,670,0.016979649763045186
+allow_different,No answer,9,2.2808484756329354e-4
+allow_different,Refusal,172,0.004358954864542943
+allow_poorer,Don't know,742,0.018804328543551536
+allow_poorer,No answer,7,1.7739932588256165e-4
+allow_poorer,Refusal,172,0.004358954864542943
+allow_same,Don't know,658,0.016675536632960796
+allow_same,No answer,6,1.520565650421957e-4
+allow_same,Refusal,145,0.003674700321853063
+attached_country,Don't know,113,0.002863731974961352
+attached_country,No answer,4,1.013710433614638e-4
+attached_country,Refusal,35,8.869966294128083e-4
+attached_europe,Don't know,481,0.012189867964216021
+attached_europe,No answer,5,1.2671380420182975e-4
+attached_europe,Refusal,29,7.349400643706126e-4
+attend_services,Don't know,80,0.002027420867229276
+attend_services,No answer,3,7.602828252109785e-5
+attend_services,Refusal,145,0.003674700321853063
+badge,Don't know,70,0.0017739932588256165
+badge,No answer,1,2.534276084036595e-5
+badge,Refusal,75,0.0019007070630274463
+born_here,Don't know,1,2.534276084036595e-5
+born_here,No answer,5,1.2671380420182975e-4
+born_here,Refusal,14,3.547986517651233e-4
+boycott,Don't know,133,0.0033705871917686712
+boycott,No answer,3,7.602828252109785e-5
+boycott,Refusal,83,0.002103449149750374
+city,Don't know,43,0.0010897387161357358
+city,No answer,13,3.2945589092475734e-4
+city,Refusal,24,6.082262601687828e-4
+close_party,Don't know,625,0.01583922552522872
+close_party,No answer,7,1.7739932588256165e-4
+close_party,Refusal,383,0.009706277401860159
+confidants,Don't know,124,0.003142502344205378
+confidants,No answer,6,1.520565650421957e-4
+confidants,Refusal,112,0.0028383892141209863
+confident_active,Don't know,545,0.013811804657999442
+confident_active,No answer,5,1.2671380420182975e-4
+confident_active,Refusal,104,0.0026356471273980588
+contacted,Don't know,75,0.0019007070630274463
+contacted,No answer,5,1.2671380420182975e-4
+contacted,Refusal,128,0.0032438733875668414
+course,Don't know,66,0.0016726222154641527
+course,No answer,13,3.2945589092475734e-4
+course,Refusal,184,0.004663067994627334
+crime_victim,Don't know,54,0.0013685090853797614
+crime_victim,No answer,3,7.602828252109785e-5
+crime_victim,Refusal,85,0.002154134671431106
+discriminated,Don't know,263,0.006665146101016245
+discriminated,No answer,7,1.7739932588256165e-4
+discriminated,Refusal,110,0.0027877036924402543
+education,Don't know,481,0.012189867964216021
+education,No answer,25,6.335690210091487e-4
+education,Refusal,198,0.005017866646392458
+education_level,Don't know,40,0.001013710433614638
+education_level,No answer,22,5.575407384880509e-4
+education_level,Other,126,0.0031931878658861094
+education_level,Refusal,96,0.002432905040675131
+eu_further,Don't know,2607,0.06606857751083403
+eu_further,No answer,8,2.027420867229276e-4
+eu_further,Refusal,168,0.004257583821181479
+father_born_here,Don't know,131,0.0033199016700879392
+father_born_here,No answer,25,6.335690210091487e-4
+father_born_here,Refusal,34,8.616538685724423e-4
+feel_safe,Don't know,376,0.009528878075977597
+feel_safe,No answer,2,5.06855216807319e-5
+feel_safe,Refusal,43,0.0010897387161357358
+gay_adoption,Don't know,973,0.024658506297676068
+gay_adoption,No answer,7,1.7739932588256165e-4
+gay_adoption,Refusal,358,0.00907270838085101
+gay_free,Don't know,631,0.015991282090270915
+gay_free,No answer,8,2.027420867229276e-4
+gay_free,Refusal,346,0.008768595250766618
+gay_not_ashamed,Don't know,1129,0.028611976988773158
+gay_not_ashamed,No answer,6,1.520565650421957e-4
+gay_not_ashamed,Refusal,511,0.012950150789427
+happy,Don't know,91,0.0023061912364733014
+happy,No answer,9,2.2808484756329354e-4
+happy,Refusal,58,0.0014698801287412252
+have_influence,Don't know,508,0.012874122506905903
+have_influence,No answer,10,2.534276084036595e-4
+have_influence,Refusal,49,0.0012417952811779316
+have_say,Don't know,591,0.014977571656656277
+have_say,No answer,21,5.321979776476849e-4
+have_say,Refusal,57,0.0014445373679008592
+health,Don't know,17,4.308269342862211e-4
+health,No answer,4,1.013710433614638e-4
+health,Refusal,31,7.856255860513445e-4
+household,Don't know,43,0.0010897387161357358
+household,No answer,4,1.013710433614638e-4
+household,Refusal,200,0.0050685521680731895
+immigration_country,Don't know,1159,0.029372259813984135
+immigration_country,No answer,8,2.027420867229276e-4
+immigration_country,Refusal,85,0.002154134671431106
+immigration_culture,Don't know,1045,0.026483185078182418
+immigration_culture,No answer,6,1.520565650421957e-4
+immigration_culture,Refusal,65,0.0016472794546237867
+immigration_economy,Don't know,1105,0.028003750728604376
+immigration_economy,No answer,8,2.027420867229276e-4
+immigration_economy,Refusal,79,0.00200207810638891
+income_decile,Don't know,2368,0.06001165766998657
+income_decile,No answer,33,8.363111077320764e-4
+income_decile,Refusal,5712,0.1447578499201703
+income_feeling,Don't know,130,0.0032945589092475734
+income_feeling,No answer,13,3.2945589092475734e-4
+income_feeling,Refusal,370,0.009376821510935402
+interest,Don't know,27,6.842545426898807e-4
+interest,No answer,6,1.520565650421957e-4
+interest,Refusal,25,6.335690210091487e-4
+left_right,Don't know,4077,0.10332243594617198
+left_right,No answer,17,4.308269342862211e-4
+left_right,Refusal,1584,0.040142933171139664
+life_satisfaction,Don't know,166,0.004206898299500748
+life_satisfaction,No answer,8,2.027420867229276e-4
+life_satisfaction,Refusal,99,0.002508933323196229
+limited_by_health,Don't know,48,0.0012164525203375656
+limited_by_health,No answer,8,2.027420867229276e-4
+limited_by_health,Refusal,70,0.0017739932588256165
+marital,Don't know,46,0.0011657669986568336
+marital,No answer,331,0.00838845383816113
+marital,Refusal,246,0.006234319166730023
+meet_friends,Don't know,54,0.0013685090853797614
+meet_friends,No answer,3,7.602828252109785e-5
+meet_friends,Refusal,37,9.376821510935401e-4
+mother_born_here,Don't know,32,8.109683468917104e-4
+mother_born_here,No answer,10,2.534276084036595e-4
+mother_born_here,Refusal,33,8.363111077320764e-4
+news_minutes,Don't know,358,0.00907270838085101
+news_minutes,No answer,145,0.003674700321853063
+news_minutes,Refusal,58,0.0014698801287412252
+people_fair,Don't know,199,0.005043209407232824
+people_fair,No answer,9,2.2808484756329354e-4
+people_fair,Refusal,27,6.842545426898807e-4
+people_helpful,Don't know,80,0.002027420867229276
+people_helpful,No answer,10,2.534276084036595e-4
+people_helpful,Refusal,32,8.109683468917104e-4
+people_trust,Don't know,64,0.0016219366937834207
+people_trust,No answer,9,2.2808484756329354e-4
+people_trust,Refusal,21,5.321979776476849e-4
+petition,Don't know,107,0.0027116754099191565
+petition,No answer,5,1.2671380420182975e-4
+petition,Refusal,79,0.00200207810638891
+posted,Don't know,91,0.0023061912364733014
+posted,No answer,5,1.2671380420182975e-4
+posted,Refusal,78,0.001976735345548544
+pray,Don't know,294,0.007450771687067589
+pray,No answer,1,2.534276084036595e-5
+pray,Refusal,437,0.01107478648723992
+redistribute,Don't know,530,0.013431663245393953
+redistribute,No answer,1,2.534276084036595e-5
+redistribute,Refusal,110,0.0027877036924402543
+religious,Don't know,119,0.003015788540003548
+religious,No answer,2,5.06855216807319e-5
+religious,Refusal,160,0.004054841734458552
+sat_democracy,Don't know,1045,0.026483185078182418
+sat_democracy,No answer,4,1.013710433614638e-4
+sat_democracy,Refusal,114,0.0028890747358017183
+sat_economy,Don't know,533,0.01350769152791505
+sat_economy,No answer,7,1.7739932588256165e-4
+sat_economy,Refusal,57,0.0014445373679008592
+sat_education,Don't know,1653,0.04189158366912491
+sat_education,No answer,8,2.027420867229276e-4
+sat_education,Refusal,47,0.0011911097594971996
+sat_government,Don't know,792,0.020071466585569832
+sat_government,No answer,6,1.520565650421957e-4
+sat_government,Refusal,134,0.003395929952609037
+sat_health,Don't know,249,0.0063103474492511216
+sat_health,No answer,9,2.2808484756329354e-4
+sat_health,Refusal,26,6.589117818495147e-4
+social_active,Don't know,466,0.011809726551610533
+social_active,No answer,4,1.013710433614638e-4
+social_active,Refusal,37,9.376821510935401e-4
+trust_courts,Don't know,597,0.015129628221698471
+trust_courts,No answer,6,1.520565650421957e-4
+trust_courts,Refusal,41,0.001039053194455004
+trust_eu,Don't know,2233,0.05659038495653716
+trust_eu,No answer,4,1.013710433614638e-4
+trust_eu,Refusal,84,0.0021287919105907396
+trust_parliament,Don't know,426,0.010796016117995895
+trust_parliament,No answer,2,5.06855216807319e-5
+trust_parliament,Refusal,43,0.0010897387161357358
+trust_parties,Don't know,247,0.006259661927570389
+trust_parties,No answer,1,2.534276084036595e-5
+trust_parties,Refusal,33,8.363111077320764e-4
+trust_police,Don't know,237,0.00600623431916673
+trust_police,No answer,2,5.06855216807319e-5
+trust_police,Refusal,31,7.856255860513445e-4
+trust_un,Don't know,2577,0.06530829468562305
+trust_un,No answer,11,2.7877036924402545e-4
+trust_un,Refusal,93,0.0023568767581540334
+union,Don't know,83,0.002103449149750374
+union,No answer,15,3.8014141260548924e-4
+union,Refusal,147,0.0037253858435337944
+voted,Don't know,184,0.004663067994627334
+voted,No answer,16,4.054841734458552e-4
+voted,Refusal,167,0.0042322410603411135
+was_unemployed,Don't know,99,0.002508933323196229
+was_unemployed,No answer,17,4.308269342862211e-4
+was_unemployed,Refusal,226,0.005727463949922704

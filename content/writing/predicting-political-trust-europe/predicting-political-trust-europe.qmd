@@ -1,0 +1,91 @@
+---
+title: "Predicting Trust in Politicians"
+date: '2026-12-28'
+# updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
+description: An exploratory analysis of the European Social Survey, from choosing predictors to testing the model on people and countries it has never seen
+# shareImage: ./share.png # link previews; made with `pnpm cover posts/predicting-political-trust-europe`
+tags: [R, regression, surveys, data science, political science] # from src/tags.json
+draft: true # remove to publish (drafts only show in `pnpm dev`)
+showToc: true   # table of contents beside the post
+---
+
+<!--
+What: exploratory analysis as a think tank would do it. Explains every decision and its alternatives.
+Builds on: ../regression-tables-r/ (same survey, same outcome).
+Scripts: scripts/predicting-political-trust-europe/01-prepare.R, 02-explore.R, 03-select.R. They save
+summaries to results/, and this file only loads those.
+
+Decided
+- Outcome: trust in politicians, 0 to 10, as a number. Tuned on RMSE; also MAE, R2, and AIC/BIC where they exist.
+- Candidates: only questions asked in rounds 9 and 11. Test people set aside before any correlation.
+- The six other trust questions are a leak. Shown once, not used.
+- Models: average, linear, multilevel, lasso, boosting. The linear or multilevel one is explained,
+  boosting is the benchmark.
+- Tests: training data, new people, left-out countries, round 9. Round 10 is kept for later. It was used
+  once in a quick check while planning: say so in the post.
+- Packages: tidymodels (split, impute, tune), easystats (check, explain), marginaleffects (effects).
+- Slow scripts print the expected time first and ask above 5 minutes.
+
+Open
+- CHECKPOINT 1: which predictors
+- CHECKPOINT 2: missing answers (drop people, drop variables, impute, "don't know" as a category)
+- CHECKPOINT 3: final model
+- CHECKPOINT 4: test, then a review for leaks
+-->
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+source("../../../scripts/theme-blog.R") # chart style, light and dark
+options(width = 60) # output fits the text column
+
+screening <- read_csv("results/screening.csv", show_col_types = FALSE)
+sets <- read_csv("results/selection-sets.csv", show_col_types = FALSE)
+r_of <- \(x) scales::number(screening$r[screening$name == x], accuracy = 0.01)
+r2_of <- \(x) scales::number(sets$r2[sets$set == x], accuracy = 0.01)
+```
+
+## The question
+
+- how well can answers in a survey predict trust in politicians, and what does a good score mean?
+- TODO: one sentence on why this matters for a policy reader
+
+## Set the test people aside first
+
+- 20% of the people are put away before looking at any correlation
+- choosing predictors with their answers would make the final score look too good
+- every country has the same share in both parts
+
+## Explore
+
+- the strongest candidate is trust in parties, with a correlation of `r r_of("trust_parties")`. It asks almost the same question
+- all candidates and the six other trust questions: R² `r r2_of("All plus the six trust questions")`. Without the six: `r r2_of("All, similar questions as scales")`
+- background alone, such as age, education, and gender, plus the country: `r r2_of("Background only")`
+- TODO: figure with the strongest candidates
+
+## Build better predictors
+
+- similar questions become one scale
+- a straight line is enough for almost all of them
+- TODO: left to right matters in opposite ways, depending on the country
+
+## Missing answers
+
+- TODO: after checkpoint 2
+
+## Models
+
+- TODO: after checkpoint 3
+
+## What matters most
+
+- TODO: effects from the final model
+
+## Test it properly
+
+- TODO: training data, new people, left-out countries, and round 9
+
+## How sure is this?
+
+- TODO: sensitivity to missing answers, weights, and the people in the sample
