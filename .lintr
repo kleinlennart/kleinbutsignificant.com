@@ -1,7 +1,8 @@
 encoding: "UTF-8"
 linters: linters_with_defaults(
     line_length_linter = line_length_linter(120L),
-    todo_comment_linter = todo_comment_linter(todo = c("todo", "fixme"))
+    todo_comment_linter = todo_comment_linter(todo = c("todo", "fixme")),
+    object_usage_linter = NULL # false alarms: posts load the tidyverse in another chunk
     # whitespace_linter = NULL
   )
 
