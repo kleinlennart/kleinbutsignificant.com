@@ -1,189 +1,189 @@
 {
-  "version": 2,
   "skills": {
     "alt-text": {
-      "source": "posit-dev/skills",
       "commit": "951959403f4ecc9d0274adf35538fc67153b6f31",
-      "sourceType": "github",
-      "skillPath": "alt-text/SKILL.md",
       "computedHash": "45e48e4a8bbc643f10edc066cf8a26b3f4213bdbec0bd22446a1ca2d269b421e",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "alt-text/SKILL.md",
+      "source": "posit-dev/skills",
+      "sourceType": "github"
     },
     "brand-yml": {
-      "source": "posit-dev/skills",
       "commit": "951959403f4ecc9d0274adf35538fc67153b6f31",
-      "sourceType": "github",
-      "skillPath": "brand-yml/SKILL.md",
       "computedHash": "f55f0ac7d48d7a55d174f2f6e8bb44d3c880958f3c8fcae1b6f5815ffd46b125",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "brand-yml/SKILL.md",
+      "source": "posit-dev/skills",
+      "sourceType": "github"
     },
     "d3": {
-      "source": "holtzy/dataviz-skills",
       "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
-      "sourceType": "github",
-      "skillPath": "d3/SKILL.md",
       "computedHash": "0e92cb3d9efcab5dc8d871f5e035ba289c0ba5092a8f31baedcb09968751bc30",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "d3/SKILL.md",
+      "source": "holtzy/dataviz-skills",
+      "sourceType": "github"
     },
     "defuddle": {
-      "source": "obsidianmd/obsidian-skills",
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
-      "skillPath": "plugins/obsidian/skills/defuddle/SKILL.md",
       "computedHash": "d2a7c7818a403ebca2e9740c2eabed8ac31a9927a697791570843f0a4ca998bf",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "plugins/obsidian/skills/defuddle/SKILL.md",
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "ggplot2": {
-      "source": "holtzy/dataviz-skills",
       "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
-      "sourceType": "github",
-      "skillPath": "ggplot2/SKILL.md",
       "computedHash": "83bd4e978fae6220b72293594cd1e8f5929b9583e524957e0b9608a25383737b",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "ggplot2/SKILL.md",
+      "source": "holtzy/dataviz-skills",
+      "sourceType": "github"
     },
     "ggsql": {
-      "source": "posit-dev/skills",
-      "commit": "951959403f4ecc9d0274adf35538fc67153b6f31",
-      "sourceType": "github",
+      "commit": "2cacc6651c71834cdfa2055be63642c743669c2a",
+      "computedHash": "8c6577fcd12f0c18cf679ae84e9efc800c8998b1166d03cb8d3fa679f959537b",
+      "installMode": "copy",
       "skillPath": "ggsql/ggsql/SKILL.md",
-      "computedHash": "ae18d609d053eda9d318ca53c1370e5e5a48b368aeb21d48fcde8756bd60d628",
-      "installMode": "copy"
+      "source": "posit-dev/skills",
+      "sourceType": "github"
     },
     "grill-me-better": {
-      "source": "kleinlennart/grill-me-better",
       "commit": "af44d89f025ec6694320e84bf57693fa8bfca0fc",
-      "sourceType": "github",
-      "skillPath": "skills/grill-me-better/SKILL.md",
       "computedHash": "7da6a1afb8fe1609426ef09c0fcea849d1fa0b002c0ba452d7dff3f6f88f33d0",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/grill-me-better/SKILL.md",
+      "source": "kleinlennart/grill-me-better",
+      "sourceType": "github"
     },
     "handoff": {
-      "source": "mattpocock/skills",
-      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
-      "sourceType": "github",
+      "commit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+      "computedHash": "1b0bcb3a4fc86b2fd3ced50146d519ae7a244097b56c9ae5c806e81654fddafb",
+      "installMode": "copy",
       "skillPath": "skills/productivity/handoff/SKILL.md",
-      "computedHash": "f60a2c3688379b7a306b3a7b8dd4120eab39da44c74fa2cb62d6424935f04aa7",
-      "installMode": "copy"
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "humanizer": {
-      "source": "blader/humanizer",
-      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
-      "sourceType": "github",
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "computedHash": "5ecbacbfa039a4549479be8cf2e9c52ad051d6d8b615be862aa706e3d9c5c380",
+      "installMode": "copy",
       "skillPath": "SKILL.md",
-      "computedHash": "6da5d71e32eb66770b4c1ebe38b7e5c271bfca6290c9248aeb8449a84dbfe914",
-      "installMode": "copy"
+      "source": "blader/humanizer",
+      "sourceType": "github"
     },
     "inspiration": {
-      "source": "holtzy/dataviz-skills",
       "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
-      "sourceType": "github",
-      "skillPath": "inspiration/SKILL.md",
       "computedHash": "500ec7f659fdb95e9adee289e395328d478a07fee150400cfa1248b6e3b43b84",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "inspiration/SKILL.md",
+      "source": "holtzy/dataviz-skills",
+      "sourceType": "github"
     },
     "json-canvas": {
-      "source": "obsidianmd/obsidian-skills",
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
-      "skillPath": "plugins/obsidian/skills/json-canvas/SKILL.md",
       "computedHash": "5d0499ad8ce7f68bcd501bea93a80c3a0406722f182a5b50cd9d1ec3c34c4ea5",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "plugins/obsidian/skills/json-canvas/SKILL.md",
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "knap": {
-      "source": "obsidianmd/obsidian-skills",
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "c01040fc74f090f2a9b57ff8044a4d71cd0c6849ce3ce4c259f83564e0608cf3",
+      "installMode": "copy",
       "skillPath": "plugins/obsidian/skills/knap/SKILL.md",
-      "computedHash": "a1c609fa7cdc2de45a04d989b49b16ba691308d611733e08388f5e22c01cf5ec",
-      "installMode": "copy"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "matplotlib": {
-      "source": "holtzy/dataviz-skills",
       "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
-      "sourceType": "github",
-      "skillPath": "matplotlib/SKILL.md",
       "computedHash": "3ea65d0597393368a190e8fe0bd9ac2984352bf72a3e6b3798ab7d2089a5437b",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "matplotlib/SKILL.md",
+      "source": "holtzy/dataviz-skills",
+      "sourceType": "github"
     },
     "new-dataviz-project": {
-      "source": "holtzy/dataviz-skills",
       "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
-      "sourceType": "github",
-      "skillPath": "new-dataviz-project/SKILL.md",
       "computedHash": "8a97fda314789d864a5df51d6605ac25e0267ba9fd171f86e4448160675d192f",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "new-dataviz-project/SKILL.md",
+      "source": "holtzy/dataviz-skills",
+      "sourceType": "github"
     },
     "obsidian-bases": {
-      "source": "obsidianmd/obsidian-skills",
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "62b03b02f62f0e38e91838c72bc2b40e3d72f3d48d721d745faa744d279e1dd6",
+      "installMode": "copy",
       "skillPath": "plugins/obsidian/skills/obsidian-bases/SKILL.md",
-      "computedHash": "69a3105a2237f0d09a74ee197a64be3c3a07e401e4dcd7fd9ad499c574b58cf6",
-      "installMode": "copy"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-cli": {
-      "source": "obsidianmd/obsidian-skills",
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "d1bfed43c6b7bcac876c5f24ebead8b39f1b3de4bf80abd34017a2fad01375a7",
+      "installMode": "copy",
       "skillPath": "plugins/obsidian/skills/obsidian-cli/SKILL.md",
-      "computedHash": "c50a6a32f35be2656fcae1b1ead19fd8ef228fcd89b852d4d8b9f9b93b975a1c",
-      "installMode": "copy"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-headless": {
-      "source": "obsidianmd/obsidian-skills",
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "5735850e922bcabf9126faa93b6029dc7f242ab0d17a628fd002f3ffa0322e36",
+      "installMode": "copy",
       "skillPath": "plugins/obsidian/skills/obsidian-headless/SKILL.md",
-      "computedHash": "4cc2015ac915d7cf7114fd4c7b46e02475ced3cf711b84025432a33fc8bad24d",
-      "installMode": "copy"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-markdown": {
-      "source": "obsidianmd/obsidian-skills",
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "fcf6b46e2dafeb446db6ba0ecd487e7c76f392c93a88577eb4fd23c5c2576e1d",
+      "installMode": "copy",
       "skillPath": "plugins/obsidian/skills/obsidian-markdown/SKILL.md",
-      "computedHash": "c5c46fd4ab6321d2ccc3f680ee5372efd1d070749e6ddb8e571e0b0c2ac1ae16",
-      "installMode": "copy"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "pr-create": {
-      "source": "posit-dev/skills",
-      "commit": "951959403f4ecc9d0274adf35538fc67153b6f31",
-      "sourceType": "github",
+      "commit": "2cacc6651c71834cdfa2055be63642c743669c2a",
+      "computedHash": "68b2b6653323940d4f6ecdbb089757e3ded1f5cc392d195d29456aea01abf21e",
+      "installMode": "copy",
       "skillPath": "github/pr-create/SKILL.md",
-      "computedHash": "322bd90c1a0b0fc03514dbfce65bc19a153c3569db0ea2757d63b5eb49ed8c37",
-      "installMode": "copy"
+      "source": "posit-dev/skills",
+      "sourceType": "github"
     },
     "quarto-authoring": {
-      "source": "posit-dev/skills",
-      "commit": "951959403f4ecc9d0274adf35538fc67153b6f31",
-      "sourceType": "github",
+      "commit": "2cacc6651c71834cdfa2055be63642c743669c2a",
+      "computedHash": "a14760c30fdbca9f2cd26a6d206c8d3fe57e9ff9643a90e1f36f3b7816e37ddb",
+      "installMode": "copy",
       "skillPath": "quarto/quarto-authoring/SKILL.md",
-      "computedHash": "ea23ceb3855b942e139e654fca10d295655cccaba506b06a8950b3ebfb8de4e4",
-      "installMode": "copy"
+      "source": "posit-dev/skills",
+      "sourceType": "github"
     },
     "r-tidyverse-style": {
-      "source": "posit-dev/skills",
       "commit": "951959403f4ecc9d0274adf35538fc67153b6f31",
-      "sourceType": "github",
-      "skillPath": "r-lib/r-tidyverse-style/SKILL.md",
       "computedHash": "b95927c42edfbdd2593f29a38d776bf0d1e190c8e9770c558c245220b03c510e",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "r-lib/r-tidyverse-style/SKILL.md",
+      "source": "posit-dev/skills",
+      "sourceType": "github"
     },
     "roast-my-chart": {
-      "source": "holtzy/dataviz-skills",
-      "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
-      "sourceType": "github",
+      "commit": "4a3b72be8590f38e693b40c0a54c1aa5285a2472",
+      "computedHash": "1120f68195a4979db6caeeb4a8c23599ef3837e7ecaa2530479fd906c15de395",
+      "installMode": "copy",
       "skillPath": "roast-my-chart/SKILL.md",
-      "computedHash": "d32b09453df6d219803636134775fd4d8174a34dd4f2c06bd26029a72464b101",
-      "installMode": "copy"
+      "source": "holtzy/dataviz-skills",
+      "sourceType": "github"
     },
     "skill-creator": {
-      "source": "anthropics/skills",
       "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
-      "sourceType": "github",
-      "skillPath": "skills/skill-creator/SKILL.md",
       "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
