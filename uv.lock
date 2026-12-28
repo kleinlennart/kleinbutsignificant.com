@@ -3,16 +3,29 @@ revision = 5
 requires-python = ">=3.14"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version < '3.15' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version < '3.15' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.15' and sys_platform == 'win32'",
+    "python_full_version < '3.15' and sys_platform == 'emscripten'",
     "python_full_version < '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
 [options]
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
+
+[[package]]
+name = "air-formatter"
+version = "0.13.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7e/56/385703fafa409c16dcfe56bc48a97d69b9ed71179067b9b144194d3ff2e7/air_formatter-0.13.0-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:4f827f087a5711976f56acb5055a2a7ae59390022fe3a3b35e247b5863b2f7ea", size = 3449633, upload-time = "2026-11-02T16:50:42.279Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/32/97b71abff58b40c4c24552914a1f2c559e56c18f7e1a8e3affc22963ebcc/air_formatter-0.13.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:362ee11b17d8d262691142a4ed284c03a97bd3173f7d58450c030671b51a9ee8", size = 3334841, upload-time = "2026-11-02T16:50:43.732Z" },
+    { url = "https://files.pythonhosted.org/packages/aa/6b/17d8277370fd80eb1bf5dbdd94ff2f4da4389e6fd327164ad8ea1126ce36/air_formatter-0.13.0-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:edb05689f7c6c2b23bc7f194f0cb667a79b1c62df943e797104fc7aba00f1364", size = 3538446, upload-time = "2026-11-02T16:50:45.077Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/6c/9ee8f89e55a5542bc626450a04b57f3772dead06e82d5004772890ca0661/air_formatter-0.13.0-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:a1b5f2991a2c6c39a2afb10a0828655e7613c9b2fd3669073d9005bb371ac3d8", size = 3590461, upload-time = "2026-11-02T16:50:46.374Z" },
+    { url = "https://files.pythonhosted.org/packages/be/38/9e3cccc6605d19e8d65d6e3d3c384adba37aa0a6b5f7094034398d11a57a/air_formatter-0.13.0-py3-none-win_amd64.whl", hash = "sha256:bcc81383f1864b34018df0bc34dbc579ac5050657407227bf2218a3da65a89d6", size = 2819231, upload-time = "2026-11-02T16:50:47.581Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/08/eb6d69ddaa786c0e316e8edb668f33c3b408c4f41a2ae7e5211ef6a75150/air_formatter-0.13.0-py3-none-win_arm64.whl", hash = "sha256:3303bf104adade7480f6d78cac8e01ee969e98f9767cb2c68a3091ea1564750a", size = 2642314, upload-time = "2026-11-02T16:50:48.99Z" },
+]
 
 [[package]]
 name = "anyio"
@@ -1058,6 +1071,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "air-formatter" },
     { name = "ruff" },
 ]
 
@@ -1070,7 +1084,10 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "ruff", specifier = ">=0.17.5" }]
+dev = [
+    { name = "air-formatter", specifier = ">=0.13.0" },
+    { name = "ruff", specifier = ">=0.17.5" },
+]
 
 [[package]]
 name = "lark"

@@ -16,7 +16,7 @@ const check = args.includes('--check');
 const given = args.filter((a) => !a.startsWith('--'));
 
 const FORMATTERS = {
-  r: (code) => run('air', ['format', '--stdin-file-path', 'chunk.R'], code),
+  r: (code) => run('uv', ['run', '-q', 'air', 'format', '--stdin-file-path', 'chunk.R'], code),
   python: (code) =>
     run('uv', ['run', '-q', 'ruff', 'format', '--stdin-filename', 'chunk.py', '-'], code),
 };

@@ -16,7 +16,7 @@ node --version
 pnpm --version
 quarto --version
 uv --version
-air --version
+uv run air --version
 rig --version
 R --version | head -1
 
@@ -34,8 +34,10 @@ uv sync
 ## R (knitr engine for Quarto)
 rig proj lock --upgrade
 rig proj sync
+rig audit || true # reports only; CI and Dependabot don't cover R
 
 ## Sanity check
+uv run quarto check # Quarto, Chrome, and a test render with R and with Python
 pnpm check
 pnpm lint
 pnpm build

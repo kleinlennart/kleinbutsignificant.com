@@ -14,11 +14,13 @@ dependencies = [
 
 [tool.uv]
 package = false
+required-version = ">=0.13"
 # Only lock releases that are at least 7 days old (see pnpm-workspace.yaml).
 exclude-newer = "7 days"
 
 [dependency-groups]
 dev = [
+    "air-formatter>=0.13.0",
     "ruff>=0.17.5",
 ]
 
