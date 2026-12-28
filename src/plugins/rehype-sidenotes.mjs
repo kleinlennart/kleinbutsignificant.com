@@ -4,6 +4,7 @@
 // <span class="sidenote">. CSS shows these in the margin on wide screens and hides the
 // footnotes section there; on narrow screens the sidenotes are hidden and the regular
 // footnotes section is used instead (see src/styles/prose.css).
+// Notes from a table go before it: a table scrolls sideways, which would cut them off.
 import { visit, SKIP } from 'unist-util-visit';
 
 const isEl = (n, tag) => n && n.type === 'element' && (!tag || n.tagName === tag);
@@ -44,19 +45,16 @@ export default function rehypeSidenotes() {
     });
     if (!notes.size) return;
 
-    visit(tree, 'element', (node, index, parent) => {
-      if (!isEl(node, 'sup') || !parent || index === undefined) return;
-      const a = node.children.find(
-        (c) => isEl(c, 'a') && 'dataFootnoteRef' in (c.properties ?? {}),
-      );
+    const sidenote = (sup) => {
+      const a = sup.children.find((c) => isEl(c, 'a') && 'dataFootnoteRef' in (c.properties ?? {}));
       if (!a) return;
       const id = String(a.properties.href ?? '').replace(/^#/, '');
       const li = notes.get(id);
       if (!li) return;
-      const sidenote = {
+      return {
         type: 'element',
         tagName: 'span',
-        properties: { className: ['sidenote'], role: 'note' },
+        properties: { className: ['sidenote'], role: 'note', dataRef: a.properties.id },
         children: [
           {
             type: 'element',
@@ -68,7 +66,20 @@ export default function rehypeSidenotes() {
           ...inlineContent(li),
         ],
       };
-      parent.children.splice(index + 1, 0, sidenote);
+    };
+
+    visit(tree, 'element', (node, index, parent) => {
+      if (!parent || index === undefined) return;
+      if (isEl(node, 'table')) {
+        const own = [];
+        visit(node, 'element', (n) => void (isEl(n, 'sup') && own.push(sidenote(n))));
+        const found = own.filter(Boolean);
+        parent.children.splice(index, 0, ...found);
+        return [SKIP, index + found.length + 1];
+      }
+      const note = isEl(node, 'sup') && sidenote(node);
+      if (!note) return;
+      parent.children.splice(index + 1, 0, note);
       return [SKIP, index + 2];
     });
   };

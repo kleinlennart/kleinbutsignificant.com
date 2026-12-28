@@ -1,4 +1,5 @@
 // @ts-check
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
@@ -10,6 +11,8 @@ import rehypeCitation from 'rehype-citation';
 import remarkObsidian from './src/plugins/remark-obsidian.mjs';
 import rehypeSidenotes from './src/plugins/rehype-sidenotes.mjs';
 import rehypeCodeOutput from './src/plugins/rehype-code-output.mjs';
+import rehypeDecimalAlign from './src/plugins/rehype-decimal-align.mjs';
+import rehypeQuartoFigures from './src/plugins/rehype-quarto-figures.mjs';
 import rehypeRPackages from './src/plugins/rehype-r-packages.mjs';
 import rehypeExternalLinks from './src/plugins/rehype-external-links.mjs';
 import rehypeCiteLinks from './src/plugins/rehype-cite-links.mjs';
@@ -19,6 +22,17 @@ import quartoRender from './src/integrations/quarto-render.mjs';
 
 // Read here and passed on as an option, so a change re-renders the posts that Astro has cached.
 const rPackages = new URL('./src/r-packages.json', import.meta.url);
+
+const pluginVersion = createHash('sha256')
+  .update(
+    fs
+      .globSync('src/plugins/*.mjs', { cwd: import.meta.dirname })
+      .sort()
+      .map((file) => fs.readFileSync(new URL(file, import.meta.url), 'utf8'))
+      .join('\n'),
+  )
+  .digest('hex')
+  .slice(0, 8);
 
 // https://astro.build/config
 export default defineConfig({
@@ -59,10 +73,14 @@ export default defineConfig({
         ],
         rehypeCiteLinks, // DOIs/URLs in the reference list become links
         rehypeSidenotes,
+        rehypeQuartoFigures, // plot descriptions from Quarto
+        rehypeDecimalAlign, // numbers in tables line up on the point
         rehypeCodeOutput, // what code printed looks different from code
         // {readr} links to the package's website
         [rehypeRPackages, { packages: JSON.parse(fs.readFileSync(rPackages, 'utf8')) }],
-        rehypeExternalLinks,
+        // `version` is only for Astro: it renders posts again when the config changes, but doesn't
+        // notice changed plugin code.
+        [rehypeExternalLinks, { version: pluginVersion }],
       ],
     }),
     shikiConfig: {

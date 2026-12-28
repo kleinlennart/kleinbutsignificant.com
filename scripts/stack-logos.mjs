@@ -35,6 +35,9 @@ const LOGOS = {
   easystats: raw('easystats/easystats', 'man/figures/logo.png'),
   parameters: raw('easystats/parameters', 'man/figures/logo.png'),
   paletteer: raw('EmilHvitfeldt/paletteer', 'man/figures/logo.png'),
+  // {R} and {Python} in posts: R flat (Simple Icons, CC0), Python in its two colours
+  r: `${iconify('simple-icons/r')}?color=%23276dc3`,
+  python: iconify('logos/python'),
   // Icon sets: gilbarbara/logos (CC0), vscode-icons (MIT)
   vscode: iconify('logos/visual-studio-code'),
   playwright: iconify('logos/playwright'),
@@ -105,7 +108,7 @@ async function save(name) {
   const data = Buffer.from(await (await get(url)).arrayBuffer());
   const image = url.endsWith('.ico')
     ? fromIco(data)
-    : sharp(data, url.endsWith('.svg') ? { density: 600 } : {});
+    : sharp(data, /\.svg(\?|$)/.test(url) ? { density: 600 } : {});
   const png = await image.png().toBuffer(); // trim and resize need separate passes
   // A square tile gets the rounded corners of the Simple Icons tiles; trimming would eat its colour.
   const corners = `<svg viewBox="0 0 22 22" width="${HEIGHT}" height="${HEIGHT}"><rect width="22" height="22" rx="5"/></svg>`;

@@ -101,6 +101,44 @@
   margin-inline: auto;
 }
 
+/* Links end in a small sign: ↗ to other sites, ° to other posts, as on LessWrong
+   (rehype-external-links.mjs). It is a background, so it never wraps onto its own line, isn't
+   underlined, and isn't read aloud. {packages} have their hex. Stroke: --color-muted. */
+.prose .outlink:not(.r-package *) {
+  --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%236b6b6b' stroke-width='1.3'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
+  padding-right: 0.62em;
+  background: var(--sign) no-repeat right 0.38em / 0.48em 0.48em;
+}
+.prose .postlink {
+  --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%236b6b6b' stroke-width='2'%3E%3Ccircle cx='5' cy='5' r='3.8'/%3E%3C/svg%3E");
+  padding-right: 0.38em;
+  background: var(--sign) no-repeat right 0.32em / 0.3em 0.3em;
+}
+@media (prefers-color-scheme: dark) {
+  .prose .outlink:not(.r-package *) {
+    --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%239a9a9a' stroke-width='1.3'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
+  }
+  .prose .postlink {
+    --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%239a9a9a' stroke-width='2'%3E%3Ccircle cx='5' cy='5' r='3.8'/%3E%3C/svg%3E");
+  }
+}
+
+/* Numbers computed from data (scripts/theme-blog.R), in the font of the charts and tables. */
+.prose :not(td) > .num {
+  font-family: var(--font-sans);
+  font-size: 0.97em;
+  font-weight: 600;
+}
+
+/* Charts in the blog style (scripts/theme-blog.R): as wide as the text, flush with it. */
+.prose picture {
+  display: block;
+  margin-block: var(--space-4);
+}
+.prose picture img {
+  width: 100%;
+}
+
 .prose figure {
   margin-inline: 0;
 }
@@ -176,6 +214,10 @@
   border-bottom: 1px solid var(--color-rule);
   text-align: left;
 }
+.prose :is(th, td)[align='right'] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 .prose th {
   border-bottom-color: var(--color-fg);
 }
@@ -194,6 +236,17 @@
   margin: 0 0.2em 0 0;
   vertical-align: -0.28em;
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+/* {R} and {Python}: the word after its logo. */
+.prose .language {
+  white-space: nowrap;
+}
+.prose .language img {
+  display: inline-block;
+  width: auto;
+  height: 0.85em;
+  margin: 0 0.25em 0 0;
+  vertical-align: -0.08em;
 }
 
 /* Code */
@@ -332,6 +385,10 @@ button.sidenote-num[aria-expanded='false']::after {
   text-decoration: none;
   color: var(--color-accent);
   font-family: var(--font-sans);
+}
+
+.prose td sup {
+  line-height: 0; /* keeps the row as high as the others */
 }
 
 .prose .footnotes {

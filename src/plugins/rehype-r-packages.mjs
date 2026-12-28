@@ -1,33 +1,45 @@
 // {readr} in text becomes a link to the package's website, with muted braces (src/r-packages.json: the pkgdown site,
 // or CRAN for packages without one),
 // after a mini hex if there is a sticker (src/assets/hex/<name>.webp).
+// {R} and {Python} become the word after its logo, without braces or a link.
 // Code stays as it is; in headings and links the name is styled but not linked.
 import fs from 'node:fs';
 import path from 'node:path';
 import { SKIP, visit } from 'unist-util-visit';
 
 const HEXES = path.resolve('src/assets/hex');
+/** Languages written as {R}, with their logo (scripts/stack-logos.mjs). */
+export const LANGUAGES = {
+  R: { logo: 'src/assets/stack/r.webp', width: 20, height: 16 },
+  Python: { logo: 'src/assets/stack/python.webp', width: 16, height: 16 },
+};
 const WIDTH = 20; // px; Astro adds a 2x version
 
 const el = (tagName, properties, children) => ({ type: 'element', tagName, properties, children });
 const text = (value) => ({ type: 'text', value });
 const brace = (value) => el('span', { className: ['brace'] }, [text(value)]);
 
-/** The sticker as an image that Astro resizes, like one written in the Markdown file itself. */
-function hex(name, file) {
-  const sticker = path.join(HEXES, `${name.toLowerCase()}.webp`);
-  if (!file.path || !file.data.astro || !fs.existsSync(sticker)) return [];
-  const src = path.relative(path.dirname(file.path), sticker).split(path.sep).join('/');
+/** An image that Astro resizes, like one written in the Markdown file itself. */
+function icon(image, width, height, file) {
+  if (!file.path || !file.data.astro || !fs.existsSync(image)) return [];
+  const src = path.relative(path.dirname(file.path), image).split(path.sep).join('/');
   const images = (file.data.astro.localImagePaths ??= []);
   if (!images.includes(src)) images.push(src);
-  return [el('img', { src, alt: '', width: WIDTH, height: Math.round(WIDTH * 1.1547) }, [])];
+  return [el('img', { src, alt: '', width, height }, [])];
 }
+const hex = (name, file) =>
+  icon(path.join(HEXES, `${name.toLowerCase()}.webp`), WIDTH, Math.round(WIDTH * 1.1547), file);
 
 function render(value, linked, file, packages) {
   // Split on {name}: every second part is a name.
   const parts = value.split(/\{([A-Za-z][A-Za-z0-9.]*)\}/);
   return parts.flatMap((part, i) => {
     if (i % 2 === 0) return part ? [text(part)] : [];
+    if (Object.hasOwn(LANGUAGES, part)) {
+      const { logo, width, height } = LANGUAGES[part];
+      const image = icon(path.resolve(logo), width, height, file);
+      return [el('span', { className: ['language'] }, [...image, text(part)])];
+    }
     const href = Object.hasOwn(packages, part) && packages[part];
     if (!href) return [text(`{${part}}`)];
     const name = linked ? el('a', { href }, [text(part)]) : text(part);

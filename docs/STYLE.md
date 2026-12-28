@@ -5,14 +5,18 @@
 `pnpm lint:prose` checks the rules marked with ✓; Oxford commas and package names are warnings, because the script can be wrong. To allow a case, put `<!-- lint-ignore <rule> -->` on the line above.
 
 - use Oxford comma ✓
+- describe tests without "I": "When running the same task …", not "I ran the same task …"
 - title case for short titles: "Research Stack", "Getting Data into R"
 - no full stop at the end of subtitles (`description`) ✓
 - tags come from `src/tags.json`; add a new one there first ✓
+- numbers from data are computed, not typed: `` `r num(ess$people)` ``. They then show in semibold Source Sans, like in the charts; for percentages, put the sign in the code (`pct()`). Slow tests save their results as a CSV next to the post. Where words depend on a number ("five variables differ"), a `stopifnot()` in the setup chunk stops the render when it no longer holds (example: `duckdb-for-social-science.qmd`)
+- results stay as R prints them (no `df-print: kable`): it looks more analytical
 - code in posts: at most 60 characters per line, which fits the text column; longer lines wrap ✓
 - R code in text follows the [tidyverse style guide](https://style.tidyverse.org/documentation.html):
   - ✓ packages in braces, every time: `{readr}`. No code font and no "the {readr} package". The site links it to the package's website and mutes the braces; add new packages to `src/r-packages.json`, and their hex sticker to `src/assets/hex/<name>.webp` for the mini hex.
   - package names keep their own spelling, lowercase at the start of a sentence too
   - functions with parentheses, in code font: `` `read_csv()` ``; arguments, values, and file names in code font as well
+  - `{Python}` and `{R}` put the language's logo before the word. `{Python}`: at the first mention. `{R}`: almost never, since most posts are about R anyway; it fits in a post about Python
   - `{tidyverse}` too, without "the"; "base R" is plain words
 - ✓ Link R functions in text to their help page at every mention, not only the first. Code blocks and headings stay plain. Get the URL from downlit rather than guessing it, since many functions live on a page named after another one (`read_csv()` is on readr's `read_delim` page):
   ```sh
@@ -20,6 +24,19 @@
   # https://readr.tidyverse.org/reference/read_delim.html
   ```
   Then write `` [`read_csv()`](https://readr.tidyverse.org/reference/read_delim.html) ``. Code blocks in slide decks get this automatically with `code-link: true`.
+
+## Charts
+
+R posts load [scripts/theme-blog.R](../scripts/theme-blog.R) in their setup chunk (the template does). It sets `theme_blog()`, the default size, and saves a dark copy of each chart. After changing it, render older posts again with `pnpm render <slug>`.
+
+- clean and minimal: no outlines, boxes, or vertical grid lines; Source Sans 3
+- title: the takeaway in at most 45 characters; subtitle: what is measured, with the unit, so the y-axis needs no title
+- name lines directly at their end, in ink, not in the line's colour; no legend. Dots only at the line ends
+- colours: what people associate with the thing (packages, parties, countries), taken from or close to `blog_colors`; otherwise `blog_colors` in order (Okabe-Ito without its yellow). A pale brand colour gets a darker version, never an outline
+- greys and black only from `blog_light`: other greys stay the same in dark mode
+- reference lines thin, solid, and grey, with a short label
+- left edge flush with the text, no indent; 5.5 inches wide (the default), so the text stays readable on phones; check phone width and dark mode
+- every chart has a `fig-alt` with its key numbers
 
 ## Share images
 

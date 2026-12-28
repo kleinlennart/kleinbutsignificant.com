@@ -6,6 +6,20 @@ Each entry: what was decided, why, what else was considered. If a decision chang
 
 ## 2026-12-28
 
+### Small signs after links: ↗ to other sites, ° to other posts
+
+The ↗ is the one from the project cards; the ° marks links between posts, as on LessWrong. An → like on the home page was tried first. Only links in running text get a sign. Not {packages} (they have their hex), functions in code font, or written-out URLs: those already show what they are, and an arrow on each would clutter the text.
+
+### Computed numbers stand out in the text
+
+Numbers that R fills in are set in semibold Source Sans, the font of the charts and tables. Round figures in the prose stay plain. Considered: bold in the text font (looks like emphasis), code font (looks like code), a grey background, and the colours of the chart lines (most numbers have none).
+
+### One chart style for R posts
+
+`theme_blog()` in [theme-blog.R](../scripts/theme-blog.R): Source Sans 3, ink and grey, horizontal grid lines only, takeaway as the title, and Okabe-Ito for groups, because colour-blind readers can tell it apart. Its yellow is left out: too pale on white. Tried and dropped: brand yellow with a black outline (ugly), soft blue and gold, grey and gold. Open: a highlight colour for charts with a single series.
+
+Each chart is saved in a light and a dark version, and the page picks one. The dark one is the same SVG with the site's greys swapped, so no chart is drawn twice. The alternative, a white box in dark mode, glares.
+
 ### "Copy as Markdown" on every post
 
 Readers hand posts to an AI agent, so each post has a button that copies its `.md` copy. That copy is now shorter: function names lose their help links, tables their padding, and images are Markdown instead of HTML. The same text is at `<url>.md` for agents that fetch it themselves.
@@ -36,7 +50,7 @@ Main sections (`##`) were 25 px and subsections 20 px, too alike to find your wa
 - **Colours** are the site's own ([code-theme.mjs](../src/code-theme.mjs)): function names blue, strings green, constants red, the rest black or grey. They replace `min-light` / `min-dark`, which came with the rebuild (2026-11-07) "to match the black & white look"; no comparison was written down. In R code they made commas as loud as function names, and comments were too faint.
 - **Comments** stay in code font, in grey. Tried in serif italic: they stood out too much.
 - **Highlighter:** still Shiki. It ships with Astro, colours the code at build time so readers load no script, and its R grammar tells packages, functions, arguments, strings, and constants apart.
-- **Considered:** one framed card for code and output, dark code with light output, and pale blue code with a blue edge.
+- **Considered:** data frames as site tables (`df-print: kable`), which looked less analytical; one framed card for code and output, dark code with light output, and pale blue code with a blue edge.
 
 ### Quarto posts render on save
 

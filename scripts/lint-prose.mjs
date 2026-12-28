@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LANGUAGES } from '../src/plugins/rehype-r-packages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS = path.join(ROOT, 'content', 'writing');
@@ -127,7 +128,7 @@ function lint(raw) {
       add(match.index, 'package-braces', `Write the package as {${name}}`);
   if (hasR)
     for (const match of words.matchAll(/(?<![\w$\\{])\{([A-Za-z][\w.]+)\}/g))
-      if (!PACKAGES.includes(match[1]))
+      if (!PACKAGES.includes(match[1]) && !Object.hasOwn(LANGUAGES, match[1]))
         add(
           match.index,
           'package-unknown',

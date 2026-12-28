@@ -110,14 +110,12 @@ const { title, description, kicker, draft, source, page, image, markdown, sectio
     };
     show(true);
     button.addEventListener('click', () => show(body.hidden !== false));
-    note.previousElementSibling
-      ?.querySelector('a[data-footnote-ref]')
-      ?.addEventListener('click', (event) => {
-        // On narrow screens there are no margin notes: the link jumps to the footnote as usual.
-        if (getComputedStyle(note).display === 'none') return;
-        event.preventDefault();
-        show(body.hidden !== false);
-      });
+    document.getElementById(note.dataset.ref ?? '')?.addEventListener('click', (event) => {
+      // On narrow screens there are no margin notes: the link jumps to the footnote as usual.
+      if (getComputedStyle(note).display === 'none') return;
+      event.preventDefault();
+      show(body.hidden !== false);
+    });
   }
 
   // Slide decks are several MB: show a still and load the deck in its place on click.

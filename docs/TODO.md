@@ -30,7 +30,6 @@
 - maybe: more path-scoped rules in `.claude/rules/`: `writing.md` (writing part of `docs/STYLE.md`, `docs/CITATION.md`), `design.md` (design system, check phone width and light/dark)
 
 
-Plot alt text is lost. Quarto's Markdown output turns #| fig-alt into data-fig-alt, so plots end up without real alt text. Existing posts have the same problem. It's a pipeline fix I can do separately.
 The test render left one line in .gitignore. Quarto added **/*.quarto_ipynb the first time it rendered a Python post. Keep it; it ignores a temporary file.
 
 

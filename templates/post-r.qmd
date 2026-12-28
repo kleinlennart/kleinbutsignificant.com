@@ -20,13 +20,14 @@ Hints (delete this block):
 - Cite:      [@citekey], [@citekey, 12], [@a; @b] or @citekey (keys from Zotero via Better BibTeX).
              References are listed at the end, or where you put [^ref].
 - Sidenote:  text[^1] … [^1]: The note.     Callout: > [!note] Title
-- Figure:    #| fig-cap: "Caption"  inside a chunk.
+- Figure:    #| fig-cap: "Caption"  inside a chunk. Chart rules: docs/STYLE.md.
 -->
 
 ```{r}
 #| label: setup
 #| include: false
 library(tidyverse)
+source("../../../scripts/theme-blog.R") # chart style, light and dark
 options(width = 60) # output fits the text column
 ```
 

@@ -16,13 +16,18 @@ const attr = (tag: string, name: string) =>
 const slim = (text: string) =>
   text
     .replace(/^[ \t]*<!--[^]*?-->[ \t]*\n?/gm, '')
-    .replace(/<img\b[^>]*>/g, (tag) => `![${attr(tag, 'alt')}](${attr(tag, 'src')})`)
+    .replace(
+      /<img\b[^>]*>/g,
+      (tag) => `![${attr(tag, 'alt') || attr(tag, 'data-fig-alt')}](${attr(tag, 'src')})`,
+    )
     .replace(/<\/?(figure|figcaption)\b[^>]*>/g, '')
+    .replace(/<span class="num">([^<]*)<\/span>/g, '$1')
     .replace(
       /(<a\b[^>]*>)([^]*?)<\/a>/g,
       (_, tag, label) => `[${label.trim()}](${attr(tag, 'href')})`,
     )
     .replace(/\[(`[^`\n]+\([^`\n]*\)`)\]\([^)\s]+\)/g, '$1')
+    .replace(/\{(R|Python)\}/g, '$1') // only an icon on the page
     .replace(/^\|.*$/gm, (row) => row.replace(/ {2,}/g, ' ').replace(/-{4,}/g, '---'));
 
 /** Slim the text and make links absolute, leaving code blocks alone. */
