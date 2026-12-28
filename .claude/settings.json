@@ -1,4 +1,11 @@
 {
+  "permissions": {
+    "deny": [
+      "Edit(pnpm-lock.yaml)",
+      "Edit(uv.lock)",
+      "Edit(rproj.lock)"
+    ]
+  },
   "skillOverrides": {
     "r-tidyverse-style": "user-invocable-only",
     "skill-creator": "user-invocable-only",
@@ -8,7 +15,6 @@
     "obsidian-cli": "user-invocable-only",
     "dataviz": "user-invocable-only",
     "claude-api": "user-invocable-only",
-    "humanizer": "user-invocable-only",
     "brand-yml": "user-invocable-only",
     "obsidian-bases": "user-invocable-only",
     "obsidian-headless": "user-invocable-only",
