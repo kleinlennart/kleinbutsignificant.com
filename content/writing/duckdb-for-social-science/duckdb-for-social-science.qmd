@@ -2,7 +2,8 @@
 title: "Do Social Scientists Need DuckDB?"
 date: '2026-12-28'
 # updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
-# description: When it pays off, and when a Parquet file is enough
+description: When DuckDB pays off for survey and country data in R, and when a Parquet file with dplyr is enough
+shareImage: ./share.png # link previews; made with `pnpm cover posts/duckdb-for-social-science`
 tags: [R, tidyverse, packages, data, DuckDB] # from src/tags.json
 showToc: true # table of contents beside the post
 # numberSections: true   # 1, 2, 3 beside the section headings
