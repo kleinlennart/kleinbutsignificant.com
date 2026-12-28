@@ -67,6 +67,7 @@ glimpse(ess)
 ::: {.column width="58%"}
 ```{r}
 #| echo: true
+#| fmt: skip
 ess <- ess |>
   mutate(
     # missing codes become NA
