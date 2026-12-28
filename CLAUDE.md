@@ -44,23 +44,11 @@ pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, 
 - Schemas are in [src/content.config.ts](src/content.config.ts) and use Zod from `astro/zod`. Unknown frontmatter keys are stripped rather than rejected.
 - `.qmd`/`.Rmd` are never loaded by Astro. Only `.md`/`.mdx` are.
 
-## Markdown pipeline
+## Details that load on demand
 
-[astro.config.mjs](astro.config.mjs) uses the `unified()` processor from `@astrojs/markdown-remark`. Astro 7 defaults to the native Sätteri processor, which can't run remark/rehype plugins. Custom plugins live in `src/plugins/`:
-- `remark-obsidian.mjs`: `[[note]]`, `[[note|label]]` and `![[image.png]]`, resolved by file name across `content/`. Its `urlFor()` must match the routes in `src/pages/`.
-- `rehype-sidenotes.mjs`: GFM footnotes become Tufte-style margin notes on wide screens, with plain footnotes on mobile. This is CSS-only, in `src/styles/prose.css`.
-- `rehype-callouts` (Obsidian theme) handles `> [!note]` callouts.
-- `rehype-citation` formats Pandoc citations (`[@key]`, `[@key, 12]`, `@key`) for every post type, APSA style (`csl/apsa.csl`), from `content/references.json`. Better BibTeX in Zotero auto-exports that file (Better CSL JSON, "keep updated") from one collection. Quarto runs with `citeproc: false`, so `.qmd` posts keep `[@key]` in their `.md` and get the same formatting at build. The reference list goes at the end, or at `[^ref]`; unknown keys stay visible as `[@key]`.
-
-[src/integrations/content-assets.mjs](src/integrations/content-assets.mjs) serves every non-source file in a post folder at the post URL, in dev and in build. Raw HTML from Quarto (`<img src="slug.markdown_strict_files/...">`, htmlwidget libs) and embedded standalone HTML therefore work with relative paths. Markdown-syntax images are additionally optimised by Astro.
-
-## Quarto / computational posts
-
-- Render locally (`pnpm render <slug>`) and commit the `.md`, the `<slug>.markdown_strict_files/` and `_freeze/`. Vercel only runs `astro build` and has no R or Python.
-- [_quarto.yml](_quarto.yml) is a plain project rendering `content/**/*.qmd` to `hugo-md` (Markdown + YAML; the name is historical), with `freeze: auto`. `commit-badge` is excluded because its code reads the removed v1 theme submodule.
-- R packages: `rig` project mode (`rproj.toml`, `rproj.lock`; library in `.rvenv/`, gitignored). `rig proj add <pkg>` adds one, `rig proj sync` installs from the lock. R finds the library through `.Renviron` and the committed shim in `.rvenvlib/`; `R --vanilla` skips it. `rig proj` is still experimental.
-- R MCP server: [btw](https://posit-dev.github.io/btw/) (`.mcp.json`, server `r-btw`; `btw` is in rproj.toml's `dev` group). It gives agents R help pages, vignettes, package NEWS, CRAN search, installed-package info and data-frame summaries from the project library. To work against a live R session instead of the server's own, run `btw::btw_mcp_session()` in that session. The server leaves out btw's files/git/web tools on purpose: Claude Code has its own.
-- Python: `uv` (`pyproject.toml`). Running `uv run quarto render` lets Quarto find the venv's Jupyter.
+These load by themselves when a matching file is read. Read them directly when the task needs them earlier:
+- [.claude/rules/markdown-pipeline.md](.claude/rules/markdown-pipeline.md): remark/rehype plugins, wikilinks, sidenotes, callouts, citations, files served from post folders.
+- [.claude/rules/quarto.md](.claude/rules/quarto.md): rendering `.qmd`/`.Rmd` posts, R packages (`rig`), the R MCP server, Python (`uv`). Always commit a post's rendered output and `_freeze/`: Vercel has no R or Python.
 
 ## Design system
 
@@ -77,3 +65,4 @@ Tokens are in [src/styles/tokens.css](src/styles/tokens.css). The palette is cur
 
 - v1 `/post/*` URLs redirect to `/writing/*` (`redirects` in the Astro config). Slugs that changed are mapped explicitly.
 - The domain is on Vercel, which serves `master`.
+- For Vercel, use the CLI: `vercel docs search <query>`, `vercel inspect <url> --logs` (build log), `vercel rollback`. More in [docs/research/vercel-tooling.md](docs/research/vercel-tooling.md).
