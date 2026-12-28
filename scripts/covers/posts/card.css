@@ -43,7 +43,7 @@ body {
   width: calc(var(--w) * 2.06);
   height: calc(var(--w) * 1.1547 * 2.56);
 }
-.comb img {
+.comb :is(img, svg) {
   position: absolute;
   left: calc((var(--x) - 0.5) * var(--w) * 1.04);
   top: calc(var(--y) * var(--w) * 1.1547 * 0.78);

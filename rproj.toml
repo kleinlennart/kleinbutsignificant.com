@@ -27,6 +27,7 @@ dbplyr = "*"
 countrycode = "*"
 modelsummary = "*"
 sandwich = "*"
+fixest = "*"
 
 [dependency-groups.dev]
 btw = "*"

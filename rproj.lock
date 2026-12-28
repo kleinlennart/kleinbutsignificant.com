@@ -42,6 +42,10 @@ name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "fixest"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "glue"
 constraint = "*"
 
@@ -144,6 +148,17 @@ sources = ["https://p3m.dev/cran/2026-01-24/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/uuid_1.2-2-ac6139b6.tgz"
 groups = ["main"]
 metadata = { RemoteHash = "b1b73b87180d7b15095e6b33092ccf9dbd7ed3177791682711b8151ebbe9025f" }
+
+[[targets.packages]]
+package = "nlme"
+version = "3.1-173"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["lattice"]
+sources = ["https://p3m.dev/cran/2026-12-09/bin/macosx/sonoma-arm64/contrib/4.6/nlme_3.1-173.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/nlme_3.1-173-4b9ccd40.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "e3f1c40f28c5344c21238360ceb5fdd006253c6e95e59d1a02a244f0fd0c7827" }
 
 [[targets.packages]]
 package = "stringi"
@@ -357,6 +372,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "31c094077c4cc3b6e9da14f4e4486fd45f45f5fe91514ed40bd282ccefbf640f", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+
+[[targets.packages]]
+package = "numDeriv"
+version = "2016.8-1.1"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2019-06-10/bin/macosx/sonoma-arm64/contrib/4.6/numDeriv_2016.8-1.1.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/numDeriv_2016.8-1.1-fb21feb0.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "d8c4d19ff9aeb31b0c628bd4a16378e51c1c9a3813b525469a31fe89af00b345" }
 
 [[targets.packages]]
 package = "Rcpp"
@@ -938,6 +964,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "031990311482479da4bb910369606c73bb2b2456b8b8c1ab877ad8fbb0703c75" }
 
 [[targets.packages]]
+package = "Formula"
+version = "1.2-6"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-08-04/bin/macosx/sonoma-arm64/contrib/4.6/Formula_1.2-6.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/Formula_1.2-6-22b046d2.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "7e611ac371c045e100a6205d92fe5104001942673798f970290fea12e33bfd37" }
+
+[[targets.packages]]
 package = "prettyunits"
 version = "1.2.0"
 binary = true
@@ -1272,6 +1309,17 @@ groups = ["main"]
 metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
 
 [[targets.packages]]
+package = "stringmagic"
+version = "1.3.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["Rcpp"]
+sources = ["https://p3m.dev/cran/2026-08-05/bin/macosx/sonoma-arm64/contrib/4.6/stringmagic_1.3.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/stringmagic_1.3.0-e37c1ec0.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "9584824bc4868eb659e588960c35305848cf9c907f308a69ca46e22e75f98c49", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
+[[targets.packages]]
 package = "tzdb"
 version = "0.5.0"
 binary = true
@@ -1400,6 +1448,24 @@ sources = ["https://p3m.dev/cran/2020-05-04/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/rematch2_2.1.2-556fe74b.tgz"
 groups = ["main"]
 metadata = { RemoteHash = "fe9cbfe99dd7731a0a2a310900d999f80e7486775b67f3f8f388c30737faf7bb" }
+
+[[targets.packages]]
+package = "fixest"
+version = "0.14.2"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "stringmagic",
+    "nlme",
+    "dreamerr",
+    "sandwich",
+    "numDeriv",
+    "Rcpp",
+]
+sources = ["https://p3m.dev/cran/2026-07-06/bin/macosx/sonoma-arm64/contrib/4.6/fixest_0.14.2.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/fixest_0.14.2-22577331.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "17372a789aaf9a3b04e8e0324feaf0f3c3c16f517baeb75e46289340332f0ee9", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "vroom"
@@ -2086,6 +2152,20 @@ groups = ["main"]
 metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
+package = "dreamerr"
+version = "1.5.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "stringmagic",
+    "Formula",
+]
+sources = ["https://p3m.dev/cran/2025-04-19/bin/macosx/sonoma-arm64/contrib/4.6/dreamerr_1.5.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/dreamerr_1.5.0-0242e37b.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "590b609009bac8d04ad363b0c067806f5c13870aaef2b42aa8764f74e2040178" }
+
+[[targets.packages]]
 package = "base64enc"
 version = "0.1-6"
 binary = true
@@ -2734,6 +2814,10 @@ name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "fixest"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "glue"
 constraint = "*"
 
@@ -2837,6 +2921,17 @@ sources = ["https://p3m.dev/cran/2026-01-24/src/contrib/uuid_1.2-2.tar.gz"]
 target = "src/uuid_1.2-2-ac6139b6.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "b1b73b87180d7b15095e6b33092ccf9dbd7ed3177791682711b8151ebbe9025f" }
+
+[[targets.packages]]
+package = "nlme"
+version = "3.1-173"
+binary = false
+platform = "source"
+dependencies = ["lattice"]
+sources = ["https://p3m.dev/cran/2026-12-09/src/contrib/nlme_3.1-173.tar.gz"]
+target = "src/nlme_3.1-173-4b9ccd40.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "e3f1c40f28c5344c21238360ceb5fdd006253c6e95e59d1a02a244f0fd0c7827" }
 
 [[targets.packages]]
 package = "stringi"
@@ -3052,6 +3147,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "31c094077c4cc3b6e9da14f4e4486fd45f45f5fe91514ed40bd282ccefbf640f", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+
+[[targets.packages]]
+package = "numDeriv"
+version = "2016.8-1.1"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2019-06-10/src/contrib/numDeriv_2016.8-1.1.tar.gz"]
+target = "src/numDeriv_2016.8-1.1-fb21feb0.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "d8c4d19ff9aeb31b0c628bd4a16378e51c1c9a3813b525469a31fe89af00b345" }
 
 [[targets.packages]]
 package = "Rcpp"
@@ -3639,6 +3745,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "031990311482479da4bb910369606c73bb2b2456b8b8c1ab877ad8fbb0703c75" }
 
 [[targets.packages]]
+package = "Formula"
+version = "1.2-6"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-08-04/src/contrib/Formula_1.2-6.tar.gz"]
+target = "src/Formula_1.2-6-22b046d2.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "7e611ac371c045e100a6205d92fe5104001942673798f970290fea12e33bfd37" }
+
+[[targets.packages]]
 package = "prettyunits"
 version = "1.2.0"
 binary = false
@@ -3976,6 +4093,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "73bd696b4d4211096e0d1e382d5ce6591527d2ff400cc7ae8230f0235eed021b" }
 
 [[targets.packages]]
+package = "stringmagic"
+version = "1.3.0"
+binary = false
+platform = "source"
+dependencies = ["Rcpp"]
+sources = ["https://p3m.dev/cran/2026-08-05/src/contrib/stringmagic_1.3.0.tar.gz"]
+target = "src/stringmagic_1.3.0-2626dbf1.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "9584824bc4868eb659e588960c35305848cf9c907f308a69ca46e22e75f98c49", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
+[[targets.packages]]
 package = "tzdb"
 version = "0.5.0"
 binary = false
@@ -4106,6 +4234,24 @@ sources = ["https://p3m.dev/cran/2020-05-04/src/contrib/rematch2_2.1.2.tar.gz"]
 target = "src/rematch2_2.1.2-556fe74b.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "fe9cbfe99dd7731a0a2a310900d999f80e7486775b67f3f8f388c30737faf7bb" }
+
+[[targets.packages]]
+package = "fixest"
+version = "0.14.2"
+binary = false
+platform = "source"
+dependencies = [
+    "stringmagic",
+    "nlme",
+    "dreamerr",
+    "sandwich",
+    "numDeriv",
+    "Rcpp",
+]
+sources = ["https://p3m.dev/cran/2026-06-27/src/contrib/fixest_0.14.2.tar.gz"]
+target = "src/fixest_0.14.2-2b2aaf27.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "17372a789aaf9a3b04e8e0324feaf0f3c3c16f517baeb75e46289340332f0ee9", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "yaml12"
@@ -4797,6 +4943,20 @@ system_requirements = "A C++17 compiler"
 metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
+package = "dreamerr"
+version = "1.5.0"
+binary = false
+platform = "source"
+dependencies = [
+    "stringmagic",
+    "Formula",
+]
+sources = ["https://p3m.dev/cran/2025-04-19/src/contrib/dreamerr_1.5.0.tar.gz"]
+target = "src/dreamerr_1.5.0-0242e37b.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "590b609009bac8d04ad363b0c067806f5c13870aaef2b42aa8764f74e2040178" }
+
+[[targets.packages]]
 package = "base64enc"
 version = "0.1-6"
 binary = false
@@ -5450,6 +5610,10 @@ name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "fixest"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "glue"
 constraint = "*"
 
@@ -5552,6 +5716,17 @@ sources = ["https://p3m.dev/cran/2026-01-24/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/uuid_1.2-2-ac6139b6.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "b1b73b87180d7b15095e6b33092ccf9dbd7ed3177791682711b8151ebbe9025f" }
+
+[[targets.packages]]
+package = "nlme"
+version = "3.1-173"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = ["lattice"]
+sources = ["https://p3m.dev/cran/2026-12-09/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/nlme_3.1-173.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/nlme_3.1-173-4b9ccd40.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "e3f1c40f28c5344c21238360ceb5fdd006253c6e95e59d1a02a244f0fd0c7827" }
 
 [[targets.packages]]
 package = "stringi"
@@ -5765,6 +5940,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "31c094077c4cc3b6e9da14f4e4486fd45f45f5fe91514ed40bd282ccefbf640f", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+
+[[targets.packages]]
+package = "numDeriv"
+version = "2016.8-1.1"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = []
+sources = ["https://p3m.dev/cran/2019-06-10/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/numDeriv_2016.8-1.1.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/numDeriv_2016.8-1.1-fb21feb0.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "d8c4d19ff9aeb31b0c628bd4a16378e51c1c9a3813b525469a31fe89af00b345" }
 
 [[targets.packages]]
 package = "Rcpp"
@@ -6346,6 +6532,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "031990311482479da4bb910369606c73bb2b2456b8b8c1ab877ad8fbb0703c75" }
 
 [[targets.packages]]
+package = "Formula"
+version = "1.2-6"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-08-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/Formula_1.2-6.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/Formula_1.2-6-22b046d2.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "7e611ac371c045e100a6205d92fe5104001942673798f970290fea12e33bfd37" }
+
+[[targets.packages]]
 package = "prettyunits"
 version = "1.2.0"
 binary = true
@@ -6680,6 +6877,17 @@ groups = ["main"]
 metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
 
 [[targets.packages]]
+package = "stringmagic"
+version = "1.3.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = ["Rcpp"]
+sources = ["https://p3m.dev/cran/2026-08-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/stringmagic_1.3.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/stringmagic_1.3.0-e37c1ec0.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "9584824bc4868eb659e588960c35305848cf9c907f308a69ca46e22e75f98c49", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
+[[targets.packages]]
 package = "tzdb"
 version = "0.5.0"
 binary = true
@@ -6808,6 +7016,24 @@ sources = ["https://p3m.dev/cran/2020-05-04/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/rematch2_2.1.2-556fe74b.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "fe9cbfe99dd7731a0a2a310900d999f80e7486775b67f3f8f388c30737faf7bb" }
+
+[[targets.packages]]
+package = "fixest"
+version = "0.14.2"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = [
+    "stringmagic",
+    "nlme",
+    "dreamerr",
+    "sandwich",
+    "numDeriv",
+    "Rcpp",
+]
+sources = ["https://p3m.dev/cran/2026-07-06/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/fixest_0.14.2.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/fixest_0.14.2-22577331.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "17372a789aaf9a3b04e8e0324feaf0f3c3c16f517baeb75e46289340332f0ee9", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "vroom"
@@ -7494,6 +7720,20 @@ groups = ["main"]
 metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
+package = "dreamerr"
+version = "1.5.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = [
+    "stringmagic",
+    "Formula",
+]
+sources = ["https://p3m.dev/cran/2025-04-19/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/dreamerr_1.5.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/dreamerr_1.5.0-0242e37b.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "590b609009bac8d04ad363b0c067806f5c13870aaef2b42aa8764f74e2040178" }
+
+[[targets.packages]]
 package = "base64enc"
 version = "0.1-6"
 binary = true
@@ -8142,6 +8382,10 @@ name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "fixest"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "glue"
 constraint = "*"
 
@@ -8244,6 +8488,17 @@ sources = ["https://p3m.dev/cran/2026-01-24/bin/windows/contrib/4.6/uuid_1.2-2.z
 target = "bin/windows/4.6/uuid_1.2-2-ac6139b6.zip"
 groups = ["main"]
 metadata = { RemoteHash = "b1b73b87180d7b15095e6b33092ccf9dbd7ed3177791682711b8151ebbe9025f" }
+
+[[targets.packages]]
+package = "nlme"
+version = "3.1-173"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["lattice"]
+sources = ["https://p3m.dev/cran/2026-12-09/bin/windows/contrib/4.6/nlme_3.1-173.zip"]
+target = "bin/windows/4.6/nlme_3.1-173-4b9ccd40.zip"
+groups = ["main"]
+metadata = { RemoteHash = "e3f1c40f28c5344c21238360ceb5fdd006253c6e95e59d1a02a244f0fd0c7827" }
 
 [[targets.packages]]
 package = "stringi"
@@ -8457,6 +8712,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "31c094077c4cc3b6e9da14f4e4486fd45f45f5fe91514ed40bd282ccefbf640f", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+
+[[targets.packages]]
+package = "numDeriv"
+version = "2016.8-1.1"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2019-06-10/bin/windows/contrib/4.6/numDeriv_2016.8-1.1.zip"]
+target = "bin/windows/4.6/numDeriv_2016.8-1.1-fb21feb0.zip"
+groups = ["main"]
+metadata = { RemoteHash = "d8c4d19ff9aeb31b0c628bd4a16378e51c1c9a3813b525469a31fe89af00b345" }
 
 [[targets.packages]]
 package = "Rcpp"
@@ -9038,6 +9304,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "031990311482479da4bb910369606c73bb2b2456b8b8c1ab877ad8fbb0703c75" }
 
 [[targets.packages]]
+package = "Formula"
+version = "1.2-6"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-08-04/bin/windows/contrib/4.6/Formula_1.2-6.zip"]
+target = "bin/windows/4.6/Formula_1.2-6-22b046d2.zip"
+groups = ["main"]
+metadata = { RemoteHash = "7e611ac371c045e100a6205d92fe5104001942673798f970290fea12e33bfd37" }
+
+[[targets.packages]]
 package = "prettyunits"
 version = "1.2.0"
 binary = true
@@ -9372,6 +9649,17 @@ groups = ["main"]
 metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
 
 [[targets.packages]]
+package = "stringmagic"
+version = "1.3.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["Rcpp"]
+sources = ["https://p3m.dev/cran/2026-08-05/bin/windows/contrib/4.6/stringmagic_1.3.0.zip"]
+target = "bin/windows/4.6/stringmagic_1.3.0-e37c1ec0.zip"
+groups = ["main"]
+metadata = { RemoteHash = "9584824bc4868eb659e588960c35305848cf9c907f308a69ca46e22e75f98c49", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
+[[targets.packages]]
 package = "tzdb"
 version = "0.5.0"
 binary = true
@@ -9500,6 +9788,24 @@ sources = ["https://p3m.dev/cran/2020-05-04/bin/windows/contrib/4.6/rematch2_2.1
 target = "bin/windows/4.6/rematch2_2.1.2-556fe74b.zip"
 groups = ["main"]
 metadata = { RemoteHash = "fe9cbfe99dd7731a0a2a310900d999f80e7486775b67f3f8f388c30737faf7bb" }
+
+[[targets.packages]]
+package = "fixest"
+version = "0.14.2"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "stringmagic",
+    "nlme",
+    "dreamerr",
+    "sandwich",
+    "numDeriv",
+    "Rcpp",
+]
+sources = ["https://p3m.dev/cran/2026-07-06/bin/windows/contrib/4.6/fixest_0.14.2.zip"]
+target = "bin/windows/4.6/fixest_0.14.2-22577331.zip"
+groups = ["main"]
+metadata = { RemoteHash = "17372a789aaf9a3b04e8e0324feaf0f3c3c16f517baeb75e46289340332f0ee9", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "vroom"
@@ -10184,6 +10490,20 @@ sources = ["https://p3m.dev/cran/2026-07-06/bin/windows/contrib/4.6/RcppTOML_0.2
 target = "bin/windows/4.6/RcppTOML_0.2.3-5ee930d7.zip"
 groups = ["main"]
 metadata = { RemoteHash = "2ed594253c562bef7065e67d791197f61b221e545206a1b3598d46868cf5926f", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
+[[targets.packages]]
+package = "dreamerr"
+version = "1.5.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "stringmagic",
+    "Formula",
+]
+sources = ["https://p3m.dev/cran/2025-04-19/bin/windows/contrib/4.6/dreamerr_1.5.0.zip"]
+target = "bin/windows/4.6/dreamerr_1.5.0-0242e37b.zip"
+groups = ["main"]
+metadata = { RemoteHash = "590b609009bac8d04ad363b0c067806f5c13870aaef2b42aa8764f74e2040178" }
 
 [[targets.packages]]
 package = "base64enc"

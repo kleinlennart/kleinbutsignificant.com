@@ -26,6 +26,9 @@
 
 - optimize all pages for LLM processing
 - make my class Quartos into blog posts
+- post idea: checking a regression model before reporting it, with `performance::check_model()`
+- post idea: which standard errors, and when (options in `docs/research/regression-tables.md`)
+- regression tables in APA style: own post or follow-up (code in `docs/research/regression-tables.md`)
 
 - maybe: more path-scoped rules in `.claude/rules/`: `writing.md` (writing part of `docs/STYLE.md`, `docs/CITATION.md`), `design.md` (design system, check phone width and light/dark)
 

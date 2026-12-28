@@ -1,6 +1,6 @@
 # Regression tables from lm()
 
-What is the simplest current way to get a regression table from R into a LaTeX paper and onto a website, without editing it by hand? Checked on 2026-12-28. The LaTeX route is tested with [test-regression-tables.R](../../scripts/test-regression-tables.R); the function is [tables.R](../../content/writing/regression-tables-r/tables.R).
+What is the simplest current way to get a regression table from R into a LaTeX paper and onto a website, without editing it by hand? Checked on 2026-12-28. The LaTeX route is tested with [test-regression-tables.R](../../scripts/test-regression-tables.R); the function is [reg_table.R](../../content/writing/regression-tables-r/reg_table.R).
 
 **Short answer:** {modelsummary} makes the table, {tinytable} (its default backend) styles and saves it, and the paper reads the file with `\input{}`. One small function holds the style.
 
@@ -38,14 +38,62 @@ Versions on CRAN and downloads in the last month (cranlogs):
 - In a Quarto PDF, modelsummary knows the target is LaTeX, wraps numbers in `\num{}`, and escapes by itself. Together with `format_tt(escape = TRUE)` the table then prints "\num{-5.34}". So `reg_table()` sets `escape = FALSE` and `modelsummary_format_numeric_latex = "plain"`, and only tinytable escapes.
 - One Quarto file gives HTML and PDF (LuaLaTeX and pdfLaTeX) with the caption, the number, and `@tbl-` references. No preamble needed: tinytable adds it.
 - With `stars = c(...)` alone, the star note comes first, which is the wrong order for APSA. With `estimate = "{estimate}{stars}"`, modelsummary writes no star note, and the function adds its own at the end.
-- `gof_map` also filters the rows of `gof_function`: they need an entry there.
+- `gof_map` also filters the rows of `gof_function`: they need an entry there. `reg_table()` writes it from `rows`.
+- `coef_map` skips names that are in no model, without a warning: one `labels` works for all tables, but a typo goes unnoticed.
+- `save_tt()` does not create the folder.
+- `modelsummary_format_numeric_latex = "plain"` only matters in a Quarto PDF: without it, `format_tt(escape = TRUE)` prints `\num{0.066}` as text. A `.tex` file from `save_tt()` is the same with and without it.
 - `align = "d"` (decimal alignment) fails in LaTeX on rows with text, such as "Yes" and "No". Columns are centred for now, and negative numbers keep a hyphen instead of a minus.
 - `theme_latex(environment = "tabular")` gives a plain `tabular`, but drops the rules and the notes.
-- `feols(trust ~ education | cntry)` from fixest gives the same estimate and clustered standard error as `lm()` with `cntry`, to four decimals, and modelsummary adds the fixed-effects row by itself.
+- `feols(trust ~ education | cntry)` from fixest gives the same estimates, clustered standard errors, N, and R² as `lm()` with `cntry` in all models, and modelsummary adds the row `FE: cntry` by itself (X or blank). Both kinds of model can be in one table. The post first used `lm()` with a helper that searched the formula for `cntry` and wrote "Yes" or "No": dropped, because it was hacky and readers would copy it.
+- fixest 0.13.0 changed the default standard errors to iid; before, they were clustered when a model had fixed effects ([news](https://lrberge.github.io/fixest/news/index.html)).
 
 ## On this site
 
 tinytable's HTML is indented, so Astro's Markdown shows it as a code block, and it loads CSS and JavaScript from jsdelivr.net. The post's setup chunk keeps only the bare `<table>`; the look is `.regression` in [prose.css](../../src/styles/prose.css).
+
+## Facts behind the example
+
+- Political interest is not a control: it is arguably a result of education (post-treatment). With it, the education coefficient falls from 0.040 to 0.008; age and gender alone leave it at 0.040.
+- Unweighted and with `anweight`, education is 0.066 and 0.040 in the first model, 0.038 and 0.039 within countries.
+- Overleaf: Git, GitHub, and Dropbox need a paid plan; GitHub does not sync by itself; new projects use the latest TeX Live, old ones keep theirs ([premium features](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features), [GitHub](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github), [TeX Live](https://docs.overleaf.com/troubleshooting-and-support/tex-live), read 2026-12-28).
+- AJPS and APSR both check before publication that the code reproduces the results ([AJPS](https://ajps.org/ajps-verification-policy/), [APSR](https://www.cambridge.org/core/journals/american-political-science-review/information/author-instructions/preparing-your-materials), read 2026-12-28). The ASR rule could not be checked at the source, so it is not in the post.
+
+## Open
+
+- APSA sets *Source:*, *Note:*, and *N* in italics; `reg_table()` does not.
+- Negative numbers have a hyphen, not a minus sign.
+- The note is only as wide as the table, so with one model it can wrap in LaTeX.
+- TinyTeX has no manuals for an agent to read: test how to add the one for tabularray.
+
+## For another time: standard errors
+
+Too long for the post, maybe a post of its own: which standard errors, and when. The options of `vcov` in `modelsummary()`, from the help page of version 2.6.0. Tried on a small `lm()`: everything down to "Time series", `"bootstrap"`, and `"outer-product"`. `"panel-corrected"` stopped because it also needs `cluster`. The rest is only from the help page:
+
+| Kind | `vcov =` |
+| --- | --- |
+| Default of the model | `"classical"` = `"iid"` = `"constant"` |
+| Robust (heteroskedasticity) | `"HC0"`, `"HC1"` = `"stata"`, `"HC2"`, `"HC3"` = `"robust"`, `"HC4"`, `"HC4m"`, `"HC5"` |
+| Clustered | a formula: `~cntry` |
+| Time series | `"HAC"`, `"NeweyWest"`, `"Andrews"`, `"weave"` |
+| Panels | `"panel-corrected"`, needs `cluster` |
+| Bootstrap | `"bootstrap"` = `"BS"`, `"residual"`, `"xy"`, `"wild"`, `"mammen"`, `"webb"` |
+| Other | `"outer-product"`, a function, a matrix, or one of them per model in a list |
+
+Most are computed by {sandwich}, which modelsummary only suggests, so it has to be installed. The kinds are our grouping, not the help page's.
+
+## For another time: APA style
+
+Left out of the post, because the switch made `reg_table()` too complicated for a guide. It worked in HTML, pdfLaTeX, and LuaLaTeX. An argument `apa = FALSE`, and in `modelsummary()`:
+
+```r
+estimate = if (apa) "estimate" else "{estimate}{stars}",
+statistic = if (apa) c("conf.int", "p.value") else "std.error",
+stars = if (apa) FALSE else c("*" = .05, "**" = .01, "***" = .001),
+notes = as.list(c(note, if (!apa) stars_note)),
+fmt = fmt_decimal(digits = digits, pdigits = 3),
+```
+
+The note then needs "95% CI in brackets, p in parentheses." First check APA's rules in the manual itself. A second function, `reg_table_apa()`, may be easier to read than the switch.
 
 ## Docs for agents
 

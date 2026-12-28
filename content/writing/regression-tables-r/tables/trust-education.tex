@@ -1,0 +1,26 @@
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={Source: European Social Survey, round 11.},
+note{{}}={Note: OLS. Standard errors clustered by country.},
+note{{}{}}={* p < .05; ** p < .01; *** p < .001 (two-tailed)},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{8}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{11}={1-4}{solid, black, 0.08em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& (1) & (2) & (3) \\
+Education (years) & 0.066*** & 0.038*** & 0.040*** \\
+& (0.016) & (0.009) & (0.008) \\
+Age (decades) &  &  & 0.025 \\
+&  &  & (0.017) \\
+Woman &  &  & 0.040 \\
+&  &  & (0.033) \\
+Country fixed effects &  & X & X \\
+N & 48,147 & 48,147 & 48,147 \\
+R² & 0.01 & 0.15 & 0.15 \\
+\end{talltblr}

@@ -39,6 +39,7 @@
   "readxl": "https://readxl.tidyverse.org",
   "reticulate": "https://rstudio.github.io/reticulate/",
   "rvest": "https://rvest.tidyverse.org",
+  "sandwich": "https://cran.r-project.org/package=sandwich",
   "sf": "https://r-spatial.github.io/sf/",
   "srvyr": "https://cran.r-project.org/package=srvyr",
   "stargazer": "https://cran.r-project.org/package=stargazer",
