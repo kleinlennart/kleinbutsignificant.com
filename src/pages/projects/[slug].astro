@@ -55,7 +55,7 @@ const shareImage = d.cover && (await shareImageUrl(d.cover, Astro.site, { width:
 
 <style>
   .cover {
-    max-width: var(--measure);
+    max-width: min(100%, var(--measure));
     height: auto;
     margin-top: var(--space-4);
   }

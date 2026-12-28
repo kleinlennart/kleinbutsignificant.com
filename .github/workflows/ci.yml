@@ -34,10 +34,11 @@ jobs:
       - run: pnpm build
       - name: Audit the built site
         run: node .claude/skills/repo-maintenance/scripts/audit-dist.mjs
-      # Reports only, so a new advisory doesn't block unrelated work.
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test
       - name: Audit packages
+        if: ${{ !cancelled() }}
         run: pnpm audit --audit-level high
-        continue-on-error: true
 
   python:
     runs-on: ubuntu-latest
@@ -53,5 +54,5 @@ jobs:
       - run: uv lock --check
       - run: uv run --locked --only-group dev ruff format --check .
       - name: Audit packages
-        run: uv audit --locked
+        run: uv audit --locked # reports only: it can't filter by severity
         continue-on-error: true

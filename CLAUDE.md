@@ -15,6 +15,7 @@ pnpm dev           # http://localhost:4321; drafts are visible in dev only
 pnpm dev:public    # same port, drafts hidden like production (DRAFTS=hide); only one dev server runs at a time
 pnpm build         # static build into dist/ (drafts excluded)
 pnpm check         # astro check (TypeScript + content schemas)
+pnpm test          # browser checks on dist/ (Playwright, tests/); run `pnpm build` first
 pnpm lint          # oxlint (also lints .astro frontmatter and scripts)
 pnpm format        # Prettier on code; content/, notes/ and *.md are skipped (.prettierignore)
 air format .       # R scripts (air.toml)
@@ -70,7 +71,7 @@ Tokens are in [src/styles/tokens.css](src/styles/tokens.css). The palette is cur
 - Change versions with `pnpm`, `uv`, `rig proj` and `gh actions-lock`, never by editing manifests or lockfiles. All of them skip releases younger than 7 days, except `gh actions-lock`, which has no such setting: check the release date.
 - Commits and pull request titles follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>(<optional scope>): <description>`, e.g. `feat(writing): add ggplot2 slides`, `build(deps): upgrade astro to 7.5.2`.
 - Keep commit and pull request text terse: what changed, and the reason only where the diff doesn't show it.
-- Upgrades go through a pull request; writing and small edits can go straight to `master`. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on both: check, lint, format check, build, site audit, and the `uv` lockfile. After changing a `uses:`, run `gh actions-lock`.
+- Upgrades go through a pull request; writing and small edits can go straight to `master`. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on both: check, lint, format check, build, site audit, browser tests, and the `uv` lockfile. A high or critical npm advisory fails it. After changing a `uses:`, run `gh actions-lock`.
 
 ## Redirects and deploy
 

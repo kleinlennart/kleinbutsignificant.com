@@ -1,0 +1,65 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Newest post: the first entry on the writing page. */
+async function newestPost(page: Page) {
+  await page.goto('/writing/');
+  const hrefs = await page
+    .locator('main a[href^="/writing/"]')
+    .evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
+  return hrefs.find((href) => /^\/writing\/[^/#]+\/?$/.test(href)) ?? 'no post on /writing/';
+}
+
+/** A project page, from the sitemap: /projects/ links to the projects themselves. */
+async function anyProject(page: Page) {
+  const sitemap = await (await page.request.get('/sitemap-0.xml')).text();
+  return sitemap.match(/\/projects\/[^/<]+\//)?.[0] ?? 'no project in the sitemap';
+}
+
+const pages: { name: string; path: string | ((page: Page) => Promise<string>); status?: number }[] =
+  [
+    { name: 'home', path: '/' },
+    { name: 'projects', path: '/projects/' },
+    { name: 'project', path: anyProject },
+    { name: 'writing', path: '/writing/' },
+    { name: 'newest post', path: newestPost },
+    { name: 'research', path: '/research/' },
+    { name: 'CV', path: '/cv/' },
+    { name: 'art', path: '/art/' },
+    { name: '404', path: '/no-such-page/', status: 404 },
+  ];
+
+for (const { name, path, status = 200 } of pages) {
+  test(name, async ({ page }) => {
+    const url = typeof path === 'string' ? path : await path(page);
+
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      // The browser logs the 404 page's own status as an error.
+      const own = status === 404 && message.location().url.endsWith(url);
+      if (message.type() === 'error' && !own) errors.push(message.text());
+    });
+
+    const response = await page.goto(url);
+    expect(response?.status()).toBe(status);
+    await expect(page.locator('h1').first()).toBeVisible();
+
+    // Load lazy images too, then list the ones that failed.
+    const broken = await page.locator('img').evaluateAll((images) =>
+      Promise.all(
+        (images as HTMLImageElement[]).map(async (img) => {
+          img.loading = 'eager';
+          await img.decode().catch(() => {});
+          return img.naturalWidth > 0 ? null : img.currentSrc || img.src;
+        }),
+      ).then((sources) => sources.filter((source) => source !== null)),
+    );
+    expect(broken, 'broken images').toEqual([]);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, 'sideways scrolling (px)').toBeLessThanOrEqual(0);
+    expect(errors, 'console errors').toEqual([]);
+  });
+}

@@ -6,6 +6,7 @@
   font-size: 1.125rem;
   line-height: 1.6;
   max-width: var(--measure);
+  overflow-wrap: break-word; /* long bare URLs on phones */
   position: relative;
 }
 
