@@ -1,4 +1,4 @@
-# pnpm settings (pnpm 11 reads them here, not in package.json).
+# pnpm settings (pnpm reads them here, not in package.json).
 
 # Only install releases that are at least 7 days old (in minutes): most harmful
 # releases are found and removed within days. uv (pyproject.toml), rig (rproj.toml)

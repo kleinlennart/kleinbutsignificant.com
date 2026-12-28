@@ -81,7 +81,7 @@ Two checks are **opt-in**. Never run them unasked; offer each one only when it a
 For an alert the normal upgrade doesn't clear, because the fix is younger than 7 days or a parent package's range blocks it:
 
 - **High or critical:** propose a fix, and apply it only after the owner's yes. Try it on a copy of `package.json`, `pnpm-lock.yaml` and `pnpm-workspace.yaml` in a temp folder first.
-  - *npm:* `pnpm audit --fix override --audit-level high`, then `pnpm install --no-frozen-lockfile`. This writes the override to `pnpm-workspace.yaml` (pnpm 11 ignores overrides in package.json). It may also add the package to `minimumReleaseAgeExclude`. An override can force a major the parent wasn't built for, so check that what uses the package still works, then run check/lint/build.
+  - *npm:* `pnpm audit --fix override --audit-level high`, then `pnpm install --no-frozen-lockfile`. This writes the override to `pnpm-workspace.yaml` (pnpm ignores overrides in package.json). It may also add the package to `minimumReleaseAgeExclude`. An override can force a major the parent wasn't built for, so check that what uses the package still works, then run check/lint/build.
   - *Python, fix too young:* `exclude-newer-package = { <name> = false }` under `[tool.uv]`, then `uv lock --upgrade-package <name>`.
 - **Medium or low:** wait for the normal route and list it as a count under "Open".
 - **No fix published:** report it, nothing else.
