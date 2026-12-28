@@ -13,6 +13,9 @@ reticulate = "*"
 parameters = "*"
 downlit = "*"
 easystats = "*"
+jsonlite = "*"
+ragg = "*"
+systemfonts = "*"
 
 [dependency-groups.dev]
 btw = "*"

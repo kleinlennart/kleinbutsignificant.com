@@ -26,6 +26,10 @@ name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "jsonlite"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "knitr"
 constraint = "*"
 
@@ -38,11 +42,19 @@ name = "parameters"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "ragg"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "reticulate"
 constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "rmarkdown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "systemfonts"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -2454,6 +2466,10 @@ name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "jsonlite"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "knitr"
 constraint = "*"
 
@@ -2466,11 +2482,19 @@ name = "parameters"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "ragg"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "reticulate"
 constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "rmarkdown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "systemfonts"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -4905,6 +4929,10 @@ name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "jsonlite"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "knitr"
 constraint = "*"
 
@@ -4917,11 +4945,19 @@ name = "parameters"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "ragg"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "reticulate"
 constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "rmarkdown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "systemfonts"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -7333,6 +7369,10 @@ name = "easystats"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "jsonlite"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "knitr"
 constraint = "*"
 
@@ -7345,11 +7385,19 @@ name = "parameters"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "ragg"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "reticulate"
 constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "rmarkdown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "systemfonts"
 constraint = "*"
 
 [[targets.direct_dependencies]]
