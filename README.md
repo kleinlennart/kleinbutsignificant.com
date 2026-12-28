@@ -16,14 +16,15 @@ pnpm dev         # http://localhost:4321
 pnpm build       # static site in dist/
 pnpm check       # types + content schemas
 pnpm lint        # oxlint
+pnpm lint:prose  # posts against docs/STYLE.md
 pnpm format      # Prettier
 ```
 
 ## Write
 
 - **New post:** `pnpm new` (or the VS Code task "new post") asks for a title and a type: plain Markdown, Quarto + R, Quarto + Python or MDX. It creates `content/writing/<slug>/<slug>.<ext>` from `templates/`, dated today with `draft: true`, and opens it in VS Code. Shortcut: `pnpm new --type r "My post"`.
-- **Computational post:** run `uv sync && rig proj sync` once, then `pnpm render <slug>` (or the task "render post" with the `.qmd` open). While writing, `pnpm watch <slug>` (task "watch post") re-renders on every save, and the page at localhost:4321 updates by itself. Commit the generated `.md`, `<slug>.markdown_strict_files/` and `_freeze/`.
-- **Publish:** delete `draft: true`. Add `archive: true` to file a post under Writing → Archive.
+- **Computational post:** run `uv sync && rig proj sync` once, then `pnpm dev`: it renders the post on every save, and the page updates by itself. Without the dev server, use `pnpm render <slug>` (or the task "render post" with the `.qmd` open). Commit the generated `.md`, `<slug>.markdown_strict_files/` and `_freeze/`.
+- **Publish:** delete `draft: true`. Add `archive: true` to file a post under Writing → Archive, `showToc: true` for a table of contents, `numberSections: true` for numbered sections.
 - **Project:** copy `content/projects/_template.md`.
 - **Headshot / intro:** edit `content/pages/home.md`.
 

@@ -6,25 +6,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal site kleinbutsignificant.com, v2: a hand-built **Astro 7** static site (landing page, project portfolio, writing, CV, art). Hosted on **Vercel**. v1 (Hugo + PaperMod + blogdown) is preserved as tag `v1` and branch `archive/v1`; v2 is on `master`.
 
-The owner makes the design decisions. Don't change visual design, crops, colours or copy beyond what was asked; propose changes instead. TODOs live in `docs/TODO.md`; ideas and design feedback in `private/` (not in git).
+The owner makes the design decisions. Don't change visual design, crops, colours or copy beyond what was asked; propose changes instead. When the owner settles a design or tool choice, log it with the reason and the alternatives in `docs/DECISIONS.md`, and read it before proposing to change one. TODOs live in `docs/TODO.md`; ideas and design feedback in `private/` (not in git).
 
 ## Commands
 
 ```sh
-pnpm dev           # http://localhost:4321; drafts are visible in dev only
+pnpm dev           # http://localhost:4321; drafts are visible in dev only; saving a .qmd/.Rmd renders it
 pnpm dev:public    # same port, drafts hidden like production (DRAFTS=hide); only one dev server runs at a time
 pnpm build         # static build into dist/ (drafts excluded)
 pnpm check         # astro check (TypeScript + content schemas)
 pnpm test          # browser checks on dist/ (Playwright, tests/); run `pnpm build` first
 pnpm lint          # oxlint (also lints .astro frontmatter and scripts)
+pnpm lint:prose    # posts against docs/STYLE.md: links, code width, tags, {packages}, Oxford commas (or one: pnpm lint:prose <slug>)
 pnpm format        # Prettier on code; content/, notes/ and *.md are skipped (.prettierignore)
 uv run air format .    # R scripts (air.toml; Air is locked in uv.lock)
 pnpm format:qmd    # code chunks in .qmd/.Rmd: {r} via Air, {python} via Ruff; prose untouched (--check to list)
 uv run ruff format .   # Python scripts ([tool.ruff] in pyproject.toml)
 pnpm new           # new post from templates/ (md | r | python | mdx), draft, opens in VS Code
 pnpm render <slug> # render one computational post (= uv run quarto render content/writing/<slug>/<slug>.qmd)
-pnpm watch <slug>  # re-render it on every save (quarto preview --no-serve); with pnpm dev the page updates live
+pnpm watch <slug>  # re-render it on every save (quarto preview --no-serve); only needed without a dev server, which does this itself
 pnpm cover <slug>  # render a made project cover: scripts/covers/<slug>.html → content/projects/images/<slug>.png (style: docs/STYLE.md)
+pnpm cover posts/<slug>  # share image of a post: scripts/covers/posts/<slug>.html → content/writing/<slug>/share.png (frontmatter: shareImage)
 pnpm shot <slug> <url>  # screenshot a live site as a project cover: 2880×1800 JPG → content/projects/images/<slug>.jpg
 pnpm logos         # download logos for /stack/ that Simple Icons lacks → src/assets/stack/ (sources in scripts/stack-logos.mjs)
 pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, uv, rig) + check/lint/build/test; the repo-maintenance skill drives it. Needs the Node from .nvmrc
@@ -35,18 +37,19 @@ pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, 
 - **Find the running server first.** `pnpm astro dev status` (or read `.astro/dev.json`: url, port, pid). The owner usually has one running on http://localhost:4321; use it.
 - **Which mode:** `grep drafts .astro/dev.log` → `drafts visible (pnpm dev)` or `drafts hidden (pnpm dev:public)`. The log also holds request lines and errors, including for servers started in a normal terminal.
 - **None running and you need one:** `pnpm dev --background` (or `pnpm dev:public --background`). It then shows in `astro dev status`, `pnpm astro dev logs` works, and the owner can see it. Stop it with `pnpm astro dev stop` when done.
+- **Quarto posts:** the dev server renders a post's `.qmd`/`.Rmd` on every save, so with it running, just edit the file; don't also run `pnpm render` or `pnpm watch`. Look for `rendered <slug>` or `did not render` in `.astro/dev.log`. Edits made while no server ran need one more save.
 - **Is it ready?** `curl -s localhost:4321/_astro/status` returns `{"ok":true}` (dev server only).
 - **Never** start a second server (`--ignore-lock`, other ports) and never `pkill` broadly; stop only a server you started. Port 4321 is fixed (`strictPort`).
 - For a production check without touching the dev server: `pnpm build` and inspect `dist/`.
 
 ## Content (`content/` is also an Obsidian vault)
 
-- `writing/<slug>/<slug>.md`: one folder per post. The folder name is the URL slug (`/writing/<slug>/`) and the note's file name, so Obsidian `[[wikilinks]]` resolve. Computational posts keep `<slug>.qmd` (or `.Rmd`) next to the rendered `<slug>.md` and `<slug>.markdown_strict_files/` (figures). Optional flags, both default `false`: `draft: true` (dev only) and `archive: true` (listed under Writing → Archive). For computational posts, set frontmatter in the `.qmd`/`.Rmd` too, or the next render overwrites it. To go from an idea to an outlined draft (brainstorm rounds, then `pnpm new`), use the `repo-new-post` skill.
+- `writing/<slug>/<slug>.md`: one folder per post. The folder name is the URL slug (`/writing/<slug>/`) and the note's file name, so Obsidian `[[wikilinks]]` resolve. Computational posts keep `<slug>.qmd` (or `.Rmd`) next to the rendered `<slug>.md` and `<slug>.markdown_strict_files/` (figures). Optional flags, all default `false`: `draft: true` (dev only), `archive: true` (listed under Writing → Archive), `showToc: true` (table of contents), and `numberSections: true` (numbers instead of lines beside the `##` headings). For computational posts, set frontmatter in the `.qmd`/`.Rmd` too, or the next render overwrites it. To go from an idea to an outlined draft (brainstorm rounds, then `pnpm new`), use the `repo-new-post` skill.
 - `/stack/` (linked from the footer; noindex, not in the sitemap) lists the tech stack from [src/stack.ts](src/stack.ts); package lists and versions come from the manifests, lockfiles and config at build time, and the build fails if a listed package is gone.
   - **Keep it from drifting:** nothing flags a new tool that isn't listed. When a change adds, removes or replaces a tool, package, service or editor extension, or changes what one is used for, check `src/stack.ts` and suggest the matching edit in the same change. Leave out transitive packages. The owner decides what is listed and how it is worded.
 - `projects/*.md` (files starting with `_` are templates and are not published; add or edit entries with the `repo-add-project` skill), `art/*.md` + `art/images/`, `pages/*.md` (single pages; `pages/home.md` feeds the landing page, including the `portrait` headshot), and `attachments/` (Obsidian's paste target).
 - Schemas are in [src/content.config.ts](src/content.config.ts) and use Zod from `astro/zod`. Unknown frontmatter keys are stripped rather than rejected.
-- Every post, plus the pages in `MARKDOWN_PAGES` ([src/lib/markdown.ts](src/lib/markdown.ts)), also gets a Markdown copy at `<url>.md`, listed in `/llms.txt`.
+- Every post, plus the pages in `MARKDOWN_PAGES` ([src/lib/markdown.ts](src/lib/markdown.ts)), also gets a Markdown copy at `<url>.md`, listed in `/llms.txt`. It is shortened (no function links, HTML, or table padding); the "Copy as Markdown" button on posts copies it.
 - `.qmd`/`.Rmd` are never loaded by Astro. Only `.md`/`.mdx` are.
 
 ## Details that load on demand

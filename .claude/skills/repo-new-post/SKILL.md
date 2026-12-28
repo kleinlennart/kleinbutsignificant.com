@@ -28,7 +28,7 @@ Load the `grill-me-better` skill (installed globally, not in this repo) and run 
 4. **Packaging.**
    - 2–3 title candidates in the owner's register (plain, a bit dry), plus a short slug if the title is long.
    - A one-line `description`.
-   - Tags: reuse existing ones; collect them with `grep -h '^tags' content/writing/*/*.md`.
+   - Tags: pick from `src/tags.json`. Propose a new one only when none fits, and add it there once the owner agrees.
    - Related posts and projects to `[[wikilink]]`: find them by grepping titles in `content/writing` and `content/projects`.
    - Sources to cite: search Zotero with `zotero-cli` for `[@key]` citations.
 
@@ -99,7 +99,7 @@ Format: essay, ~1500 words.
 - Use bullets, not paragraphs. Quote the owner's phrases verbatim. Agent ideas the owner accepted go in as short neutral bullets.
 - Anything unsettled or skipped becomes a `TODO:` bullet in the section where it belongs. An unripe idea still gets a draft; it just has more TODOs.
 - Wikilinks and `[@key]` citations only where they came up in the grill. Use only keys that are in `content/references.json`; otherwise write `TODO: cite <what>`.
-- Name packages, libraries and functions the way their language's community does. For R, follow the tidyverse style guide (§7.8): package names in plain lowercase without code font, functions as `fn()`. Put the rule in the comment block so the owner keeps to it while writing. The writing rules, including how to link R functions to their help pages with `downlit::autolink_url()`, are in `docs/STYLE.md`.
+- Name packages, libraries and functions the way their language's community does. For R: packages as `{readr}` (the site links them; new ones go into `src/r-packages.json`), functions as `fn()`. Put the rule in the comment block so the owner keeps to it while writing. The writing rules, including how to link R functions to their help pages with `downlit::autolink_url()`, are in `docs/STYLE.md`.
 
 **Revived draft.** Put the comment block at the top of the body, or extend it if one is already there. Add new outline sections and bullets around the existing text, never inside or instead of it.
 

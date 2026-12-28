@@ -1,6 +1,6 @@
 # Maintaining
 
-Commands for keeping this site up to date and finding out what broke. Everyday commands for developing and writing are in the [README](README.md).
+Commands for keeping this site up to date and finding out what broke. Everyday commands for developing and writing are in the [README](../README.md).
 
 ## Routine
 
@@ -10,7 +10,7 @@ Every few weeks:
 pnpm maintain    # upgrade npm, Python and R packages, print reports, then check, build and test
 ```
 
-It needs the Node version from [.nvmrc](.nvmrc). The reports never stop the run, so read them: `▲` marks the ones that found something. Past runs are logged in [docs/MAINTENANCE.md](docs/MAINTENANCE.md). In Claude Code, the `repo-maintenance` skill does the whole routine, including toolchain versions, site checks and the log entry.
+It needs the Node version from [.nvmrc](../.nvmrc). The reports never stop the run, so read them: `▲` marks the ones that found something. Past runs are logged in [docs/MAINTENANCE.md](MAINTENANCE.md). In Claude Code, the `repo-maintenance` skill does the whole routine, including toolchain versions, site checks and the log entry.
 
 Upgrades go through a pull request. Change versions with the tools (`pnpm`, `uv`, `rig proj`, `gh actions-lock`), never by editing a lockfile.
 

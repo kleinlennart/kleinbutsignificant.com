@@ -2,14 +2,28 @@
 
 ## Writing
 
-- use Oxford comma
-- R packages and functions follow the tidyverse style guide (§7.5–7.8): package names in plain lowercase, no code font; functions as `fn()` in code font.
-- Link each R function to its help page on first mention in a post. Get the URL from downlit rather than guessing it, since many functions live on a page named after another one (`read_csv()` is on readr's `read_delim` page):
+`pnpm lint:prose` checks the rules marked with ✓; Oxford commas and package names are warnings, because the script can be wrong. To allow a case, put `<!-- lint-ignore <rule> -->` on the line above.
+
+- use Oxford comma ✓
+- title case for short titles: "Research Stack", "Getting Data into R"
+- no full stop at the end of subtitles (`description`) ✓
+- tags come from `src/tags.json`; add a new one there first ✓
+- code in posts: at most 60 characters per line, which fits the text column; longer lines wrap ✓
+- R code in text follows the [tidyverse style guide](https://style.tidyverse.org/documentation.html):
+  - ✓ packages in braces, every time: `{readr}`. No code font and no "the {readr} package". The site links it to the package's website and mutes the braces; add new packages to `src/r-packages.json`, and their hex sticker to `src/assets/hex/<name>.webp` for the mini hex.
+  - package names keep their own spelling, lowercase at the start of a sentence too
+  - functions with parentheses, in code font: `` `read_csv()` ``; arguments, values, and file names in code font as well
+  - `{tidyverse}` too, without "the"; "base R" is plain words
+- ✓ Link R functions in text to their help page at every mention, not only the first. Code blocks and headings stay plain. Get the URL from downlit rather than guessing it, since many functions live on a page named after another one (`read_csv()` is on readr's `read_delim` page):
   ```sh
   Rscript -e 'downlit::autolink_url("readr::read_csv()")'
   # https://readr.tidyverse.org/reference/read_delim.html
   ```
   Then write `` [`read_csv()`](https://readr.tidyverse.org/reference/read_delim.html) ``. Code blocks in slide decks get this automatically with `code-link: true`.
+
+## Share images
+
+A post shows the headshot in link previews unless it sets `shareImage: ./share.png`. Copy `scripts/covers/posts/import-data-r.html`, change the title and hexes, and run `pnpm cover posts/<slug>`.
 
 ## Project covers
 
