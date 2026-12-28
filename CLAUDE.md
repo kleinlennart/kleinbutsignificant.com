@@ -25,7 +25,7 @@ pnpm render <slug> # render one computational post (= uv run quarto render conte
 pnpm watch <slug>  # re-render it on every save (quarto preview --no-serve); with pnpm dev the page updates live
 pnpm cover <slug>  # render a made project cover: scripts/covers/<slug>.html → content/projects/images/<slug>.png (style: docs/STYLE.md)
 pnpm shot <slug> <url>  # screenshot a live site as a project cover: 2880×1800 JPG → content/projects/images/<slug>.jpg
-pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, uv, rig) + check/lint/build; the repo-maintenance skill drives it
+pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, uv, rig) + check/lint/build; the repo-maintenance skill drives it. Needs the Node from .nvmrc
 ```
 
 ## Dev server (agents: read this before starting one)
@@ -64,6 +64,13 @@ pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, 
 ## Design system
 
 Tokens are in [src/styles/tokens.css](src/styles/tokens.css). The palette is currently black and white: `--color-accent` aliases `--color-fg`, ready for a colour later. Type is Source Sans 3 (UI) and Source Serif 4 (body), self-hosted via `@fontsource-variable`. Light and dark follow `prefers-color-scheme`. [src/pages/writing/style-guide](content/writing/style-guide/style-guide.md) is a draft post showing every styled element; use it to check visual changes.
+
+## Dependencies and CI
+
+- Change versions with `pnpm`, `uv`, `rig proj` and `gh actions-lock`, never by editing manifests or lockfiles. All of them skip releases younger than 7 days, except `gh actions-lock`, which has no such setting: check the release date.
+- Commits and pull request titles follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>(<optional scope>): <description>`, e.g. `feat(writing): add ggplot2 slides`, `build(deps): upgrade astro to 7.5.2`.
+- Keep commit and pull request text terse: what changed, and the reason only where the diff doesn't show it.
+- Upgrades go through a pull request; writing and small edits can go straight to `master`. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on both: check, lint, format check, build, site audit, and the `uv` lockfile. After changing a `uses:`, run `gh actions-lock`.
 
 ## Redirects and deploy
 
