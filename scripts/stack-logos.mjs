@@ -43,6 +43,7 @@ const LOGOS = {
   // The tools' own sites
   shiki: raw('shikijs/shiki', 'docs/public/logo.svg'),
   octicons: 'https://primer.style/icon.svg',
+  axe: { url: 'https://www.deque.com/wp-content/uploads/2025/10/favicon.svg', tile: true },
   'better-bibtex': raw('retorquere/zotero-better-bibtex', 'content/skin/better-bibtex.svg'),
   llmstxt: 'https://llmstxt.org/favicon.ico',
   gitlens: { extension: 'eamodio.gitlens' },
@@ -99,13 +100,20 @@ function fromIco(ico) {
 
 async function save(name) {
   const source = LOGOS[name];
-  const url = typeof source === 'string' ? source : await extensionIcon(source.extension);
+  const url =
+    typeof source === 'string' ? source : (source.url ?? (await extensionIcon(source.extension)));
   const data = Buffer.from(await (await get(url)).arrayBuffer());
   const image = url.endsWith('.ico')
     ? fromIco(data)
     : sharp(data, url.endsWith('.svg') ? { density: 600 } : {});
   const png = await image.png().toBuffer(); // trim and resize need separate passes
-  const trimmed = await sharp(png).trim().toBuffer();
+  // A square tile gets the rounded corners of the Simple Icons tiles; trimming would eat its colour.
+  const corners = `<svg viewBox="0 0 22 22" width="${HEIGHT}" height="${HEIGHT}"><rect width="22" height="22" rx="5"/></svg>`;
+  const trimmed = source.tile
+    ? await sharp(await sharp(png).resize(HEIGHT, HEIGHT).toBuffer())
+        .composite([{ input: Buffer.from(corners), blend: 'dest-in' }])
+        .toBuffer()
+    : await sharp(png).trim().toBuffer();
   const file = path.join(OUT, `${name}.webp`);
   await sharp(trimmed)
     .resize({ height: HEIGHT, withoutEnlargement: true })

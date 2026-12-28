@@ -327,6 +327,13 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
         note: 'browser tests',
       },
       {
+        name: 'axe',
+        icon: logo('axe'),
+        href: 'https://github.com/dequelabs/axe-core',
+        version: npm('@axe-core/playwright'),
+        note: 'accessibility, inside the browser tests',
+      },
+      {
         name: 'Lighthouse',
         icon: siLighthouse,
         href: 'https://developer.chrome.com/docs/lighthouse/',
