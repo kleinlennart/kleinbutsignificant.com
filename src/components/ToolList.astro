@@ -1,0 +1,109 @@
+---
+import type { Tool } from '../stack';
+
+interface Props {
+  tools: Tool[];
+}
+const { tools } = Astro.props;
+---
+
+<ul>
+  {tools.map((t) => (
+    <li>
+      <div class="row">
+        <a href={t.href} target="_blank" rel="noopener noreferrer">
+          {t.name}
+        </a>
+        <span class="version">{t.version}</span>
+        <span class="note">{t.note}</span>
+      </div>
+      {t.uses && <Astro.self tools={t.uses} />}
+      {t.more && (
+        <details>
+          <summary>{t.more.label}</summary>
+          <Astro.self tools={t.more.tools} />
+        </details>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    --indent: 0rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul ul {
+    --indent: var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+  ul ul:has(+ details) {
+    margin-bottom: 0;
+  }
+  details {
+    margin-bottom: var(--space-2);
+  }
+  /* The marker hangs in the indent, so the label lines up with the names above. */
+  summary {
+    width: fit-content;
+    margin-left: var(--space-4);
+    padding-block: 0.15rem;
+    list-style: none;
+    font-size: var(--step--1);
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::before {
+    content: '+';
+    display: inline-block;
+    width: 1rem;
+    margin-left: -1rem;
+  }
+  [open] > summary::before {
+    content: '–';
+  }
+  summary:hover {
+    color: var(--color-fg);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 14rem 6rem 1fr;
+    column-gap: var(--space-3);
+    align-items: baseline;
+    padding-block: 0.15rem;
+  }
+  a {
+    justify-self: start;
+    margin-left: var(--indent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  ul ul a {
+    font-weight: 400;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .version,
+  .note {
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+  @media (max-width: 40rem) {
+    .row {
+      grid-template-columns: 1fr auto;
+    }
+    .note {
+      grid-column: 1 / -1;
+      margin-left: var(--indent);
+    }
+    .note:empty {
+      display: none;
+    }
+  }
+</style>

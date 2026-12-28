@@ -18,7 +18,7 @@ pnpm check         # astro check (TypeScript + content schemas)
 pnpm test          # browser checks on dist/ (Playwright, tests/); run `pnpm build` first
 pnpm lint          # oxlint (also lints .astro frontmatter and scripts)
 pnpm format        # Prettier on code; content/, notes/ and *.md are skipped (.prettierignore)
-air format .       # R scripts (air.toml)
+uv run air format .    # R scripts (air.toml; Air is locked in uv.lock)
 pnpm format:qmd    # code chunks in .qmd/.Rmd: {r} via Air, {python} via Ruff; prose untouched (--check to list)
 uv run ruff format .   # Python scripts ([tool.ruff] in pyproject.toml)
 pnpm new           # new post from templates/ (md | r | python | mdx), draft, opens in VS Code
@@ -40,6 +40,7 @@ pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, 
 ## Content (`content/` is also an Obsidian vault)
 
 - `writing/<slug>/<slug>.md`: one folder per post. The folder name is the URL slug (`/writing/<slug>/`) and the note's file name, so Obsidian `[[wikilinks]]` resolve. Computational posts keep `<slug>.qmd` (or `.Rmd`) next to the rendered `<slug>.md` and `<slug>.markdown_strict_files/` (figures). Optional flags, both default `false`: `draft: true` (dev only) and `archive: true` (listed under Writing → Archive). For computational posts, set frontmatter in the `.qmd`/`.Rmd` too, or the next render overwrites it. To go from an idea to an outlined draft (brainstorm rounds, then `pnpm new`), use the `repo-new-post` skill.
+- `/stack/` (linked from the footer; noindex, not in the sitemap) lists the tech stack from [src/stack.ts](src/stack.ts); package lists and versions come from the manifests, lockfiles and config at build time, and the build fails if a listed package is gone.
 - `projects/*.md` (files starting with `_` are templates and are not published; add or edit entries with the `repo-add-project` skill), `art/*.md` + `art/images/`, `pages/*.md` (single pages; `pages/home.md` feeds the landing page, including the `portrait` headshot), and `attachments/` (Obsidian's paste target).
 - Schemas are in [src/content.config.ts](src/content.config.ts) and use Zod from `astro/zod`. Unknown frontmatter keys are stripped rather than rejected.
 - Every post, plus the pages in `MARKDOWN_PAGES` ([src/lib/markdown.ts](src/lib/markdown.ts)), also gets a Markdown copy at `<url>.md`, listed in `/llms.txt`.

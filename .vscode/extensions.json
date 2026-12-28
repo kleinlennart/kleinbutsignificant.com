@@ -5,7 +5,14 @@
     "oxc.oxc-vscode",
     "posit.air-vscode",
     "charliermarsh.ruff",
-    "quarto.quarto"
+    "quarto.quarto",
+    "reditorsupport.r",
+    "ms-python.python",
+    "ms-toolsai.jupyter",
+    "tamasfe.even-better-toml",
+    "ms-playwright.playwright",
+    "github.vscode-github-actions",
+    "ms-vscode-remote.remote-containers"
   ],
   "unwantedRecommendations": []
 }
