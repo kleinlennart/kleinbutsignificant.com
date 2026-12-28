@@ -13,11 +13,13 @@ interface Props {
   page?: boolean;
   /** Absolute URL of a share image (Open Graph); Base falls back to the headshot. */
   image?: string;
+  /** Path of the page's Markdown copy for AI agents, if it has one. */
+  markdown?: string;
 }
-const { title, description, kicker, draft, source, page, image } = Astro.props;
+const { title, description, kicker, draft, source, page, image, markdown } = Astro.props;
 ---
 
-<Base title={title} description={description} source={source} image={image}>
+<Base title={title} description={description} source={source} image={image} markdown={markdown}>
   <article>
     <header class="article-header">
       {kicker && (

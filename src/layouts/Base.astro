@@ -18,9 +18,11 @@ interface Props {
   image?: string;
   /** This page's source file on GitHub; the footer "Source" link points here (else the repo). */
   source?: string;
+  /** Path of the page's Markdown copy for AI agents, if it has one. */
+  markdown?: string;
 }
 
-const { title, fullTitle, description = SITE.description, source } = Astro.props;
+const { title, fullTitle, description = SITE.description, source, markdown } = Astro.props;
 const image = Astro.props.image ?? (await portraitShareUrl(Astro.site));
 const pageTitle = fullTitle ?? (title ? `${title} · ${SITE.title}` : SITE.title);
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -37,6 +39,7 @@ const path = Astro.url.pathname;
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/favicon16.png" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

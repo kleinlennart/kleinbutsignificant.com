@@ -26,7 +26,6 @@
 - spell out CRAF’d on subsection, but not TOC or side
 
 - optimize all pages for LLM processing
-    - Markdown copies of posts, CV and about plus `llms.txt`, written during the build (no middleware)
 - make my class Quartos into blog posts
 
 - maybe: more path-scoped rules in `.claude/rules/`: `writing.md` (writing part of `docs/STYLE.md`, `docs/CITATION.md`), `design.md` (design system, check phone width and light/dark)
