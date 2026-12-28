@@ -64,6 +64,13 @@ for (const { name, path, status = 200 } of pages) {
   });
 }
 
+test('llms.txt lists pages that exist', async ({ request }) => {
+  const index = await (await request.get('/llms.txt')).text();
+  const paths = [...index.matchAll(/\]\(https?:\/\/[^/]+(\/[^)]*)\)/g)].map((m) => m[1]);
+  expect(paths.filter((path) => path.endsWith('.md')).length).toBeGreaterThan(2);
+  for (const path of paths) expect((await request.get(path)).status(), path).toBe(200);
+});
+
 test('slide deck loads on click', async ({ page }) => {
   await page.goto('/writing/ggplot2-deconstructed/');
   await expect(page.locator('iframe')).toHaveCount(0);

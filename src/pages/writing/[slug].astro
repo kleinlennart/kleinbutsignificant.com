@@ -21,6 +21,7 @@ const time = (date: Date) => `<time datetime="${isoDate(date)}">${fmtDate(date)}
   kicker={d.archive ? 'Writing · Archive' : 'Writing'}
   draft={d.draft}
   source={sourceUrl(post)}
+  markdown={`/writing/${post.id}.md`}
 >
   <Label
     slot="meta"
