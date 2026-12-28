@@ -4,6 +4,7 @@ import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
 import { SITE, NAV, EMAIL } from '../consts';
 import { portraitShareUrl } from '../lib/content';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 // Spam protection for email links: the address is never in the HTML. Links written as
 // [text](#email) in Markdown (or with data-email) get a mailto: only on first hover/focus/click.
@@ -46,6 +47,17 @@ const path = Astro.url.pathname;
     <meta property="og:site_name" content={SITE.title} />
     {image && <meta property="og:image" content={image} />}
     <meta name="generator" content={Astro.generator} />
+    {/* Before the first paint, so a saved choice never flashes. The rest: ThemeToggle.astro. */}
+    <script is:inline>
+      {
+        let saved;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch {}
+        document.documentElement.dataset.theme =
+          saved ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+    </script>
     <slot name="head" />
   </head>
   <body>
@@ -64,6 +76,7 @@ const path = Astro.url.pathname;
           ))}
         </ul>
       </nav>
+      <ThemeToggle />
     </header>
 
     <main id="main" class="wrap">
@@ -125,6 +138,18 @@ const path = Astro.url.pathname;
   }
   .site-name:hover {
     color: inherit;
+  }
+  /* Phones: the menu has its own line, so the light/dark switch stays beside the name. */
+  nav {
+    order: 1;
+    flex-basis: 100%;
+  }
+  @media (min-width: 35rem) {
+    nav {
+      order: 0;
+      flex-basis: auto;
+      margin-left: auto;
+    }
   }
   nav ul {
     display: flex;

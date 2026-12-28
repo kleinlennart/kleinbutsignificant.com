@@ -100,3 +100,26 @@ test('slide deck loads on click', async ({ page }) => {
   await page.keyboard.press('ArrowRight');
   await expect(slides.locator('section.present h2')).toHaveText('2. Clean');
 });
+
+test('light/dark switch', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const saved = () => page.evaluate(() => localStorage.getItem('theme'));
+  await page.goto('/');
+  const button = page.getByRole('button', { name: 'Dark mode' });
+  const light = await background();
+
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  expect(await background()).not.toBe(light);
+  await page.goto('/projects/');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+
+  // Back to the system's mode: follows the system again.
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  expect(await background()).toBe(light);
+  expect(await saved()).toBeNull();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+});

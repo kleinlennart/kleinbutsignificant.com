@@ -4,7 +4,7 @@ import path from 'node:path';
 // Plots from Quarto, which are still raw HTML at this point:
 // - `#| fig-alt` arrives as data-fig-alt, which screen readers ignore: make it `alt`.
 // - A chart with a dark copy next to it (plot-1.svg, plot-1-dark.svg; scripts/theme-blog.R) follows
-//   the reader's light or dark mode.
+//   the reader's light or dark mode (ThemeToggle.astro rewrites `media` when they switch).
 export default function rehypeQuartoFigures() {
   return (tree, file) => {
     const withDarkCopy = (img) => {

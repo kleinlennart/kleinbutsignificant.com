@@ -1,0 +1,128 @@
+---
+// Light/dark switch: a half-filled disc that turns over. Follows the system until the reader
+// picks the other mode; picking the system's mode again goes back to following it.
+// The script in Base.astro's <head> sets data-theme before the first paint; without JavaScript the
+// button is hidden and the page follows the system.
+---
+
+<button class="theme-toggle" type="button" aria-label="Dark mode">
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <circle cx="8" cy="8" r="7.1" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M8 .9a7.1 7.1 0 0 1 0 14.2Z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  type Theme = 'light' | 'dark';
+
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // Charts with a dark copy (rehype-quarto-figures.mjs): the browser only knows the system's mode.
+  const darkCharts = document.querySelectorAll<HTMLSourceElement>(
+    'source[media="(prefers-color-scheme: dark)"]',
+  );
+
+  const system = (): Theme => (systemDark.matches ? 'dark' : 'light');
+  const saved = () => {
+    try {
+      return localStorage.getItem('theme') as Theme | null;
+    } catch {
+      return null; // storage blocked: the choice lasts for this page
+    }
+  };
+  const save = (theme: Theme) => {
+    try {
+      if (theme === system()) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', theme);
+    } catch {}
+  };
+  const show = (theme: Theme) => {
+    root.dataset.theme = theme;
+    button.setAttribute('aria-pressed', String(theme === 'dark'));
+    button.title = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    for (const chart of darkCharts) chart.media = theme === 'dark' ? 'screen' : 'not all';
+  };
+  const sync = () => show(saved() ?? system());
+
+  show(root.dataset.theme as Theme);
+  button.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    save(next);
+    if (calm.matches || !document.startViewTransition) show(next);
+    else document.startViewTransition(() => show(next));
+  });
+  systemDark.addEventListener('change', sync);
+  window.addEventListener('storage', sync); // switched in another tab
+  window.addEventListener('pageshow', (event) => event.persisted && sync()); // back button
+</script>
+
+<style>
+  .theme-toggle {
+    display: flex;
+    align-items: baseline;
+    font: inherit;
+    line-height: 1;
+    /* A larger area to hit than the disc, without taking up room in the header. */
+    padding: 0.6rem;
+    margin: -0.6rem;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: color 0.15s ease;
+    view-transition-name: theme-toggle;
+  }
+  /* An empty character, so the disc has a baseline to share with the menu. */
+  .theme-toggle::before {
+    content: '\200b';
+  }
+  @media (min-width: 35rem) {
+    .theme-toggle {
+      margin-left: -1.1rem; /* as far from the menu as its items are from each other */
+    }
+  }
+  .theme-toggle:hover {
+    color: var(--color-fg);
+  }
+  svg {
+    display: block;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-bottom: -0.09rem; /* centred on the capitals of the menu */
+    overflow: visible;
+    transition: rotate 0.4s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  :global([data-theme='dark']) svg {
+    rotate: 180deg;
+  }
+  :global(:root:not([data-theme])) .theme-toggle {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      transition: none;
+    }
+  }
+  @media print {
+    .theme-toggle {
+      display: none;
+    }
+  }
+
+  /* The page fades from one mode to the other; the disc turns on top of it. */
+  :global(::view-transition) {
+    pointer-events: none;
+  }
+  :global(::view-transition-old(root)),
+  :global(::view-transition-new(root)) {
+    animation-duration: 0.2s;
+  }
+  :global(::view-transition-old(theme-toggle)) {
+    display: none;
+  }
+  :global(::view-transition-new(theme-toggle)) {
+    animation: none;
+  }
+</style>

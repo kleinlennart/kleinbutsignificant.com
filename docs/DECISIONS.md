@@ -6,6 +6,10 @@ Each entry: what was decided, why, what else was considered. If a decision chang
 
 ## 2026-12-28
 
+### Light/dark switch: a half-filled disc
+
+At the end of the menu, in its grey, and it turns over when clicked ([ThemeToggle.astro](../src/components/ThemeToggle.astro)). The site follows the system until a reader picks the other mode; picking the system's mode again goes back to following it. Print is always light. Considered: sun and moon icons (on every other site), and a third "system" setting (one more thing to explain, and the switch gets there by itself).
+
 ### Subtitle and description are separate
 
 `subtitle` shows under the title, `description` only where a post is shared (link previews, search results, RSS, `llms.txt`). One field did both before, so a post without a subtitle was shared with the site's general text. Without a `description`, the subtitle is used. Project and other pages keep one field.

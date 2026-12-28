@@ -26,29 +26,17 @@
   --page-max: 63rem; /* = 59rem content (home hero: 15rem photo + 4rem gap + 40rem text) + 2rem gutters */
   --gutter: 1rem;
 
-  --color-bg: #ffffff;
-  --color-fg: #111111;
-  --color-muted: #6b6b6b;
-  --color-faint: #a3a3a3; /* footer and other background info */
-  --color-rule: #e2e2e2;
-  --color-link-line: #c4c4c4; /* faint link underline */
-  --color-code-bg: #f5f5f3;
-  --color-na: #b4232a; /* NA in output; = constants in src/code-theme.mjs */
+  /* light-dark(light, dark): color-scheme in global.css decides which one applies. */
+  --color-bg: light-dark(#ffffff, #0f0f0f);
+  --color-fg: light-dark(#111111, #ededed);
+  --color-muted: light-dark(#6b6b6b, #9a9a9a);
+  --color-faint: light-dark(#a3a3a3, #5c5c5c); /* footer and other background info */
+  --color-rule: light-dark(#e2e2e2, #2a2a2a);
+  --color-link-line: light-dark(#c4c4c4, #555555); /* faint link underline */
+  --color-code-bg: light-dark(#f5f5f3, #1a1a1a);
+  --color-na: light-dark(#b4232a, #ff8b85); /* NA in output; = constants in src/code-theme.mjs */
   /* Black & white for now. To bring colour back, set e.g. --color-accent: #0ea5e9; */
   --color-accent: var(--color-fg);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0f0f0f;
-    --color-fg: #ededed;
-    --color-muted: #9a9a9a;
-    --color-faint: #5c5c5c;
-    --color-rule: #2a2a2a;
-    --color-link-line: #555555;
-    --color-code-bg: #1a1a1a;
-    --color-na: #ff8b85;
-  }
 }
 
 @media (min-width: 40rem) {

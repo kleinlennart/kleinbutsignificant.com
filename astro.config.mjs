@@ -85,6 +85,7 @@ export default defineConfig({
     }),
     shikiConfig: {
       themes: { light: inkLight, dark: inkDark },
+      defaultColor: 'light-dark()', // follows color-scheme, so the light/dark switch too
       wrap: false,
     },
   },
