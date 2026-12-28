@@ -1,6 +1,6 @@
 ---
 title: "From Model to Regression Table"
-date: '2026-12-28'
+date: '2026-12-28T21:28Z' # with time: several posts that day
 # updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
 description: How to turn regression models into clean tables for a LaTeX paper and a website, straight from R and without editing by hand
 shareImage: ./share.png # link previews; made with `pnpm cover posts/regression-tables-r`
@@ -29,6 +29,8 @@ print_table <- \(x, ...) {
     str_replace_all('<tr>(?=\\s*<td[^>]*class="tinytable_css)', '<tr class="rule">') |>
     str_replace_all('<(t[dh])(?![^>]*colspan)[^>]*data-col="(?!1")[^>]*>', '<\\1 align="center">') |>
     str_remove_all(' (id|style|scope|data-row|data-col|class)="(?!rule)[^"]*"') |>
+    # The corner above the row names is empty, so it is no header (screen readers).
+    str_replace("<th[^>]*>\\s*</th>", "<td></td>") |>
     str_replace("<table", '<table class="regression" data-quarto-disable-processing="true"') |>
     str_remove_all("(?m)^\\s+")
   knitr::asis_output(paste0("\n\n```{=html}\n", html, "\n```\n\n"))

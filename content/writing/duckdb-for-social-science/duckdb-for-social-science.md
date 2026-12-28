@@ -1,6 +1,6 @@
 ---
 title: Do Social Scientists Need DuckDB?
-date: '2026-12-28'
+date: 2026-12-28T18:09Z
 description: >-
   When DuckDB pays off for survey and country data in R, and when a Parquet file
   with dplyr is enough

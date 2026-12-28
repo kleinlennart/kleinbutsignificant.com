@@ -240,7 +240,7 @@
 .prose .regression :is(thead tr, .rule) > :is(th, td) {
   border-bottom: 1px solid var(--color-fg);
 }
-.prose .regression thead tr:first-child > th {
+.prose .regression thead tr:first-child > :is(th, td) {
   border-top: 1px solid var(--color-fg);
 }
 .prose .regression [align='center'] {

@@ -1,6 +1,6 @@
 ---
 title: From Model to Regression Table
-date: '2026-12-28'
+date: 2026-12-28T21:28Z
 description: >-
   How to turn regression models into clean tables for a LaTeX paper and a
   website, straight from R and without editing by hand
@@ -190,7 +190,7 @@ modelsummary::modelsummary(lm_simple)
 <table class="regression" data-quarto-disable-processing="true" data-quarto-disable-processing='true'>
 <thead>
 <tr>
-<th> </th>
+<td></td>
 <th align="center">(1)</th>
 </tr>
 </thead>
@@ -323,7 +323,7 @@ reg_table(
 <table class="regression" data-quarto-disable-processing="true" data-quarto-disable-processing='true'>
 <thead>
 <tr>
-<th> </th>
+<td></td>
 <th align="center">(1)</th>
 </tr>
 </thead>
@@ -392,7 +392,7 @@ trust_table
 <table class="regression" data-quarto-disable-processing="true" data-quarto-disable-processing='true'>
 <thead>
 <tr>
-<th> </th>
+<td></td>
 <th align="center">(1)</th>
 <th align="center">(2)</th>
 <th align="center">(3)</th>
