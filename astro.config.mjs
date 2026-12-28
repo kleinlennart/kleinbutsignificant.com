@@ -51,15 +51,4 @@ export default defineConfig({
       wrap: false,
     },
   },
-  redirects: {
-    // v1 (Hugo) URLs. Slugs that changed are mapped explicitly.
-    '/post/2024-01-17-using-github-codespaces-for-quarto-development':
-      '/writing/codespaces-quarto/',
-    '/post/[slug]': '/writing/[slug]',
-    '/post': '/writing/',
-    '/vitae': '/cv/',
-    '/pubs': '/research/',
-    '/publications': '/research/',
-    '/archives': '/writing/',
-  },
 });

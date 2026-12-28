@@ -63,6 +63,6 @@ Tokens are in [src/styles/tokens.css](src/styles/tokens.css). The palette is cur
 
 ## Redirects and deploy
 
-- v1 `/post/*` URLs redirect to `/writing/*` (`redirects` in the Astro config). Slugs that changed are mapped explicitly.
+- v1 URLs redirect in [vercel.json](vercel.json), one rule per address that existed. They work only on Vercel, not in `pnpm dev` or `dist/`.
 - The domain is on Vercel, which serves `master`.
 - For Vercel, use the CLI: `vercel docs search <query>`, `vercel inspect <url> --logs` (build log), `vercel rollback`. More in [docs/research/vercel-tooling.md](docs/research/vercel-tooling.md).
