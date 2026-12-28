@@ -5,14 +5,22 @@
 `pnpm lint:prose` checks the rules marked with ✓; Oxford commas, package names, and missing share images or descriptions are warnings. To allow a case, put `<!-- lint-ignore <rule> -->` on the line above.
 
 - use Oxford comma ✓
+- plain sentences that say something the reader needs. Cut filler and remarks about the source ("Its rules for tables fit on two pages")
+- side facts go in a footnote of one or two sentences with a link; long lists of options go to `docs/research/`
 - describe tests without "I": "When running the same task …", not "I ran the same task …"
 - title case for short titles: "Research Stack Map", "Getting Data into R"
 - `subtitle` is the line under the title; optional, no full stop at the end ✓
 - `description` is only for sharing: link previews, search results, RSS, and `llms.txt`. 50–170 characters; without it, the subtitle is used ✓
 - tags come from `src/tags.json`; add a new one there first ✓
+- two posts on one day: add the time to `date`, in UTC (`'2026-12-28T21:28Z'`). Without it, they are listed by folder name. The page still shows only the day
 - numbers from data are computed, not typed: `` `r num(ess$people)` ``. They then show in semibold Source Sans, like in the charts; for percentages, put the sign in the code (`pct()`). Slow tests save their results as a CSV next to the post. Where words depend on a number ("five variables differ"), a `stopifnot()` in the setup chunk stops the render when it no longer holds (example: `duckdb-for-social-science.qmd`)
 - results stay as R prints them (no `df-print: kable`): it looks more analytical
 - code in posts: at most 60 characters per line, which fits the text column; longer lines wrap ✓
+- readers copy the code, so it is a template: the standard way in the field, no clever helpers (`fixest::feols(y ~ x | country)`, not a function that builds the fixed-effects row)
+  - `pkg::fun()` inside functions, as in R packages; named arguments where the call isn't obvious (`models = list(…)`)
+  - regression models are `lm_simple`, `lm_fe`, `lm_controls`; a cleaned dataset gets a new name instead of overwriting the old one
+  - a short comment on lines a beginner can't guess, such as `options()` or what the names in a vector do
+- labels for tables and figures: outcome first, then the main variable, with hyphens (`trust-education`)
 - LaTeX in posts always names its file: ` ```{.latex filename="main.tex"} ` in a `.qmd`; in a `.md`, a bold line `**main.tex**` right before the block. R code only when readers save it as a file: `#| filename: "R/utils/reg_table.R"`
 - R code in text follows the [tidyverse style guide](https://style.tidyverse.org/documentation.html):
   - ✓ packages in braces, every time: `{readr}`. No code font and no "the {readr} package". The site links it to the package's website and mutes the braces; add new packages to `src/r-packages.json`, and their hex sticker to `src/assets/hex/<name>.webp` for the mini hex.

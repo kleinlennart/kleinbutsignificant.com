@@ -24,4 +24,4 @@ paths:
 
 [src/integrations/content-assets.mjs](../../src/integrations/content-assets.mjs) serves every non-source file in a post folder at the post URL, in dev and in build. Raw HTML from Quarto (`<img src="slug.markdown_strict_files/...">`, htmlwidget libs) and embedded standalone HTML therefore work with relative paths. Markdown-syntax images are additionally optimised by Astro.
 
-Astro caches rendered posts and only notices config changes, so `astro.config.mjs` passes a hash of `src/plugins/` as an option. While developing a plugin, restart the dev server to see the change.
+Astro caches rendered posts and only notices config changes, so `astro.config.mjs` passes a hash of `src/plugins/` as an option. While developing a plugin, restart the dev server to see the change. The same goes for `src/r-packages.json`.

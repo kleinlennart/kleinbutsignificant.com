@@ -32,6 +32,8 @@ pnpm logos         # download logos for /stack/ that Simple Icons lacks → src/
 pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, uv, rig) + check/lint/build/test; the repo-maintenance skill drives it. Needs the Node from .nvmrc
 ```
 
+**Before a commit**, run what CI runs: `pnpm check`, `lint`, `lint:prose`, `format:check`, then `build`, then `test` and `node .claude/skills/repo-maintenance/scripts/audit-dist.mjs`. For R code also `pnpm format:qmd --check`, `uv run air format --check .`, and the post's `scripts/test-*.R`. Go by exit codes, not the last line: Playwright ends with "26 passed" even when 2 failed. `lint:prose` is stricter once a post is no longer a draft, and the browser tests open only the newest post, so publishing or re-dating a post can turn up new failures.
+
 ## Dev server (agents: read this before starting one)
 
 - **Find the running server first.** `pnpm astro dev status` (or read `.astro/dev.json`: url, port, pid). The owner usually has one running on http://localhost:4321; use it.
@@ -40,6 +42,7 @@ pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, 
 - **Quarto posts:** the dev server renders a post's `.qmd`/`.Rmd` on every save, so with it running, just edit the file; don't also run `pnpm render` or `pnpm watch`. Look for `rendered <slug>` or `did not render` in `.astro/dev.log`. Edits made while no server ran need one more save.
 - **Is it ready?** `curl -s localhost:4321/_astro/status` returns `{"ok":true}` (dev server only).
 - **Never** start a second server (`--ignore-lock`, other ports) and never `pkill` broadly; stop only a server you started. Port 4321 is fixed (`strictPort`).
+- **Restart it** after changing `src/plugins/` or `src/r-packages.json` (`pnpm astro dev stop`, then `pnpm dev --background`), but only if you started it; otherwise ask the owner.
 - For a production check without touching the dev server: `pnpm build` and inspect `dist/`.
 
 ## Content (`content/` is also an Obsidian vault)

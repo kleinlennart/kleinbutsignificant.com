@@ -6,6 +6,14 @@ Each entry: what was decided, why, what else was considered. If a decision chang
 
 ## 2026-12-28
 
+### Posts of one day are sorted by time
+
+A post can have a time in `date`; it only sorts. Pages, Markdown copies, and the RSS feed show the day. Before, posts of the same day were listed by folder name.
+
+### Regression tables: {modelsummary} with one small function
+
+The post builds every table with `reg_table()`, a thin wrapper that readers can save and reuse, and takes fixed effects from `fixest::feols()`. Dropped: a helper that worked out the "Country fixed effects" row from `lm()` with country dummies (hacky, a poor template), and a switch between APSA and APA style (too much for one post).
+
 ### Explainer drawings are our own SVG, with UN blue
 
 A workflow is shown as a row of small drawings with arrows between them and a general caption under each, both flush left ([_steps.html](../content/writing/regression-tables-r/_steps.html), `.steps` in [prose.css](../src/styles/prose.css)). Grey shapes, UN blue `#009edb` for the one thing to follow. They use the site's fonts, follow light and dark, and stack on phones. Considered: D2 and Mermaid, which give technical flowcharts of boxes and labels; one line flowing through all the drawings; tiles behind them (they indent the drawings); orange as the accent.

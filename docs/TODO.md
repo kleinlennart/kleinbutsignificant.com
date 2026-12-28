@@ -26,6 +26,8 @@
 
 - optimize all pages for LLM processing
 - make my class Quartos into blog posts
+- Research Stack Map: go through the picks (some are placeholders), then remove `noindex` and add it to the sitemap
+- regression tables post: finish or drop the hidden section; find a source for "which many universities have" (Overleaf)
 - post idea: checking a regression model before reporting it, with `performance::check_model()`
 - post idea: which standard errors, and when (options in `docs/research/regression-tables.md`)
 - regression tables in APA style: own post or follow-up (code in `docs/research/regression-tables.md`)
