@@ -34,7 +34,7 @@ Load the `grill-me-better` skill (installed globally, not in this repo) and run 
 
 Look up the facts behind the options (existing tags, related posts, Zotero hits) yourself before asking. Questions are for decisions. The content of the post (which picks, which examples) comes from the owner. Use what you found to offer candidates, but don't fill sections with the obvious or generic choices, or with the owner's own projects, unless they pick them.
 
-**Plain language.** Load the `humanizer` skill before the first round. Write question text, options and outline bullets by its rules: no dashes, no staged contrasts, no sales words. The owner notices AI-sounding text, and a sloppy outline makes the post harder to start.
+**Plain language.** Write question text, options and outline bullets in plain words: no dashes, no staged contrasts, no sales words. The owner notices AI-sounding text, and a sloppy outline makes the post harder to start.
 
 **Sparring partner.** Don't just take notes. Where it helps, put angles in front of the owner:
 - the boring version and the interesting version of the claim

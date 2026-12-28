@@ -48,14 +48,6 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "humanizer": {
-      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
-      "computedHash": "5ecbacbfa039a4549479be8cf2e9c52ad051d6d8b615be862aa706e3d9c5c380",
-      "installMode": "copy",
-      "skillPath": "SKILL.md",
-      "source": "blader/humanizer",
-      "sourceType": "github"
-    },
     "inspiration": {
       "commit": "22daf3642e9301f3a1af982101767ed879b3d33f",
       "computedHash": "500ec7f659fdb95e9adee289e395328d478a07fee150400cfa1248b6e3b43b84",
