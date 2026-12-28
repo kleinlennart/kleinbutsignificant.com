@@ -1,4 +1,5 @@
 {
+  "version": 2,
   "skills": {
     "alt-text": {
       "commit": "951959403f4ecc9d0274adf35538fc67153b6f31",
@@ -15,6 +16,14 @@
       "skillPath": "brand-yml/SKILL.md",
       "source": "posit-dev/skills",
       "sourceType": "github"
+    },
+    "critical-code-reviewer": {
+      "source": "posit-dev/skills",
+      "commit": "2cacc6651c71834cdfa2055be63642c743669c2a",
+      "sourceType": "github",
+      "skillPath": "posit-dev/critical-code-reviewer/SKILL.md",
+      "computedHash": "fc4b39debb784ac1f59a5af9a16b021ad7f935a9ff9c0dc5d6b16f00ae233e37",
+      "installMode": "copy"
     },
     "defuddle": {
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
@@ -128,13 +137,29 @@
       "source": "posit-dev/skills",
       "sourceType": "github"
     },
-    "r-tidyverse-style": {
-      "commit": "951959403f4ecc9d0274adf35538fc67153b6f31",
-      "computedHash": "b95927c42edfbdd2593f29a38d776bf0d1e190c8e9770c558c245220b03c510e",
-      "installMode": "copy",
-      "skillPath": "r-lib/r-tidyverse-style/SKILL.md",
+    "r-testthat": {
       "source": "posit-dev/skills",
-      "sourceType": "github"
+      "commit": "2cacc6651c71834cdfa2055be63642c743669c2a",
+      "sourceType": "github",
+      "skillPath": "r-lib/r-testthat/SKILL.md",
+      "computedHash": "0b3f3ade7429d59de077e11f016f8dda63cb766e5f44342f9863199b02638e9c",
+      "installMode": "copy"
+    },
+    "r-tidyverse-style": {
+      "source": "posit-dev/skills",
+      "commit": "2cacc6651c71834cdfa2055be63642c743669c2a",
+      "sourceType": "github",
+      "skillPath": "r-lib/r-tidyverse-style/SKILL.md",
+      "computedHash": "b95927c42edfbdd2593f29a38d776bf0d1e190c8e9770c558c245220b03c510e",
+      "installMode": "copy"
+    },
+    "review-testing": {
+      "source": "posit-dev/skills",
+      "commit": "2cacc6651c71834cdfa2055be63642c743669c2a",
+      "sourceType": "github",
+      "skillPath": "posit-dev/review-testing/SKILL.md",
+      "computedHash": "0a6e61a159676a995ef8f05335eedaf17e4f22bf18fc085ef6bddf61b1be4a7a",
+      "installMode": "copy"
     },
     "roast-my-chart": {
       "commit": "4a3b72be8590f38e693b40c0a54c1aa5285a2472",
@@ -152,6 +177,5 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     }
-  },
-  "version": 2
+  }
 }
