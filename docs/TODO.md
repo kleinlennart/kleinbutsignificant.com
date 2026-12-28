@@ -1,11 +1,10 @@
 # TODOs
 
-- [x] Migrate to `uv`
+- fill about page?
+
 - [ ] Update info
 - [ ] Add/replace picture
 - [ ] Upgrade version
-
-- [x] move v1 to branch for history (tag `v1`, branch `archive/v1`)
 
 - pick colors I like
 - pick fonts I like
