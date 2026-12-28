@@ -55,9 +55,14 @@ const { href } = Astro.props;
 </script>
 
 <style>
-  /* No visible label: level with the values beside it, not with their labels. */
-  .copy-markdown {
-    align-self: end;
+  /* No visible label: level with the first line of the values beside it, also when the tags wrap.
+     Its empty label line does that; on phones the button has its own row and needs none. */
+  @media (min-width: 40rem) {
+    .copy-markdown::before {
+      content: '\200b';
+      display: block;
+      font-size: 0.75rem; /* = dt in Label.astro */
+    }
   }
   button {
     display: flex;

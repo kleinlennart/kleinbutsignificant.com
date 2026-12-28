@@ -10,6 +10,7 @@ import rehypeCallouts from 'rehype-callouts';
 import rehypeCitation from 'rehype-citation';
 import remarkObsidian from './src/plugins/remark-obsidian.mjs';
 import rehypeSidenotes from './src/plugins/rehype-sidenotes.mjs';
+import rehypeCodeFile from './src/plugins/rehype-code-file.mjs';
 import rehypeCodeOutput from './src/plugins/rehype-code-output.mjs';
 import rehypeDecimalAlign from './src/plugins/rehype-decimal-align.mjs';
 import rehypeQuartoFigures from './src/plugins/rehype-quarto-figures.mjs';
@@ -75,6 +76,7 @@ export default defineConfig({
         rehypeSidenotes,
         rehypeQuartoFigures, // plot descriptions from Quarto
         rehypeDecimalAlign, // numbers in tables line up on the point
+        rehypeCodeFile,
         rehypeCodeOutput, // what code printed looks different from code
         // {readr} links to the package's website
         [rehypeRPackages, { packages: JSON.parse(fs.readFileSync(rPackages, 'utf8')) }],

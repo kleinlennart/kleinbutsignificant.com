@@ -6,13 +6,14 @@
 
 - use Oxford comma ✓
 - describe tests without "I": "When running the same task …", not "I ran the same task …"
-- title case for short titles: "Research Stack", "Getting Data into R"
+- title case for short titles: "Research Stack Map", "Getting Data into R"
 - `subtitle` is the line under the title; optional, no full stop at the end ✓
 - `description` is only for sharing: link previews, search results, RSS, and `llms.txt`. 50–170 characters; without it, the subtitle is used ✓
 - tags come from `src/tags.json`; add a new one there first ✓
 - numbers from data are computed, not typed: `` `r num(ess$people)` ``. They then show in semibold Source Sans, like in the charts; for percentages, put the sign in the code (`pct()`). Slow tests save their results as a CSV next to the post. Where words depend on a number ("five variables differ"), a `stopifnot()` in the setup chunk stops the render when it no longer holds (example: `duckdb-for-social-science.qmd`)
 - results stay as R prints them (no `df-print: kable`): it looks more analytical
 - code in posts: at most 60 characters per line, which fits the text column; longer lines wrap ✓
+- LaTeX in posts always names its file: ` ```{.latex filename="main.tex"} ` in a `.qmd`; in a `.md`, a bold line `**main.tex**` right before the block
 - R code in text follows the [tidyverse style guide](https://style.tidyverse.org/documentation.html):
   - ✓ packages in braces, every time: `{readr}`. No code font and no "the {readr} package". The site links it to the package's website and mutes the braces; add new packages to `src/r-packages.json`, and their hex sticker to `src/assets/hex/<name>.webp` for the mini hex.
   - package names keep their own spelling, lowercase at the start of a sentence too
@@ -38,6 +39,12 @@ R posts load [scripts/theme-blog.R](../scripts/theme-blog.R) in their setup chun
 - reference lines thin, solid, and grey, with a short label
 - left edge flush with the text, no indent; 5.5 inches wide (the default), so the text stays readable on phones; check phone width and dark mode
 - every chart has a `fig-alt` with its key numbers
+
+## Explainer drawings
+
+- a workflow is a row of small drawings (`.steps`), not a flowchart: copy [_steps.html](../content/writing/regression-tables-r/_steps.html). Pretty before technical: no code or object names in it
+- captions describe the step in general, not the example of the post
+- grey shapes, UN blue `#009edb` only for the one thing to follow; other colours only where they name a thing (red PDF label, the Mac window buttons)
 
 ## Share images
 

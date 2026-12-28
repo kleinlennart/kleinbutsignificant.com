@@ -57,7 +57,7 @@ pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, 
 
 These load by themselves when a matching file is read. Read them directly when the task needs them earlier:
 - [.claude/rules/markdown-pipeline.md](.claude/rules/markdown-pipeline.md): remark/rehype plugins, wikilinks, sidenotes, callouts, citations, files served from post folders.
-- [.claude/rules/quarto.md](.claude/rules/quarto.md): rendering `.qmd`/`.Rmd` posts, R packages (`rig`), the R MCP server, Python (`uv`). Always commit a post's rendered output and `_freeze/`: Vercel has no R or Python.
+- [.claude/rules/quarto.md](.claude/rules/quarto.md): rendering `.qmd`/`.Rmd` posts, R packages (`rig`), the R MCP server, Python (`uv`). **Always load the `quarto-authoring` skill before writing or editing a `.qmd`.** Always commit a post's rendered output and `_freeze/`: Vercel has no R or Python.
 
 ## Design system
 

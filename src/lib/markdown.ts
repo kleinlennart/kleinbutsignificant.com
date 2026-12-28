@@ -21,6 +21,12 @@ const slim = (text: string) =>
       (tag) => `![${attr(tag, 'alt') || attr(tag, 'data-fig-alt')}](${attr(tag, 'src')})`,
     )
     .replace(/<\/?(figure|figcaption)\b[^>]*>/g, '')
+    // the drawn steps of a workflow (.steps): keep only the captions
+    .replace(/<svg\b[^]*?<\/svg>/g, '')
+    .replace(
+      /<div class="step"><p><strong>([^<]*)<\/strong><span>([^<]*)<\/span><\/p><\/div>/g,
+      '- **$1**: $2',
+    )
     .replace(/<span class="num">([^<]*)<\/span>/g, '$1')
     .replace(
       /(<a\b[^>]*>)([^]*?)<\/a>/g,

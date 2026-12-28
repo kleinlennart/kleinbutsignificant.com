@@ -219,6 +219,24 @@
 .prose th {
   border-bottom-color: var(--color-fg);
 }
+/* Regression tables: rules only at the top, below the head, before the fit statistics, and at the end. */
+.prose .regression :is(th, td) {
+  padding-block: 0.15em;
+  border: 0;
+}
+.prose .regression :is(thead tr, .rule) > :is(th, td) {
+  border-bottom: 1px solid var(--color-fg);
+}
+.prose .regression thead tr:first-child > th {
+  border-top: 1px solid var(--color-fg);
+}
+.prose .regression [align='center'] {
+  text-align: center;
+}
+.prose .regression tfoot td {
+  color: var(--color-muted);
+  font-size: var(--step--1);
+}
 
 /* R packages: {readr}, from rehype-r-packages.mjs. */
 .prose .r-package {
@@ -310,6 +328,164 @@
   .prose pre {
     font-size: 1rem;
   }
+}
+/* A file with its name in a bar on top (rehype-code-file.mjs): lighter than code to run, and framed. */
+.prose .code-file {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0;
+  padding: 0.35rem var(--space-3);
+  border: 1px solid var(--color-link-line);
+  border-radius: 4px 4px 0 0;
+  background: var(--color-code-bg);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+.prose .code-file[data-label]::after {
+  content: attr(data-label);
+  color: var(--color-muted);
+  font-weight: 400;
+}
+/* Article.astro wraps the <pre> for the copy button. */
+.prose .code-file + :is(pre, .code-block) {
+  margin-top: 0;
+}
+.prose pre.in-file {
+  border: 1px solid var(--color-link-line);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background: color-mix(in srgb, var(--color-code-bg) 45%, var(--color-bg)) !important;
+}
+/* Steps of a workflow as small drawings, flush left with their label, bars for text. Blue marks the one thing to follow from step to step. */
+.prose .steps {
+  --page: light-dark(#ffffff, #1c1c1c);
+  --bar: light-dark(#dedbd6, #444444);
+  --hot: #009edb;
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+  font-family: var(--font-sans);
+}
+.prose .step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+.prose .step svg {
+  display: block;
+  width: 100%;
+}
+.prose .step p {
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: 1.35;
+}
+.prose .step strong {
+  display: block;
+  font-size: var(--step-0);
+}
+.prose .step span {
+  color: var(--color-muted);
+}
+.prose .step + .step::before {
+  content: '↓';
+  position: absolute;
+  top: calc(var(--space-4) * -1);
+  left: 0;
+  width: 5.5rem;
+  line-height: var(--space-4);
+  text-align: center;
+  color: var(--color-muted);
+}
+@media (min-width: 40rem) {
+  .prose .steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+  }
+  .prose .step {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: var(--space-2);
+  }
+  .prose .step + .step::before {
+    content: '→';
+    top: 0;
+    left: -1.75rem;
+    width: 1.75rem;
+    line-height: 7.7rem;
+  }
+}
+.steps .ink {
+  fill: light-dark(#3d3d3d, #d0d0d0);
+}
+.steps .gone {
+  fill: var(--bar);
+}
+.steps .dot {
+  fill: light-dark(#b3b0ab, #757575);
+}
+.steps :is(.axis, .rule, .rule-thin, .hot-line) {
+  fill: none;
+  stroke: var(--color-fg);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.steps :is(.axis, .rule-thin) {
+  stroke: var(--bar);
+}
+.steps .hot-line {
+  stroke: var(--hot);
+  stroke-width: 4;
+}
+.steps :is(.line, .faint) {
+  fill: var(--bar);
+}
+.steps .faint {
+  opacity: 0.6;
+}
+.steps .inkbar {
+  fill: light-dark(#3d3d3d, #d0d0d0);
+}
+.steps .hot,
+.steps .star {
+  fill: var(--hot);
+}
+.steps .star {
+  font: 700 12px var(--font-sans);
+}
+.steps .page {
+  fill: var(--page);
+  stroke: var(--bar);
+  stroke-width: 1.2;
+}
+.steps .fold {
+  fill: var(--bar);
+}
+.steps .pdf {
+  fill: #d93025;
+}
+.steps .html {
+  fill: light-dark(#3d3d3d, #6b6b6b);
+}
+.steps .label {
+  fill: #ffffff;
+  font: 700 9px var(--font-sans);
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+/* The window buttons of macOS */
+.steps .mac-red {
+  fill: #ff5f57;
+}
+.steps .mac-yellow {
+  fill: #febc2e;
+}
+.steps .mac-green {
+  fill: #28c840;
 }
 /* What code printed (rehype-code-output.mjs): on the bare page, on a line, like a margin note. */
 .prose pre.output {

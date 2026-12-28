@@ -6,6 +6,14 @@ Each entry: what was decided, why, what else was considered. If a decision chang
 
 ## 2026-12-28
 
+### Explainer drawings are our own SVG, with UN blue
+
+A workflow is shown as a row of small drawings with arrows between them and a general caption under each, both flush left ([_steps.html](../content/writing/regression-tables-r/_steps.html), `.steps` in [prose.css](../src/styles/prose.css)). Grey shapes, UN blue `#009edb` for the one thing to follow. They use the site's fonts, follow light and dark, and stack on phones. Considered: D2 and Mermaid, which give technical flowcharts of boxes and labels; one line flowing through all the drawings; tiles behind them (they indent the drawings); orange as the accent.
+
+### LaTeX code sits in a named file
+
+A block with a file name (` ```{.latex filename="main.tex"} `) gets a frame, a bar with the name, and "LaTeX" on the right. In the R posts, LaTeX looked like more R code, and nothing said that it belongs in another file. The background is lighter than R code, but not white. Considered: only a grey label in the corner (easy to miss), and a green line with a label (one more colour).
+
 ### Light/dark switch: a half-filled disc
 
 At the end of the menu, in its grey, and it turns over when clicked ([ThemeToggle.astro](../src/components/ThemeToggle.astro)). The site follows the system until a reader picks the other mode; picking the system's mode again goes back to following it. Print is always light. Considered: sun and moon icons (on every other site), and a third "system" setting (one more thing to explain, and the switch gets there by itself).
