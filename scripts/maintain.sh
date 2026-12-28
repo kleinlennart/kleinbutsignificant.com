@@ -24,7 +24,7 @@ R --version | head -1
 # rproj.toml).
 
 ## JavaScript (Astro)
-pnpm outdated || true
+pnpm outdated --include-github-actions || true
 pnpm update
 
 ## Python (Jupyter engine for Quarto)
@@ -42,12 +42,15 @@ report() {
 }
 report pnpm doctor
 report pnpm peers check
+report pnpm dedupe --check
 report pnpm audit
 report uv pip check
 report uv audit --locked
+report rig proj status
 report rig audit # CI and Dependabot don't cover R
 report rig proj scan --check # R packages used in posts but missing from rproj.toml
 report gh actions-lock --verify
+report vercel doctor
 
 ## Sanity check
 uv run quarto check # Quarto, Chrome, and a test render with R and with Python
