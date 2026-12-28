@@ -1,0 +1,301 @@
+---
+// Clickable hex map of research tools (src/research-stack.ts). Draft: no page in production builds.
+// To publish, move this file to src/pages/research-stack.astro and drop getStaticPaths.
+import { slug } from 'github-slugger';
+import Base from '../../layouts/Base.astro';
+import Hex from '../../components/Hex.astro';
+import { getWriting, hideDrafts } from '../../lib/content';
+import { CLUSTERS, hue, website } from '../../research-stack';
+
+export function getStaticPaths() {
+  return hideDrafts ? [] : [{ params: { index: undefined } }];
+}
+
+const picks = CLUSTERS.flatMap(({ picks }) => picks);
+const links = new Map(picks.map(({ name }) => [name, new Set<string>()]));
+for (const { name, goesWith = [], replacedBy } of picks) {
+  for (const other of replacedBy ? [...goesWith, replacedBy] : goesWith) {
+    if (!links.has(other)) throw new Error(`/research-stack/: ${name} links to unknown ${other}`);
+    links.get(name)!.add(other);
+    links.get(other)!.add(name);
+  }
+}
+const titles = new Map((await getWriting()).map(({ id, data }) => [id, data.title]));
+/** The post about a cluster, unless it is a hidden draft. */
+function postOf({ post }: { post?: string }) {
+  if (!post) return undefined;
+  const title = titles.get(post);
+  if (!title && !hideDrafts) throw new Error(`/research-stack/: no post ${post}`);
+  return title ? { href: `/writing/${post}/`, title } : undefined;
+}
+const status = Object.fromEntries(picks.map((p) => [p.name, p.status ?? 'use']));
+const clusters = CLUSTERS.map((cluster) => ({
+  ...cluster,
+  hue: hue(cluster),
+  post: postOf(cluster),
+}));
+const panels = clusters.flatMap(({ picks, post }) =>
+  picks.map((pick) => ({ ...pick, post, href: website(pick) })),
+);
+/** Replaced packages light up too, but the panel lists them apart from what goes together. */
+const partners = (name: string) => [...links.get(name)!].filter((n) => status[n] !== 'replaced');
+const replaces = (name: string) => picks.filter((p) => p.replacedBy === name).map((p) => p.name);
+---
+
+<Base title="Research Stack" description="What I use for quantitative political science, as a map.">
+  <meta slot="head" name="robots" content="noindex" />
+  <h1 class="page-title">Research Stack</h1>
+  <p class="status">Rough draft. The picks are placeholders.</p>
+
+  <div class="layout">
+    <div class="map">
+      {clusters.map((cluster) => (
+        <section aria-labelledby={slug(cluster.title)}>
+          <div class="heading">
+            <h2 id={slug(cluster.title)}>{cluster.title}</h2>
+            {cluster.post && (
+              <a href={cluster.post.href} aria-label={`Post: ${cluster.post.title}`}>
+                Post
+              </a>
+            )}
+          </div>
+          <div class="comb">
+            {cluster.picks.map(({ name, status = 'use' }, i) => {
+              const row = Math.floor(i / 2);
+              return (
+                <button
+                  type="button"
+                  class:list={['hex', status]}
+                  style={{
+                    'grid-row': row + 1,
+                    'grid-column': `${(i % 2) * 2 + (row % 2) + 1} / span 2`,
+                  }}
+                  data-name={name}
+                  data-links={JSON.stringify([...links.get(name)!])}
+                  aria-label={name}
+                  aria-pressed="false"
+                  title={name}
+                >
+                  <Hex name={name} hue={cluster.hue} />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <p class="hint">Pick a hex to see what it is for and what it goes with.</p>
+      {panels.map(({ name, href, job, status = 'use', why, replacedBy, post }) => (
+        <div data-panel={name} hidden>
+          <p class="state">{status}</p>
+          <h2>{name}</h2>
+          <p>{job}</p>
+          {why ? <p>{why}</p> : <p class="todo">Reason: still to write.</p>}
+          {replacedBy && (
+            <p>
+              Now:{' '}
+              <button type="button" class="jump" data-jump={replacedBy}>
+                {replacedBy}
+              </button>
+            </p>
+          )}
+          {replaces(name).map((old) => (
+            <p>
+              Replaces:{' '}
+              <button type="button" class="jump" data-jump={old}>
+                {old}
+              </button>
+            </p>
+          ))}
+          {!replacedBy && partners(name).length > 0 && (
+            <p>
+              Goes with:{' '}
+              {partners(name).map((other, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <button type="button" class="jump" data-jump={other}>
+                    {other}
+                  </button>
+                </>
+              ))}
+            </p>
+          )}
+          {post && (
+            <p>
+              Post: <a href={post.href}>{post.title}</a>
+            </p>
+          )}
+          <p>
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              Website
+            </a>
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<script>
+  const map = document.querySelector<HTMLElement>('.map')!;
+  const hexes = [...map.querySelectorAll<HTMLButtonElement>('.hex')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const hint = document.querySelector<HTMLElement>('.hint')!;
+
+  /** Highlight one hex and what it goes with, dim the rest; no name clears the map. */
+  function select(name?: string) {
+    const chosen = hexes.find((hex) => hex.dataset.name === name);
+    const linked: string[] = JSON.parse(chosen?.dataset.links ?? '[]');
+    map.classList.toggle('active', !!chosen);
+    for (const hex of hexes) {
+      hex.setAttribute('aria-pressed', String(hex === chosen));
+      hex.classList.toggle('linked', linked.includes(hex.dataset.name!));
+    }
+    for (const panel of panels) panel.hidden = panel.dataset.panel !== name;
+    hint.hidden = !!chosen;
+  }
+
+  map.addEventListener('click', (event) => {
+    const hex = (event.target as Element).closest<HTMLButtonElement>('.hex');
+    select(hex?.getAttribute('aria-pressed') === 'true' ? undefined : hex?.dataset.name);
+  });
+  for (const jump of document.querySelectorAll<HTMLElement>('[data-jump]')) {
+    jump.addEventListener('click', () => {
+      select(jump.dataset.jump);
+      hexes.find((hex) => hex.dataset.name === jump.dataset.jump)?.focus({ preventScroll: true });
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') select();
+  });
+
+  // /research-stack/#readr opens with that hex chosen (posts link here this way).
+  const fromHash = () => {
+    if (location.hash) select(location.hash.slice(1));
+  };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+</script>
+
+<style>
+  .status {
+    margin: calc(-1 * var(--space-3)) 0 var(--space-5);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+  .map {
+    /* Two clusters side by side on a phone, each two and a half hexes wide. */
+    --w: min(4.75rem, calc((100vw - 2 * var(--gutter) - var(--space-3)) / 5));
+    --h: calc(var(--w) * 1.1547);
+    --hexagon: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, calc(var(--w) * 2.5));
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-3);
+  }
+  .heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    font-size: var(--step--1);
+    line-height: 1.15;
+  }
+  .heading h2 {
+    margin: 0;
+    font-size: inherit;
+  }
+  /* Half-hex columns; rows overlap by a quarter so the hexes interlock. */
+  .comb {
+    display: grid;
+    grid-template-columns: repeat(5, calc(var(--w) / 2));
+    grid-auto-rows: calc(var(--h) * 0.75);
+    padding-bottom: calc(var(--h) * 0.25);
+  }
+  .hex {
+    width: var(--w);
+    height: var(--h);
+    padding: 2px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    clip-path: var(--hexagon);
+    transition:
+      filter 0.2s ease,
+      opacity 0.2s ease;
+  }
+  .replaced {
+    filter: grayscale(1);
+    opacity: 0.35;
+  }
+  .active .hex {
+    opacity: 0.25;
+  }
+  .map .hex:is(:hover, :focus-visible, .linked, [aria-pressed='true']) {
+    filter: none;
+    opacity: 1;
+  }
+  /* The outline would be cut off by the hexagon, so the rim shows focus and choice instead. */
+  .hex:focus-visible,
+  .hex[aria-pressed='true'] {
+    outline: 0;
+    padding: 4px;
+    background: var(--color-fg);
+  }
+
+  /* Phone: the panel stays in view at the bottom while the map scrolls. */
+  .panel {
+    position: sticky;
+    bottom: 0;
+    margin-top: var(--space-4);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-fg);
+    background: var(--color-bg);
+  }
+  .panel p,
+  .panel h2 {
+    margin: 0 0 var(--space-2);
+  }
+  .panel h2 {
+    font-size: var(--step-2);
+  }
+  .panel .state {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+  .hint,
+  .todo {
+    color: var(--color-muted);
+  }
+  .jump {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline 1px var(--color-link-line);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .jump:hover {
+    text-decoration-color: currentColor;
+  }
+  @media (min-width: 60rem) {
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 16rem;
+      align-items: start;
+      gap: var(--space-5);
+    }
+    .panel {
+      top: var(--space-4);
+      bottom: auto;
+      margin-top: 0;
+    }
+  }
+</style>
