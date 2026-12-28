@@ -7,7 +7,6 @@ tags:
   - R
   - dataviz
   - color
-archive: true
 fig-height: 4.5
 execute:
   enabled: true
