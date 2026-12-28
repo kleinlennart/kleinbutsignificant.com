@@ -12,7 +12,7 @@ A reveal.js slide: the ggplot2 listing on the left, the plot on the right. On ea
 - `slides-anim.html`: CSS and JS for both, included with `include-after-body`
 - the shared theme `src/styles/slides/theme.scss`
 
-Slide decks in this repo live in a writing post folder as `slides.qmd`, render to a single self-contained `slides.html` (`embed-resources: true`), and are embedded in the post (see the post's iframe in a `.wide` div). Write the R code in tidyverse style (`read_csv()`, `mutate()`, `|>`), since readers copy it.
+Slide decks in this repo live in a writing post folder as `slides.qmd`, render to a single self-contained `slides.html` (`embed-resources: true`), and are embedded in the post (see the `a.deck` in the post's `.wide` div: it shows the still `slides-preview.webp` and loads the deck on click; retake the still, 1920×1080, when the deck's look changes). Write the R code in tidyverse style (`read_csv()`, `mutate()`, `|>`), since readers copy it.
 
 ## 1. Decide the cards (confirm with the owner first)
 

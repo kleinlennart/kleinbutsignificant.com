@@ -80,6 +80,21 @@ const { title, description, kicker, draft, source, page, image } = Astro.props;
     });
     wrap.append(button);
   }
+
+  // Slide decks are several MB: show a still and load the deck in its place on click.
+  for (const deck of document.querySelectorAll<HTMLAnchorElement>('.prose a.deck')) {
+    deck.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.className = 'deck-frame';
+      frame.src = deck.href;
+      frame.title = deck.dataset.title ?? 'Slides';
+      frame.allowFullscreen = true;
+      frame.addEventListener('load', () => frame.focus()); // arrow keys step through right away
+      deck.replaceWith(frame);
+    });
+  }
 </script>
 
 <style>

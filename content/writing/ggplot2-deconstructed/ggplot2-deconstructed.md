@@ -12,13 +12,9 @@ Each `+` adds a layer, and the chart is those layers stacked: basically the cent
 This example goes from a CSV file to a publication-ready figure.
 
 <div class="wide">
-<iframe
-  src="/writing/ggplot2-deconstructed/slides.html"
-  title="Slides: a ggplot2 chart, deconstructed layer by layer"
-  loading="lazy"
-  allowfullscreen
-  style="display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--color-rule);"
-></iframe>
+<a class="deck" href="/writing/ggplot2-deconstructed/slides.html" data-title="Slides: a ggplot2 chart, deconstructed layer by layer">
+<img src="/writing/ggplot2-deconstructed/slides-preview.webp" width="1920" height="1080" alt="Slide with ggplot2 code on the left and, on the right, the chart pulled apart into a stack of tilted cards, one per block of code." />
+</a>
 </div>
 
 [Open the slides full screen](/writing/ggplot2-deconstructed/slides.html) (arrow keys or space to step through)

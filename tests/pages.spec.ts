@@ -63,3 +63,14 @@ for (const { name, path, status = 200 } of pages) {
     expect(errors, 'console errors').toEqual([]);
   });
 }
+
+test('slide deck loads on click', async ({ page }) => {
+  await page.goto('/writing/ggplot2-deconstructed/');
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await page.locator('a.deck').click();
+  const slides = page.frameLocator('iframe.deck-frame');
+  await expect(slides.locator('section.present h2')).toHaveText('1. Read the data');
+  await expect(page.locator('iframe.deck-frame')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(slides.locator('section.present h2')).toHaveText('2. Clean');
+});
