@@ -160,7 +160,7 @@ haven::read_sav(
 
     [1] "cntry"   "trstplt"
 
-Always keep the ID, weight, stratum, and cluster columns too, even if you don't need them yet. In the European Social Survey (ESS), these are `idno`, `anweight`, `stratum`, and `psu`. Without them, your estimates can be wrong later.
+Always keep the ID, weight, stratum, and cluster columns too, even if you don't need them yet. Without them, your estimates can be wrong later.
 
 ### Turn labels into factors
 
@@ -227,7 +227,7 @@ mean(ess$trstplt, na.rm = TRUE)
 
     [1] 4.25
 
-An average of 30 on a scale from 0 to 10 is easy to spot. In the real ESS, the mistake looks plausible: average trust is 4.8 instead of 3.5, and Serbia jumps from 21st to 2nd of 30 countries.[^4] Look at the reasons first, then go back to the version with `NA`.
+An average of 30 on a scale from 0 to 10 is easy to spot. In the real European Social Survey (ESS), the mistake looks plausible: average trust is 4.8 instead of 3.5, and Serbia jumps from 21st to 2nd of 30 countries.[^4] Look at the reasons first, then go back to the version with `NA`.
 
 ## Messy CSV files
 
@@ -489,7 +489,6 @@ coding |>
 - [Data import](https://r4ds.hadley.nz/data-import.html) in *R for Data Science*, for more on {readr}.
 - [Workflow: scripts and projects](https://r4ds.hadley.nz/workflow-scripts.html) in the same book, on project folders and the blank slate.
 - [Conversion semantics](https://haven.tidyverse.org/articles/semantics.html), on how {haven} translates labels and missing codes from SPSS, Stata, and SAS.
-- [My test script](https://github.com/kleinlennart/kleinbutsignificant.com/blob/master/scripts/test-import-ess.R), which runs these steps on the real ESS file.
 
 [^1]: Use {pak}: run [`install.packages("pak")`](https://rdrr.io/r/utils/install.packages.html) once, then [`pak::pak("tidyverse")`](https://pak.r-lib.org/reference/pak.html). It is faster and has clearer errors than [`install.packages("tidyverse")`](https://rdrr.io/r/utils/install.packages.html). {here}, {usethis}, and {nanoparquet} install the same way.
 
