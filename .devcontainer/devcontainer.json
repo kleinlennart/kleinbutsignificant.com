@@ -7,7 +7,7 @@
 
   "features": {
     // https://github.com/devcontainers/features/tree/main/src/node
-    "ghcr.io/devcontainers/features/node:1": { "version": "26", "pnpmVersion": "11.29.0" },
+    "ghcr.io/devcontainers/features/node:1": { "version": "26", "pnpmVersion": "12.30.1" },
     // https://github.com/rocker-org/devcontainer-features/tree/main/src/quarto-cli
     "ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": { "installTinyTex": false }
   },
