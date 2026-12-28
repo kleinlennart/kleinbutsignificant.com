@@ -6,7 +6,7 @@
   "tasks": [
     {
       "label": "dev",
-      "detail": "Astro dev server on http://localhost:4321 (drafts visible)",
+      "detail": "Astro dev server on http://localhost:4321 (drafts visible); saving a .qmd/.Rmd renders it",
       "type": "shell",
       "command": "pnpm dev",
       "isBackground": true,
@@ -94,6 +94,26 @@
       }
     },
     {
+      "label": "lint:prose",
+      "detail": "Posts against docs/STYLE.md: links, code width, {packages}, Oxford commas",
+      "type": "shell",
+      "command": "pnpm lint:prose",
+      "presentation": { "clear": true },
+      "problemMatcher": {
+        "owner": "lint-prose",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.+?):(\\d+):(\\d+): (error|warning) ([\\w-]+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        }
+      }
+    },
+    {
       "label": "format",
       "detail": "Prettier (web), Air (.R), Ruff (.py), code chunks in .qmd/.Rmd: rewrite in place; prose is never touched",
       "type": "shell",
@@ -110,8 +130,8 @@
     },
     {
       "label": "verify",
-      "detail": "typecheck + lint + format:check",
-      "dependsOn": ["typecheck", "lint", "format:check"],
+      "detail": "typecheck + lint + lint:prose + format:check",
+      "dependsOn": ["typecheck", "lint", "lint:prose", "format:check"],
       "group": { "kind": "test", "isDefault": true },
       "problemMatcher": []
     },

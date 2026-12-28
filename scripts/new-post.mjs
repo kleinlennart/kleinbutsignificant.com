@@ -102,6 +102,8 @@ fs.writeFileSync(file, body);
 const rel = path.relative(ROOT, file);
 console.log(`Created ${rel} (${type.label}, draft)`);
 if (type.ext === '.qmd') console.log(`Render: pnpm render ${slug}`);
+const tags = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'tags.json'), 'utf8'));
+console.log(`Tags: ${tags.join(', ')}`);
 console.log(`Preview: http://localhost:4321/writing/${slug}/ (pnpm dev)`);
 
 if (opts.open) {

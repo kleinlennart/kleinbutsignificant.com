@@ -2,9 +2,11 @@
 title: {{title}}
 date: '{{date}}'
 # updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
-# description: One sentence, shown under the title.
-tags: [] # lowercase; names as spelled: R, Python, Quarto, GitHub
+# description: One line under the title, no full stop
+tags: [] # from src/tags.json
 draft: true # remove to publish (drafts only show in `pnpm dev`)
+# showToc: true   # table of contents beside the post
+# numberSections: true   # 1, 2, 3 beside the section headings
 # archive: true   # file under Writing → Archive
 ---
 

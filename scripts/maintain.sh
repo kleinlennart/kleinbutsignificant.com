@@ -56,6 +56,7 @@ report vercel doctor
 uv run quarto check # Quarto, Chrome, and a test render with R and with Python
 pnpm check
 pnpm lint
+pnpm lint:prose
 pnpm build
 pnpm exec playwright install --only-shell chromium
 pnpm test

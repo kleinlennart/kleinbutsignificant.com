@@ -2,9 +2,11 @@
 title: {{title}}
 date: '{{date}}'
 # updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
-# description: One sentence, shown under the title.
-tags: [R] # lowercase; names as spelled: R, Python, Quarto, GitHub
+# description: One line under the title, no full stop
+tags: [R] # from src/tags.json
 draft: true # remove to publish (drafts only show in `pnpm dev`)
+# showToc: true   # table of contents beside the post
+# numberSections: true   # 1, 2, 3 beside the section headings
 # archive: true   # file under Writing → Archive
 ---
 
@@ -13,6 +15,7 @@ Hints (delete this block):
 - Render:    pnpm render {{slug}}   (or the "render post" task with this file open)
              then commit {{slug}}.md, {{slug}}.markdown_strict_files/ and _freeze/. Vercel never runs R.
 - Packages:  `rig proj add <pkg>` (writes rproj.toml + rproj.lock and installs).
+- In text:   {readr} links to the package's site (list: src/r-packages.json); functions as `read_csv()`.
 - Frontmatter lives HERE; the .md is overwritten on every render.
 - Cite:      [@citekey], [@citekey, 12], [@a; @b] or @citekey (keys from Zotero via Better BibTeX).
              References are listed at the end, or where you put [^ref].
@@ -24,6 +27,7 @@ Hints (delete this block):
 #| label: setup
 #| include: false
 library(tidyverse)
+options(width = 60) # output fits the text column
 ```
 
 Start writing here.

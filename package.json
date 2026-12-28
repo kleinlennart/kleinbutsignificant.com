@@ -20,6 +20,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint": "oxlint --ignore-pattern '.claude/**' --ignore-pattern '.agents/**'",
+    "lint:prose": "node scripts/lint-prose.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "format:qmd": "node scripts/format-qmd.mjs",
