@@ -39,3 +39,5 @@ rig proj sync
 pnpm check
 pnpm lint
 pnpm build
+pnpm exec playwright install --only-shell chromium
+pnpm test
