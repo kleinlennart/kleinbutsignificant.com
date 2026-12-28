@@ -1,7 +1,8 @@
 // Render a project cover with headless Chrome.
 //   pnpm cover <slug>             scripts/covers/<slug>.html → content/projects/images/<slug>.png
+//   pnpm cover posts/<slug>       share image: scripts/covers/posts/<slug>.html → content/writing/<slug>/share.png
 //   pnpm cover <file.html> [out]  any cover file, optional output path
-// Covers are 2880×1800 and share scripts/covers/cover.css. Set CHROME to override the browser path.
+// Covers are 2880×1800, share images 2880×1512; both use scripts/covers/cover.css. Set CHROME to override the browser path.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -21,9 +22,13 @@ if (!existsSync(src)) {
   console.error(`No cover source at ${path.relative(root, src)}`);
   process.exit(1);
 }
+const slug = path.basename(src, '.html');
+const isPost = path.basename(path.dirname(src)) === 'posts';
 const out = outArg
   ? path.resolve(outArg)
-  : path.join(root, 'content/projects/images', `${path.basename(src, '.html')}.png`);
+  : isPost
+    ? path.join(root, 'content/writing', slug, 'share.png')
+    : path.join(root, 'content/projects/images', `${slug}.png`);
 
 const chrome =
   process.env.CHROME ??
@@ -45,7 +50,7 @@ execFileSync(
     '--disable-gpu',
     '--hide-scrollbars',
     '--force-device-scale-factor=1',
-    '--window-size=2880,1800',
+    `--window-size=2880,${isPost ? 1512 : 1800}`,
     '--virtual-time-budget=3000',
     '--allow-file-access-from-files',
     `--screenshot=${out}`,

@@ -1,4 +1,5 @@
 // @ts-check
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
@@ -8,9 +9,16 @@ import rehypeCallouts from 'rehype-callouts';
 import rehypeCitation from 'rehype-citation';
 import remarkObsidian from './src/plugins/remark-obsidian.mjs';
 import rehypeSidenotes from './src/plugins/rehype-sidenotes.mjs';
+import rehypeCodeOutput from './src/plugins/rehype-code-output.mjs';
+import rehypeRPackages from './src/plugins/rehype-r-packages.mjs';
 import rehypeExternalLinks from './src/plugins/rehype-external-links.mjs';
 import rehypeCiteLinks from './src/plugins/rehype-cite-links.mjs';
+import { inkLight, inkDark } from './src/code-theme.mjs';
 import contentAssets from './src/integrations/content-assets.mjs';
+import quartoRender from './src/integrations/quarto-render.mjs';
+
+// Read here and passed on as an option, so a change re-renders the posts that Astro has cached.
+const rPackages = new URL('./src/r-packages.json', import.meta.url);
 
 // https://astro.build/config
 export default defineConfig({
@@ -26,6 +34,11 @@ export default defineConfig({
     mdx(),
     sitemap({ filter: (page) => !page.endsWith('/stack/') }), // noindex
     contentAssets({ sections: ['writing'] }),
+    quartoRender(), // dev only: saving a .qmd/.Rmd renders it
+    {
+      name: 'watch-r-packages', // the dev server picks up a new package by itself
+      hooks: { 'astro:config:setup': ({ addWatchFile }) => addWatchFile(rPackages) },
+    },
   ],
   markdown: {
     processor: unified({
@@ -46,12 +59,14 @@ export default defineConfig({
         ],
         rehypeCiteLinks, // DOIs/URLs in the reference list become links
         rehypeSidenotes,
+        rehypeCodeOutput, // what code printed looks different from code
+        // {readr} links to the package's website
+        [rehypeRPackages, { packages: JSON.parse(fs.readFileSync(rPackages, 'utf8')) }],
         rehypeExternalLinks,
       ],
     }),
     shikiConfig: {
-      // Near-monochrome highlighting to match the black & white look.
-      themes: { light: 'min-light', dark: 'min-dark' },
+      themes: { light: inkLight, dark: inkDark },
       wrap: false,
     },
   },

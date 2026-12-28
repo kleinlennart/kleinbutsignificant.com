@@ -1,6 +1,7 @@
 ---
 // Museum "wall label": a compact definition list of facts about a work or project.
 // `inline`: one row; the last item takes the remaining width and wraps within itself (e.g. tags).
+// The slot adds an item after the others (a <div> with <dt> and <dd>).
 // A third element { muted: true } sets that value in regular weight and the muted colour.
 interface Props {
   items: Array<
@@ -17,12 +18,13 @@ const rows = Astro.props.items
 
 {rows.length > 0 && (
   <dl class:list={['label', { inline }]}>
-    {rows.map(([k, v, muted]) => (
-      <div>
+    {rows.map(([k, v, muted], i) => (
+      <div class:list={{ grow: i === rows.length - 1 }}>
         <dt>{k}</dt>
         <dd class:list={{ muted }} set:html={v} />
       </div>
     ))}
+    <slot />
   </dl>
 )}
 
@@ -41,16 +43,16 @@ const rows = Astro.props.items
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-5);
   }
-  .inline > div:last-child {
+  .inline > .grow {
     flex: 1 1 14rem;
   }
-  dt {
+  .label :global(dt) {
     color: var(--color-muted);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     font-size: 0.75rem;
   }
-  dd {
+  .label :global(dd) {
     margin: 0;
     font-weight: 600;
   }

@@ -283,7 +283,7 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
         icon: logo('shiki'),
         href: 'https://shiki.style',
         version: npm('shiki'),
-        note: 'code; min-light, min-dark',
+        note: 'code; own theme, light and dark',
       },
       { name: 'Simple Icons', icon: siSimpleicons, href: 'https://simpleicons.org' },
       { name: 'Octicons', icon: logo('octicons'), href: 'https://primer.style/octicons/' },

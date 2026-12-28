@@ -78,6 +78,18 @@ test('llms.txt lists pages that exist', async ({ request }) => {
   for (const path of paths) expect((await request.get(path)).status(), path).toBe(200);
 });
 
+test('a post copies as Markdown', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const path = await newestPost(page);
+  await page.goto(path);
+  await page.getByRole('button', { name: 'Copy as Markdown' }).click();
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  const file = await page.request.get(`${path.replace(/\/$/, '')}.md`);
+  expect(copied).toBe(await file.text());
+  expect(copied).toMatch(/^# /);
+});
+
 test('slide deck loads on click', async ({ page }) => {
   await page.goto('/writing/ggplot2-deconstructed/');
   await expect(page.locator('iframe')).toHaveCount(0);

@@ -1,4 +1,5 @@
-// Markdown copies of posts and pages for AI agents: the source text, listed in /llms.txt.
+// Markdown copies of posts and pages for AI agents: the source text, made shorter, listed in
+// /llms.txt and behind the "Copy as Markdown" button on posts.
 import type { CollectionEntry } from 'astro:content';
 import { isoDate } from './content';
 
@@ -7,7 +8,24 @@ export const MARKDOWN_PAGES = ['cv', 'research'];
 
 const FENCE = /^(```[^]*?^```[^\n]*$)/m;
 
-/** Make links absolute and drop HTML comments, leaving code blocks alone. */
+const attr = (tag: string, name: string) =>
+  tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? '';
+
+/** Drop what costs tokens but tells an agent nothing: comments, HTML, table padding, and the
+ * help page behind every function name. */
+const slim = (text: string) =>
+  text
+    .replace(/^[ \t]*<!--[^]*?-->[ \t]*\n?/gm, '')
+    .replace(/<img\b[^>]*>/g, (tag) => `![${attr(tag, 'alt')}](${attr(tag, 'src')})`)
+    .replace(/<\/?(figure|figcaption)\b[^>]*>/g, '')
+    .replace(
+      /(<a\b[^>]*>)([^]*?)<\/a>/g,
+      (_, tag, label) => `[${label.trim()}](${attr(tag, 'href')})`,
+    )
+    .replace(/\[(`[^`\n]+\([^`\n]*\)`)\]\([^)\s]+\)/g, '$1')
+    .replace(/^\|.*$/gm, (row) => row.replace(/ {2,}/g, ' ').replace(/-{4,}/g, '---'));
+
+/** Slim the text and make links absolute, leaving code blocks alone. */
 function cleanBody(body: string, page: URL) {
   const absolute = (url: string) =>
     /^[a-z][a-z\d+.-]*:/i.test(url) ? url : new URL(url, page).href;
@@ -16,10 +34,9 @@ function cleanBody(body: string, page: URL) {
     .map((part, i) =>
       i % 2
         ? part
-        : part
-            .replace(/^[ \t]*<!--[^]*?-->[ \t]*\n?/gm, '')
+        : slim(part)
             .replace(/(\]\()([^)\s]+)/g, (_, open, url) => open + absolute(url))
-            .replace(/\b(src|href)="([^"]+)"/g, (_, attr, url) => `${attr}="${absolute(url)}"`)
+            .replace(/\b(src|href)="([^"]+)"/g, (_, name, url) => `${name}="${absolute(url)}"`)
             .replace(/\n{3,}/g, '\n\n'),
     )
     .join('')

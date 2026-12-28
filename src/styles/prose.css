@@ -36,6 +36,56 @@
 .prose h4 {
   font-size: var(--step-0);
 }
+/* Main sections of a post: larger, with a line or a number (`numberSections: true`) in the left
+   margin. Without a margin, the line sits above the heading and the number in front of it. */
+.prose:is(.sections-line, .sections-number) > h2 {
+  position: relative;
+  font-size: 1.875rem;
+}
+.prose:is(.sections-line, .sections-number) > * + h2 {
+  margin-top: 2.4em;
+}
+.sections-line > h2:not(.sr-only)::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-bottom: 0.6rem;
+  background: var(--color-fg);
+}
+.sections-number {
+  counter-reset: section;
+}
+.sections-number > h2:not(.sr-only) {
+  counter-increment: section;
+}
+.sections-number > h2:not(.sr-only)::before {
+  content: counter(section);
+  margin-right: 0.6em;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+@media (min-width: 72rem) {
+  .prose > h2:not(.sr-only)::before {
+    position: absolute;
+    right: calc(100% + 0.75rem);
+    margin: 0;
+  }
+  .sections-line > h2::before {
+    top: 0.55em;
+  }
+}
+/* Headings link to themselves (script in Article.astro); a faint # shows on hover. */
+.prose .heading-link {
+  color: inherit;
+  text-decoration: none;
+}
+.prose .heading-link:is(:hover, :focus-visible)::after {
+  content: '#' / '';
+  position: absolute; /* never wraps the heading */
+  padding-left: 0.3em;
+  color: var(--color-faint);
+}
 
 .prose blockquote {
   margin-inline: 0;
@@ -114,6 +164,12 @@
   display: block;
   overflow-x: auto;
 }
+/* Phones keep the small size, so three columns fit without scrolling. */
+@media (min-width: 40rem) {
+  .prose table {
+    font-size: var(--step-0);
+  }
+}
 .prose th,
 .prose td {
   padding: 0.35em 0.75em;
@@ -122,6 +178,22 @@
 }
 .prose th {
   border-bottom-color: var(--color-fg);
+}
+
+/* R packages: {readr}, from rehype-r-packages.mjs. */
+.prose .r-package {
+  white-space: nowrap;
+}
+.prose .r-package .brace {
+  color: var(--color-muted);
+}
+.prose .r-package img {
+  display: inline-block;
+  width: auto;
+  height: 1.25em;
+  margin: 0 0.2em 0 0;
+  vertical-align: -0.28em;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 
 /* Code */
@@ -177,9 +249,37 @@
   font-size: 0.85rem;
   line-height: 1.5;
   padding: var(--space-3);
-  overflow-x: auto;
+  /* Never scrolls sideways: long lines wrap. Code written for 60 characters doesn't need to. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   border-radius: 4px;
   background: var(--color-code-bg) !important;
+}
+@media (min-width: 40rem) {
+  .prose pre {
+    font-size: 1rem;
+  }
+}
+/* What code printed (rehype-code-output.mjs): on the bare page, on a line, like a margin note. */
+.prose pre.output {
+  margin: 0.75rem 0 0 var(--space-3);
+  padding: 0.1rem 0 0.1rem var(--space-3);
+  font-size: 0.8rem;
+  background: none !important;
+  border-left: 2px solid var(--color-rule);
+  border-radius: 0;
+}
+@media (min-width: 40rem) {
+  .prose pre.output {
+    font-size: 0.925rem;
+  }
+}
+.output .dim {
+  color: var(--color-muted);
+}
+.output .na {
+  color: var(--color-na);
+  font-weight: 600;
 }
 @media (prefers-color-scheme: dark) {
   .prose .astro-code,
@@ -212,6 +312,21 @@
 .sidenote-num {
   font-weight: 600;
   color: var(--color-accent);
+}
+button.sidenote-num {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.sidenote-num:hover {
+  text-decoration: underline;
+}
+button.sidenote-num[aria-expanded='false']::after {
+  content: ' +';
+  color: var(--color-muted);
 }
 .prose sup a[data-footnote-ref] {
   text-decoration: none;

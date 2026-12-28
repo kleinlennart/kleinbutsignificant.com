@@ -1,0 +1,20 @@
+---
+// Table of contents of a post with `showToc: true`, in the left margin (wide screens only).
+import type { MarkdownHeading } from 'astro';
+import SideToc from './SideToc.astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  numbered?: boolean;
+}
+const { headings, numbered } = Astro.props;
+
+const entries: { id: string; label: string; subs: { id: string; label: string }[] }[] = [];
+for (const { depth, slug, text } of headings) {
+  if (slug === 'footnote-label') continue;
+  if (depth === 2) entries.push({ id: slug, label: text, subs: [] });
+  if (depth === 3) entries.at(-1)?.subs.push({ id: slug, label: text });
+}
+---
+
+<SideToc entries={entries} numbered={numbered} />

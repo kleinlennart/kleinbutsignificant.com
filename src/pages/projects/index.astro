@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import ReportShelf from '../../components/ReportShelf.astro';
+import SideToc from '../../components/SideToc.astro';
 import { getProjects } from '../../lib/content';
 import {
   PROJECT_GITHUB,
@@ -60,24 +61,14 @@ const groups = PROJECT_GROUPS.map((title) => {
     ))}
   </nav>
   <!-- The same links in the left margin, shown once the line above scrolls away (wide screens only). -->
-  <nav class="toc-float" aria-label="Sections" inert>
-    <ul>
-      {groups.map((g) => (
-        <li data-for={g.id}>
-          <a href={`#${g.id}`}>{g.title.replace("'", '’')}</a>
-          {g.labelled && (
-            <ul class="toc-sub">
-              {g.subs.map((s) => (
-                <li data-for={s.id}>
-                  <a href={`#${s.id}`}>{s.label}</a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
-    </ul>
-  </nav>
+  <SideToc
+    after=".toc"
+    entries={groups.map((g) => ({
+      id: g.id,
+      label: g.title.replace("'", '’'),
+      subs: g.labelled ? g.subs : [],
+    }))}
+  />
 
   {groups.map((g) => (
     <section id={g.id}>
@@ -116,51 +107,6 @@ const groups = PROJECT_GROUPS.map((title) => {
   ))}
 </Base>
 
-<script>
-  // Show the floating section list once the inline one has scrolled above the viewport.
-  const inline = document.querySelector<HTMLElement>('.toc');
-  const float = document.querySelector<HTMLElement>('.toc-float');
-  if (inline && float) {
-    new IntersectionObserver(([entry]) => {
-      const past = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-      float.classList.toggle('shown', past);
-      float.inert = !past;
-    }).observe(inline);
-
-    // Scroll spy: the current section (and subsection) is the last one whose top has passed
-    // the upper third of the viewport. Its entry turns bold and its subsections unfold.
-    const items = [...float.querySelectorAll<HTMLLIElement>('li[data-for]')];
-    const targets = items.map((li) => document.getElementById(li.dataset.for!));
-    const update = () => {
-      const line = window.innerHeight / 3;
-      let section: HTMLLIElement | undefined;
-      let sub: HTMLLIElement | undefined;
-      items.forEach((li, i) => {
-        const top = targets[i]?.getBoundingClientRect().top ?? Infinity;
-        if (top > line) return;
-        if (li.closest('.toc-sub')) {
-          sub = li;
-        } else {
-          section = li;
-          sub = undefined;
-        }
-      });
-      for (const li of items) li.classList.toggle('current', li === section || li === sub);
-    };
-    let frame = 0;
-    addEventListener(
-      'scroll',
-      () => {
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(update);
-      },
-      { passive: true },
-    );
-    addEventListener('resize', update);
-    update();
-  }
-</script>
-
 <style>
   /* Table of contents: one quiet line of section links. */
   .toc {
@@ -181,85 +127,6 @@ const groups = PROJECT_GROUPS.map((title) => {
   }
   .toc-sep {
     color: var(--color-faint);
-  }
-
-  /* Floating copy in the left margin: only where the margin fits it, faded in after scrolling. */
-  .toc-float {
-    display: none;
-  }
-  @media (min-width: 88rem) {
-    .toc-float {
-      --toc-width: 10rem;
-      display: block;
-      position: fixed;
-      top: var(--space-6);
-      /* Well clear of the content column, but never off the screen's edge. */
-      left: max(
-        var(--space-4),
-        calc((100vw - var(--page-max)) / 2 - var(--toc-width) - var(--space-6))
-      );
-      width: var(--toc-width);
-      font-size: 0.8125rem;
-      opacity: 0;
-      visibility: hidden;
-      transition:
-        opacity 0.2s ease,
-        visibility 0.2s;
-    }
-    .toc-float.shown {
-      opacity: 1;
-      visibility: visible;
-    }
-  }
-  /* Quiet by design: faint entries on a hairline; the current one is a shade darker, semibold, with a grey marker. */
-  .toc-float ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .toc-float > ul {
-    border-left: 1px solid var(--color-rule);
-  }
-  .toc-float a {
-    display: block;
-    margin-left: -1px;
-    padding: 0.3em 0 0.3em var(--space-3);
-    border-left: 2px solid transparent;
-    color: var(--color-faint);
-    line-height: 1.3;
-    text-decoration: none;
-    transition:
-      color 0.15s ease,
-      border-color 0.15s ease;
-  }
-  .toc-float a:hover {
-    color: var(--color-fg);
-  }
-  .toc-float li.current > a {
-    color: var(--color-muted);
-    font-weight: 600;
-    border-left-color: var(--color-muted);
-  }
-  /* Subsections: indented, smaller, and only unfolded under the current section. */
-  .toc-sub {
-    display: none;
-    font-size: 0.75rem;
-    padding-bottom: var(--space-1);
-  }
-  .toc-float li.current > .toc-sub {
-    display: block;
-  }
-  .toc-sub a {
-    padding-left: calc(var(--space-3) * 2);
-  }
-  /* The section marker gives way to the subsection's while one is current. */
-  .toc-float li.current:has(.toc-sub li.current) > a {
-    border-left-color: transparent;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .toc-float {
-      transition: none;
-    }
   }
 
   section,

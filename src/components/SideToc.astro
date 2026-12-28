@@ -1,0 +1,190 @@
+---
+// Table of contents in the left margin, on wide screens only. The current section is marked and
+// its subsections unfold.
+interface Entry {
+  id: string;
+  label: string;
+  subs?: { id: string; label: string }[];
+}
+interface Props {
+  entries: Entry[];
+  /** Selector of an element that has to scroll away first; without it, the list always shows. */
+  after?: string;
+  /** 1, 2, 3 in front of the sections, like their headings (`numberSections: true`). */
+  numbered?: boolean;
+}
+const { entries, after, numbered } = Astro.props;
+---
+
+<nav
+  class:list={['side-toc', { shown: !after, numbered }]}
+  aria-label="Sections"
+  data-after={after}
+  inert={!!after}
+>
+  <ul>
+    {entries.map(({ id, label, subs = [] }) => (
+      <li data-for={id}>
+        <a href={`#${id}`}>{label}</a>
+        {subs.length > 0 && (
+          <ul class="subs">
+            {subs.map((sub) => (
+              <li data-for={sub.id}>
+                <a href={`#${sub.id}`}>{sub.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const toc = document.querySelector<HTMLElement>('.side-toc');
+  if (toc) {
+    const before = toc.dataset.after && document.querySelector(toc.dataset.after);
+    if (before) {
+      new IntersectionObserver(([entry]) => {
+        const past = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        toc.classList.toggle('shown', past);
+        toc.inert = !past;
+      }).observe(before);
+    }
+
+    // Scroll spy: the current section (and subsection) is the last one whose top has passed
+    // the upper third of the viewport. Its entry turns bold and its subsections unfold.
+    const items = [...toc.querySelectorAll<HTMLLIElement>('li[data-for]')];
+    const targets = items.map((li) => document.getElementById(li.dataset.for!));
+    const update = () => {
+      const line = window.innerHeight / 3;
+      let section: HTMLLIElement | undefined;
+      let sub: HTMLLIElement | undefined;
+      items.forEach((li, i) => {
+        const top = targets[i]?.getBoundingClientRect().top ?? Infinity;
+        if (top > line) return;
+        if (li.closest('.subs')) {
+          sub = li;
+        } else {
+          section = li;
+          sub = undefined;
+        }
+      });
+      for (const li of items) li.classList.toggle('current', li === section || li === sub);
+    };
+    let frame = 0;
+    addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+    addEventListener('resize', update);
+    update();
+  }
+</script>
+
+<style>
+  /* Only where the margin fits it. */
+  .side-toc {
+    display: none;
+  }
+  @media (min-width: 88rem) {
+    .side-toc {
+      --toc-width: 10rem;
+      display: block;
+      position: fixed;
+      top: var(--space-6);
+      /* Well clear of the content column, but never off the screen's edge. */
+      left: max(
+        var(--space-4),
+        calc((100vw - var(--page-max)) / 2 - var(--toc-width) - var(--space-6))
+      );
+      width: var(--toc-width);
+      font-size: 0.8125rem;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.2s ease,
+        visibility 0.2s;
+    }
+    .side-toc.shown {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+  /* Quiet by design: faint entries on a hairline; the current one is a shade darker, semibold, with a grey marker. */
+  .side-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .side-toc > ul {
+    border-left: 1px solid var(--color-rule);
+  }
+  .side-toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.3em 0 0.3em var(--space-3);
+    border-left: 2px solid transparent;
+    color: var(--color-faint);
+    line-height: 1.3;
+    text-decoration: none;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .side-toc a:hover {
+    color: var(--color-fg);
+  }
+  .side-toc li.current > a {
+    color: var(--color-muted);
+    font-weight: 600;
+    border-left-color: var(--color-muted);
+  }
+  /* Numbers hang in front, so a label that wraps stays aligned. */
+  .numbered > ul {
+    counter-reset: toc;
+  }
+  .numbered > ul > li {
+    counter-increment: toc;
+  }
+  .numbered > ul > li > a {
+    display: flex;
+    gap: 0.5em;
+  }
+  .numbered > ul > li > a::before {
+    content: counter(toc);
+    flex: none;
+    min-width: 1.1em; /* two digits */
+    font-variant-numeric: tabular-nums;
+  }
+  .numbered .subs a {
+    padding-left: calc(
+      var(--space-3) + 1.6em * 13 / 12
+    ); /* under the label: 1.6em of the larger size */
+  }
+  /* Subsections: indented, smaller, and only unfolded under the current section. */
+  .subs {
+    display: none;
+    font-size: 0.75rem;
+    padding-bottom: var(--space-1);
+  }
+  .side-toc li.current > .subs {
+    display: block;
+  }
+  .subs a {
+    padding-left: calc(var(--space-3) * 2);
+  }
+  /* The section marker gives way to the subsection's while one is current. */
+  .side-toc li.current:has(.subs li.current) > a {
+    border-left-color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .side-toc {
+      transition: none;
+    }
+  }
+</style>

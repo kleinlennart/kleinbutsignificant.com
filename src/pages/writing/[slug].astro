@@ -1,8 +1,18 @@
 ---
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
+import CopyMarkdown from '../../components/CopyMarkdown.astro';
+import HexRow from '../../components/HexRow.astro';
 import Label from '../../components/Label.astro';
-import { sourceUrl, fmtDate, getWriting, isoDate, type Post } from '../../lib/content';
+import PostToc from '../../components/PostToc.astro';
+import {
+  sourceUrl,
+  fmtDate,
+  getWriting,
+  isoDate,
+  shareImageUrl,
+  type Post,
+} from '../../lib/content';
 
 export async function getStaticPaths() {
   const posts = await getWriting();
@@ -10,8 +20,9 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props as { post: Post };
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const d = post.data;
+const image = d.shareImage && (await shareImageUrl(d.shareImage, Astro.site, { width: 1200 }));
 const time = (date: Date) => `<time datetime="${isoDate(date)}">${fmtDate(date)}</time>`;
 ---
 
@@ -22,6 +33,8 @@ const time = (date: Date) => `<time datetime="${isoDate(date)}">${fmtDate(date)}
   draft={d.draft}
   source={sourceUrl(post)}
   markdown={`/writing/${post.id}.md`}
+  image={image}
+  sections={d.numberSections ? 'number' : 'line'}
 >
   <Label
     slot="meta"
@@ -31,6 +44,10 @@ const time = (date: Date) => `<time datetime="${isoDate(date)}">${fmtDate(date)}
       ['Updated', d.updated && time(d.updated)],
       ['Tags', d.tags, { muted: true }],
     ]}
-  />
+  >
+    <CopyMarkdown href={`/writing/${post.id}.md`} />
+  </Label>
+  <HexRow slot="meta" post={post.id} />
+  {d.showToc && <PostToc slot="meta" headings={headings} numbered={d.numberSections} />}
   <Content />
 </Article>
