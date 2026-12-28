@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal site kleinbutsignificant.com, v2: a hand-built **Astro 7** static site (landing page, project portfolio, writing, CV, art). Hosted on **Vercel**. v1 (Hugo + PaperMod + blogdown) is preserved as tag `v1` and branch `archive/v1`; v2 is on `master`.
 
-The owner makes the design decisions. Don't change visual design, crops, colours or copy beyond what was asked; propose changes instead. Open design questions and feedback live in `notes/`.
+The owner makes the design decisions. Don't change visual design, crops, colours or copy beyond what was asked; propose changes instead. TODOs live in `docs/TODO.md`; ideas and design feedback in `private/` (not in git).
 
 ## Commands
 

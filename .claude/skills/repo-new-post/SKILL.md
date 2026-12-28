@@ -12,7 +12,7 @@ The owner wants to write more, and the hard part is getting started. This skill 
 Anything counts as a seed. Take what the owner gave and move on quickly:
 
 - **A typed idea** (a half-sentence, a title, a rant). Use it as is.
-- **Nothing.** Offer candidates in one AskUserQuestion: the bullets in `notes/IDEAS.md` that sound like posts (skip the site to-dos), and the stalled drafts (`grep -l '^draft: true' content/writing/*/*.{md,qmd,Rmd}`), each with its title. Put the most promising first.
+- **Nothing.** Offer candidates in one AskUserQuestion: the bullets in `private/IDEAS.md` that sound like posts (skip the site to-dos), and the stalled drafts (`grep -l '^draft: true' content/writing/*/*.{md,qmd,Rmd}`), each with its title. Put the most promising first.
 - **A link, paper, or note.** Read it before the first round: a URL via `defuddle` (or WebFetch), a Zotero item via `zotero-cli`, an Obsidian note by name under `content/`. The post is about the owner's *take* on it, so the grill starts there, not with a summary.
 - **An existing draft** (named, or picked above). Read it. You will extend its outline and comment block, but never touch the prose that's already there. For computational posts, work in the `.qmd`/`.Rmd`, not the rendered `.md`: the next render would overwrite your changes.
 

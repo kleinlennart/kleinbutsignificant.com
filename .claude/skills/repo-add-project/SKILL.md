@@ -59,7 +59,7 @@ cover: ./images/cuisine-court.jpg
 
 ## Finding new projects ("add my latest repos")
 
-Most new projects are the owner's recent GitHub repos. List the candidates instead of asking the owner to remember them. First read the "repos not on /projects/ yet" list in `notes/IDEAS.md`: it holds candidates from earlier rounds, including ones the owner deliberately parked.
+Most new projects are the owner's recent GitHub repos. List the candidates instead of asking the owner to remember them. First read the "repos not on /projects/ yet" list in `private/IDEAS.md`: it holds candidates from earlier rounds, including ones the owner deliberately parked.
 
 ```sh
 grep -hoE '^(url|repo): \S+' content/projects/[!_]*.md | sort -u   # already on the site

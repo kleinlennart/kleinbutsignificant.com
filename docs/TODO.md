@@ -24,6 +24,8 @@
 
 - spell out CRAF’d on subsection, but not TOC or side
 
+- optimize all pages for LLM processing
+- make my class Quartos into blog posts
 
 
 Plot alt text is lost. Quarto's Markdown output turns #| fig-alt into data-fig-alt, so plots end up without real alt text. Existing posts have the same problem. It's a pipeline fix I can do separately.
