@@ -1,5 +1,6 @@
 ---
 import type { Tool } from '../stack';
+import ToolIcon from './ToolIcon.astro';
 
 interface Props {
   tools: Tool[];
@@ -12,6 +13,7 @@ const { tools } = Astro.props;
     <li>
       <div class="row">
         <a href={t.href} target="_blank" rel="noopener noreferrer">
+          {t.icon && <ToolIcon icon={t.icon} />}
           {t.name}
         </a>
         <span class="version">{t.version}</span>
@@ -72,12 +74,15 @@ const { tools } = Astro.props;
   }
   .row {
     display: grid;
-    grid-template-columns: 14rem 6rem 1fr;
+    grid-template-columns: 15rem 6rem 1fr;
     column-gap: var(--space-3);
-    align-items: baseline;
-    padding-block: 0.15rem;
+    align-items: center;
+    padding-block: 0.2rem;
   }
   a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     justify-self: start;
     margin-left: var(--indent);
     text-decoration: none;
@@ -101,6 +106,9 @@ const { tools } = Astro.props;
     .note {
       grid-column: 1 / -1;
       margin-left: var(--indent);
+    }
+    .row:has(a > span) .note {
+      margin-left: calc(var(--indent) + 1.975rem); /* under the name, past the icon and its gap */
     }
     .note:empty {
       display: none;

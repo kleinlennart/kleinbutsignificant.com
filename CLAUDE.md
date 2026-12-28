@@ -26,6 +26,7 @@ pnpm render <slug> # render one computational post (= uv run quarto render conte
 pnpm watch <slug>  # re-render it on every save (quarto preview --no-serve); with pnpm dev the page updates live
 pnpm cover <slug>  # render a made project cover: scripts/covers/<slug>.html → content/projects/images/<slug>.png (style: docs/STYLE.md)
 pnpm shot <slug> <url>  # screenshot a live site as a project cover: 2880×1800 JPG → content/projects/images/<slug>.jpg
+pnpm logos         # download logos for /stack/ that Simple Icons lacks → src/assets/stack/ (sources in scripts/stack-logos.mjs)
 pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, uv, rig) + check/lint/build/test; the repo-maintenance skill drives it. Needs the Node from .nvmrc
 ```
 
@@ -34,6 +35,7 @@ pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, 
 - **Find the running server first.** `pnpm astro dev status` (or read `.astro/dev.json`: url, port, pid). The owner usually has one running on http://localhost:4321; use it.
 - **Which mode:** `grep drafts .astro/dev.log` → `drafts visible (pnpm dev)` or `drafts hidden (pnpm dev:public)`. The log also holds request lines and errors, including for servers started in a normal terminal.
 - **None running and you need one:** `pnpm dev --background` (or `pnpm dev:public --background`). It then shows in `astro dev status`, `pnpm astro dev logs` works, and the owner can see it. Stop it with `pnpm astro dev stop` when done.
+- **Is it ready?** `curl -s localhost:4321/_astro/status` returns `{"ok":true}` (dev server only).
 - **Never** start a second server (`--ignore-lock`, other ports) and never `pkill` broadly; stop only a server you started. Port 4321 is fixed (`strictPort`).
 - For a production check without touching the dev server: `pnpm build` and inspect `dist/`.
 

@@ -1,0 +1,101 @@
+---
+// The tool's own logo, or a tile in its brand colour with a one-colour logo or a letter.
+import type { ToolIcon } from '../stack';
+
+interface Props {
+  icon: ToolIcon;
+}
+const { icon } = Astro.props;
+const image = 'image' in icon ? icon.image : undefined;
+const hexagon = 'hexagon' in icon ? icon.hexagon : undefined;
+const logo = 'path' in icon ? icon : undefined;
+const letter = 'text' in icon ? icon : undefined;
+const color = logo ? `#${logo.hex}` : letter?.color;
+
+/** Black on light brand colours, white on the rest (relative luminance, WCAG). */
+function ink(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 ? '#111' : '#fff';
+}
+---
+
+{image ? (
+  <span class="logo">
+    <img src={image.src} width={image.width} height={image.height} alt="" loading="lazy" />
+  </span>
+) : hexagon ? (
+  <span class="logo" aria-hidden="true">
+    <svg class="hexagon" viewBox="0 0 83 96">
+      <path class="rim" d="M41.5 2.5 80.5 25v46L41.5 93.5 2.5 71V25Z" />
+      <path transform="translate(18.5 25) scale(1.92)" d={hexagon} />
+    </svg>
+  </span>
+) : (
+  <span
+    class:list={['tile', { serif: letter?.serif }]}
+    style={color && { '--tile': color, '--ink': ink(color) }}
+    aria-hidden="true"
+  >
+    {logo ? (
+      <svg viewBox="0 0 24 24">
+        <path d={logo.path} />
+      </svg>
+    ) : (
+      letter?.text
+    )}
+  </span>
+)}
+
+<style>
+  .logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+  /* Taller than wide (hexagons) may stick out a little, so they look as big as the tiles. */
+  img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 1.625rem;
+  }
+  .hexagon {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    fill: var(--color-faint);
+  }
+  .rim {
+    fill: var(--color-code-bg);
+    stroke: var(--color-faint);
+    stroke-width: 5;
+  }
+  .tile {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 0.3rem;
+    background: var(--tile, var(--color-rule));
+    color: var(--ink, var(--color-fg));
+    /* Keeps black tiles visible in dark mode. */
+    box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.25);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    line-height: 1;
+  }
+  .serif {
+    font-family: var(--font-serif);
+  }
+  .tile svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: currentColor;
+  }
+</style>
