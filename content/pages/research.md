@@ -1,6 +1,6 @@
 ---
 title: Research
-description: Publications, conference papers, and academic affiliations.
+description: Publications, conference papers, and academic affiliations
 ---
 
 Also on [Google Scholar](https://scholar.google.com/citations?hl=en&user=vK0kK7UAAAAJ), [ORCID](https://orcid.org/0000-0003-2591-2113), [OSF](https://osf.io/v9pzy/), and [ResearchGate](https://www.researchgate.net/profile/Lennart-Klein-6).

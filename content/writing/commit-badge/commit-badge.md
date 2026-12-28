@@ -93,7 +93,7 @@ code](https://quarto.org/docs/computations/inline-code.html "https://quarto.org/
 
 [![](https://img.shields.io/github/commits-since/adityatelange/hugo-PaperMod/71ce72b1bfb868b406c369c958f8682c63940e01?style=flat&logo=github&label=Commits%20since%20last%20theme%20submodule%20pull)](https://github.com/adityatelange/hugo-PaperMod/compare/71ce72b1bfb868b406c369c958f8682c63940e01...master)
 
-Also works with `knitr::include_graphics()`
+Also works with [`knitr::include_graphics()`](https://rdrr.io/pkg/knitr/man/include_graphics.html)
 
 ------------------------------------------------------------------------
 

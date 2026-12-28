@@ -5,9 +5,8 @@ updated: '2026-11-13'
 tags:
   - data science
   - R
-  - data vizualisation
+  - dataviz
   - color
-  - color blindness
 archive: true
 fig-height: 4.5
 execute:
@@ -41,7 +40,9 @@ ggplot(mpg, aes(displ, hwy)) +
 ggplot(mpg, aes(displ, hwy)) +
   geom_point(aes(color = class)) +
   geom_smooth() +
-  scale_colour_manual(values = palette.colors(palette = "Okabe-Ito"))
+  scale_colour_manual(
+    values = palette.colors(palette = "Okabe-Ito")
+  )
 ```
 
 ![](perfect-palette.markdown_strict_files/figure-markdown_strict/plot-okabe-ito-1.svg)
@@ -53,9 +54,12 @@ The Nature standard in academic publishing. See @wong2011PointsView.
 ``` python
 import matplotlib.pyplot as plt
 
-# Okabe-Ito as the default colour cycle (built into matplotlib 3.11+)
+# Okabe-Ito as the default colour cycle
+# (built into matplotlib 3.11+)
 okabe_ito = plt.colormaps["okabe_ito"].colors
-plt.rcParams["axes.prop_cycle"] = plt.cycler(color=okabe_ito)
+plt.rcParams["axes.prop_cycle"] = plt.cycler(
+    color=okabe_ito,
+)
 ```
 
 ``` python

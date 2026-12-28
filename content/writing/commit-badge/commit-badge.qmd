@@ -114,7 +114,7 @@ code](https://quarto.org/docs/computations/inline-code.html "https://quarto.org/
 
 `r badge`
 
-Also works with `knitr::include_graphics()`
+Also works with [`knitr::include_graphics()`](https://rdrr.io/pkg/knitr/man/include_graphics.html)
 
 
 ------------------------------------------------------------------------
