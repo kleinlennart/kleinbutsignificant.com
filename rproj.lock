@@ -62,6 +62,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "modelsummary"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "nanoparquet"
 constraint = "*"
 
@@ -87,6 +91,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "rmarkdown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "sandwich"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -593,6 +601,17 @@ groups = ["main"]
 metadata = { RemoteHash = "c7ecd8c0e14fa8aa6db2973d5a6068a58bb45f0a5a4cb8c8fcbbbba6d0c62791" }
 
 [[targets.packages]]
+package = "zoo"
+version = "1.9-1"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["lattice"]
+sources = ["https://p3m.dev/cran/2026-09-26/bin/macosx/sonoma-arm64/contrib/4.6/zoo_1.9-1.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/zoo_1.9-1-60ea3805.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "a2d998726a9b528efd20af449099e4b2df53887a0d10f48ac9ba63992b3a053a" }
+
+[[targets.packages]]
 package = "haven"
 version = "2.6.1"
 binary = true
@@ -828,6 +847,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "f7fab8ae670d18a4b91409d11e4275b565c4081d77c4522443d01f94a8c2acee" }
+
+[[targets.packages]]
+package = "sandwich"
+version = "3.1-3"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["zoo"]
+sources = ["https://p3m.dev/cran/2026-08-04/bin/macosx/sonoma-arm64/contrib/4.6/sandwich_3.1-3.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/sandwich_3.1-3-598fc6f4.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "960006cf4fcbada936b43acd04ddd8c0d1255570f41dda046ce778873f546134" }
 
 [[targets.packages]]
 package = "bslib"
@@ -1537,6 +1567,17 @@ groups = ["main"]
 metadata = { RemoteHash = "a2696226793c8bd8eba401afc93c29f997e6e6e93ebc069c60e6a9e351e1d9fb", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
+package = "tinytable"
+version = "0.20.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-12-19/bin/macosx/sonoma-arm64/contrib/4.6/tinytable_0.20.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/tinytable_0.20.0-7f230da6.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "06600dbfb885a62b59b61f6add9dc9ea62f3045438b97d79793dc5d1ff83af68" }
+
+[[targets.packages]]
 package = "ps"
 version = "1.9.3"
 binary = true
@@ -1807,6 +1848,27 @@ sources = ["https://p3m.dev/cran/2025-09-16/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/here_1.0.2-5bf49ea0.tgz"
 groups = ["main"]
 metadata = { RemoteHash = "71980aa294314d6e032e680dfd2a59f792cab6f8d414cce03f2e823819190c3d" }
+
+[[targets.packages]]
+package = "modelsummary"
+version = "2.6.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "generics",
+    "tinytable",
+    "parameters",
+    "glue",
+    "performance",
+    "tables",
+    "checkmate",
+    "data.table",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-02-16/bin/macosx/sonoma-arm64/contrib/4.6/modelsummary_2.6.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/modelsummary_2.6.0-942018fb.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "b3796ca598992e5c6bb3a6c0d6fc28ddacdfc09c78e3ef22d2f6cc6573012d7f" }
 
 [[targets.packages]]
 package = "htmltools"
@@ -2318,6 +2380,20 @@ groups = ["main"]
 metadata = { RemoteHash = "2a851eb9cf3828a499dd9b4ed17691ace36b7cc6c1a06392398bd8e0aecb4da8" }
 
 [[targets.packages]]
+package = "tables"
+version = "0.9.35"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "htmltools",
+    "knitr",
+]
+sources = ["https://p3m.dev/cran/2026-06-05/bin/macosx/sonoma-arm64/contrib/4.6/tables_0.9.35.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/tables_0.9.35-31846882.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "8b968fc1db544a9276c5097cfa84d127ded1806ecebb6702f917b2b8c53ecddc" }
+
+[[targets.packages]]
 package = "bayestestR"
 version = "0.20.0"
 binary = true
@@ -2330,6 +2406,17 @@ sources = ["https://p3m.dev/cran/2026-10-17/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/bayestestR_0.20.0-17406cb5.tgz"
 groups = ["main"]
 metadata = { RemoteHash = "0071a3e8ac99db84d81a3aaf45e6b61e13e9a7097610febc235713359f212b36" }
+
+[[targets.packages]]
+package = "checkmate"
+version = "2.3.4"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["backports"]
+sources = ["https://p3m.dev/cran/2026-02-04/bin/macosx/sonoma-arm64/contrib/4.6/checkmate_2.3.4.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/checkmate_2.3.4-ceda7969.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "95e1068dee07d95c5e616dfd66e622cf245821acd358a77e790118c34ebd85ca" }
 
 [[targets.packages]]
 package = "broom"
@@ -2667,6 +2754,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "modelsummary"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "nanoparquet"
 constraint = "*"
 
@@ -2692,6 +2783,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "rmarkdown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "sandwich"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -3201,6 +3296,17 @@ groups = ["main"]
 metadata = { RemoteHash = "c7ecd8c0e14fa8aa6db2973d5a6068a58bb45f0a5a4cb8c8fcbbbba6d0c62791" }
 
 [[targets.packages]]
+package = "zoo"
+version = "1.9-1"
+binary = false
+platform = "source"
+dependencies = ["lattice"]
+sources = ["https://p3m.dev/cran/2026-09-26/src/contrib/zoo_1.9-1.tar.gz"]
+target = "src/zoo_1.9-1-60ea3805.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "a2d998726a9b528efd20af449099e4b2df53887a0d10f48ac9ba63992b3a053a" }
+
+[[targets.packages]]
 package = "haven"
 version = "2.6.1"
 binary = false
@@ -3441,6 +3547,17 @@ groups = [
 ]
 system_requirements = "pandoc (>= 2.8) - http://pandoc.org"
 metadata = { RemoteHash = "f7fab8ae670d18a4b91409d11e4275b565c4081d77c4522443d01f94a8c2acee" }
+
+[[targets.packages]]
+package = "sandwich"
+version = "3.1-3"
+binary = false
+platform = "source"
+dependencies = ["zoo"]
+sources = ["https://p3m.dev/cran/2026-08-04/src/contrib/sandwich_3.1-3.tar.gz"]
+target = "src/sandwich_3.1-3-598fc6f4.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "960006cf4fcbada936b43acd04ddd8c0d1255570f41dda046ce778873f546134" }
 
 [[targets.packages]]
 package = "bslib"
@@ -4158,6 +4275,17 @@ system_requirements = "fontconfig, freetype2"
 metadata = { RemoteHash = "a2696226793c8bd8eba401afc93c29f997e6e6e93ebc069c60e6a9e351e1d9fb", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
+package = "tinytable"
+version = "0.20.0"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-12-19/src/contrib/tinytable_0.20.0.tar.gz"]
+target = "src/tinytable_0.20.0-7f230da6.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "06600dbfb885a62b59b61f6add9dc9ea62f3045438b97d79793dc5d1ff83af68" }
+
+[[targets.packages]]
 package = "ps"
 version = "1.9.3"
 binary = false
@@ -4429,6 +4557,27 @@ sources = ["https://p3m.dev/cran/2025-09-16/src/contrib/here_1.0.2.tar.gz"]
 target = "src/here_1.0.2-5bf49ea0.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "71980aa294314d6e032e680dfd2a59f792cab6f8d414cce03f2e823819190c3d" }
+
+[[targets.packages]]
+package = "modelsummary"
+version = "2.6.0"
+binary = false
+platform = "source"
+dependencies = [
+    "generics",
+    "tinytable",
+    "parameters",
+    "glue",
+    "performance",
+    "tables",
+    "checkmate",
+    "data.table",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-02-16/src/contrib/modelsummary_2.6.0.tar.gz"]
+target = "src/modelsummary_2.6.0-942018fb.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "b3796ca598992e5c6bb3a6c0d6fc28ddacdfc09c78e3ef22d2f6cc6573012d7f" }
 
 [[targets.packages]]
 package = "htmltools"
@@ -4942,6 +5091,21 @@ groups = ["main"]
 metadata = { RemoteHash = "2a851eb9cf3828a499dd9b4ed17691ace36b7cc6c1a06392398bd8e0aecb4da8" }
 
 [[targets.packages]]
+package = "tables"
+version = "0.9.35"
+binary = false
+platform = "source"
+dependencies = [
+    "htmltools",
+    "knitr",
+]
+sources = ["https://p3m.dev/cran/2026-06-05/src/contrib/tables_0.9.35.tar.gz"]
+target = "src/tables_0.9.35-31846882.tar.gz"
+groups = ["main"]
+system_requirements = "pandoc (>= 1.12.3) for vignettes"
+metadata = { RemoteHash = "8b968fc1db544a9276c5097cfa84d127ded1806ecebb6702f917b2b8c53ecddc" }
+
+[[targets.packages]]
 package = "bayestestR"
 version = "0.20.0"
 binary = false
@@ -4954,6 +5118,17 @@ sources = ["https://p3m.dev/cran/2026-10-17/src/contrib/bayestestR_0.20.0.tar.gz
 target = "src/bayestestR_0.20.0-17406cb5.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "0071a3e8ac99db84d81a3aaf45e6b61e13e9a7097610febc235713359f212b36" }
+
+[[targets.packages]]
+package = "checkmate"
+version = "2.3.4"
+binary = false
+platform = "source"
+dependencies = ["backports"]
+sources = ["https://p3m.dev/cran/2026-02-04/src/contrib/checkmate_2.3.4.tar.gz"]
+target = "src/checkmate_2.3.4-ceda7969.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "95e1068dee07d95c5e616dfd66e622cf245821acd358a77e790118c34ebd85ca" }
 
 [[targets.packages]]
 package = "broom"
@@ -5295,6 +5470,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "modelsummary"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "nanoparquet"
 constraint = "*"
 
@@ -5320,6 +5499,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "rmarkdown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "sandwich"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -5826,6 +6009,17 @@ groups = ["main"]
 metadata = { RemoteHash = "c7ecd8c0e14fa8aa6db2973d5a6068a58bb45f0a5a4cb8c8fcbbbba6d0c62791" }
 
 [[targets.packages]]
+package = "zoo"
+version = "1.9-1"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = ["lattice"]
+sources = ["https://p3m.dev/cran/2026-09-26/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/zoo_1.9-1.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/zoo_1.9-1-60ea3805.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "a2d998726a9b528efd20af449099e4b2df53887a0d10f48ac9ba63992b3a053a" }
+
+[[targets.packages]]
 package = "haven"
 version = "2.6.1"
 binary = true
@@ -6061,6 +6255,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "f7fab8ae670d18a4b91409d11e4275b565c4081d77c4522443d01f94a8c2acee" }
+
+[[targets.packages]]
+package = "sandwich"
+version = "3.1-3"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = ["zoo"]
+sources = ["https://p3m.dev/cran/2026-08-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/sandwich_3.1-3.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/sandwich_3.1-3-598fc6f4.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "960006cf4fcbada936b43acd04ddd8c0d1255570f41dda046ce778873f546134" }
 
 [[targets.packages]]
 package = "bslib"
@@ -6770,6 +6975,17 @@ groups = ["main"]
 metadata = { RemoteHash = "a2696226793c8bd8eba401afc93c29f997e6e6e93ebc069c60e6a9e351e1d9fb", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
+package = "tinytable"
+version = "0.20.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-12-19/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/tinytable_0.20.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/tinytable_0.20.0-7f230da6.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "06600dbfb885a62b59b61f6add9dc9ea62f3045438b97d79793dc5d1ff83af68" }
+
+[[targets.packages]]
 package = "ps"
 version = "1.9.3"
 binary = true
@@ -7040,6 +7256,27 @@ sources = ["https://p3m.dev/cran/2025-09-16/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/here_1.0.2-5bf49ea0.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "71980aa294314d6e032e680dfd2a59f792cab6f8d414cce03f2e823819190c3d" }
+
+[[targets.packages]]
+package = "modelsummary"
+version = "2.6.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = [
+    "generics",
+    "tinytable",
+    "parameters",
+    "glue",
+    "performance",
+    "tables",
+    "checkmate",
+    "data.table",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-02-16/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/modelsummary_2.6.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/modelsummary_2.6.0-942018fb.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "b3796ca598992e5c6bb3a6c0d6fc28ddacdfc09c78e3ef22d2f6cc6573012d7f" }
 
 [[targets.packages]]
 package = "htmltools"
@@ -7551,6 +7788,20 @@ groups = ["main"]
 metadata = { RemoteHash = "2a851eb9cf3828a499dd9b4ed17691ace36b7cc6c1a06392398bd8e0aecb4da8" }
 
 [[targets.packages]]
+package = "tables"
+version = "0.9.35"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = [
+    "htmltools",
+    "knitr",
+]
+sources = ["https://p3m.dev/cran/2026-06-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/tables_0.9.35.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/tables_0.9.35-31846882.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "8b968fc1db544a9276c5097cfa84d127ded1806ecebb6702f917b2b8c53ecddc" }
+
+[[targets.packages]]
 package = "bayestestR"
 version = "0.20.0"
 binary = true
@@ -7563,6 +7814,17 @@ sources = ["https://p3m.dev/cran/2026-10-17/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/bayestestR_0.20.0-17406cb5.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "0071a3e8ac99db84d81a3aaf45e6b61e13e9a7097610febc235713359f212b36" }
+
+[[targets.packages]]
+package = "checkmate"
+version = "2.3.4"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = ["backports"]
+sources = ["https://p3m.dev/cran/2026-02-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/checkmate_2.3.4.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/checkmate_2.3.4-ceda7969.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "95e1068dee07d95c5e616dfd66e622cf245821acd358a77e790118c34ebd85ca" }
 
 [[targets.packages]]
 package = "broom"
@@ -7900,6 +8162,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "modelsummary"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "nanoparquet"
 constraint = "*"
 
@@ -7925,6 +8191,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "rmarkdown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "sandwich"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -8431,6 +8701,17 @@ groups = ["main"]
 metadata = { RemoteHash = "c7ecd8c0e14fa8aa6db2973d5a6068a58bb45f0a5a4cb8c8fcbbbba6d0c62791" }
 
 [[targets.packages]]
+package = "zoo"
+version = "1.9-1"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["lattice"]
+sources = ["https://p3m.dev/cran/2026-09-26/bin/windows/contrib/4.6/zoo_1.9-1.zip"]
+target = "bin/windows/4.6/zoo_1.9-1-60ea3805.zip"
+groups = ["main"]
+metadata = { RemoteHash = "a2d998726a9b528efd20af449099e4b2df53887a0d10f48ac9ba63992b3a053a" }
+
+[[targets.packages]]
 package = "haven"
 version = "2.6.1"
 binary = true
@@ -8666,6 +8947,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "f7fab8ae670d18a4b91409d11e4275b565c4081d77c4522443d01f94a8c2acee" }
+
+[[targets.packages]]
+package = "sandwich"
+version = "3.1-3"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["zoo"]
+sources = ["https://p3m.dev/cran/2026-08-04/bin/windows/contrib/4.6/sandwich_3.1-3.zip"]
+target = "bin/windows/4.6/sandwich_3.1-3-598fc6f4.zip"
+groups = ["main"]
+metadata = { RemoteHash = "960006cf4fcbada936b43acd04ddd8c0d1255570f41dda046ce778873f546134" }
 
 [[targets.packages]]
 package = "bslib"
@@ -9375,6 +9667,17 @@ groups = ["main"]
 metadata = { RemoteHash = "a2696226793c8bd8eba401afc93c29f997e6e6e93ebc069c60e6a9e351e1d9fb", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
+package = "tinytable"
+version = "0.20.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-12-19/bin/windows/contrib/4.6/tinytable_0.20.0.zip"]
+target = "bin/windows/4.6/tinytable_0.20.0-7f230da6.zip"
+groups = ["main"]
+metadata = { RemoteHash = "06600dbfb885a62b59b61f6add9dc9ea62f3045438b97d79793dc5d1ff83af68" }
+
+[[targets.packages]]
 package = "ps"
 version = "1.9.3"
 binary = true
@@ -9645,6 +9948,27 @@ sources = ["https://p3m.dev/cran/2025-09-16/bin/windows/contrib/4.6/here_1.0.2.z
 target = "bin/windows/4.6/here_1.0.2-5bf49ea0.zip"
 groups = ["main"]
 metadata = { RemoteHash = "71980aa294314d6e032e680dfd2a59f792cab6f8d414cce03f2e823819190c3d" }
+
+[[targets.packages]]
+package = "modelsummary"
+version = "2.6.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "generics",
+    "tinytable",
+    "parameters",
+    "glue",
+    "performance",
+    "tables",
+    "checkmate",
+    "data.table",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-02-16/bin/windows/contrib/4.6/modelsummary_2.6.0.zip"]
+target = "bin/windows/4.6/modelsummary_2.6.0-942018fb.zip"
+groups = ["main"]
+metadata = { RemoteHash = "b3796ca598992e5c6bb3a6c0d6fc28ddacdfc09c78e3ef22d2f6cc6573012d7f" }
 
 [[targets.packages]]
 package = "htmltools"
@@ -10156,6 +10480,20 @@ groups = ["main"]
 metadata = { RemoteHash = "2a851eb9cf3828a499dd9b4ed17691ace36b7cc6c1a06392398bd8e0aecb4da8" }
 
 [[targets.packages]]
+package = "tables"
+version = "0.9.35"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "htmltools",
+    "knitr",
+]
+sources = ["https://p3m.dev/cran/2026-06-05/bin/windows/contrib/4.6/tables_0.9.35.zip"]
+target = "bin/windows/4.6/tables_0.9.35-31846882.zip"
+groups = ["main"]
+metadata = { RemoteHash = "8b968fc1db544a9276c5097cfa84d127ded1806ecebb6702f917b2b8c53ecddc" }
+
+[[targets.packages]]
 package = "bayestestR"
 version = "0.20.0"
 binary = true
@@ -10168,6 +10506,17 @@ sources = ["https://p3m.dev/cran/2026-10-17/bin/windows/contrib/4.6/bayestestR_0
 target = "bin/windows/4.6/bayestestR_0.20.0-17406cb5.zip"
 groups = ["main"]
 metadata = { RemoteHash = "0071a3e8ac99db84d81a3aaf45e6b61e13e9a7097610febc235713359f212b36" }
+
+[[targets.packages]]
+package = "checkmate"
+version = "2.3.4"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["backports"]
+sources = ["https://p3m.dev/cran/2026-02-04/bin/windows/contrib/4.6/checkmate_2.3.4.zip"]
+target = "bin/windows/4.6/checkmate_2.3.4-ceda7969.zip"
+groups = ["main"]
+metadata = { RemoteHash = "95e1068dee07d95c5e616dfd66e622cf245821acd358a77e790118c34ebd85ca" }
 
 [[targets.packages]]
 package = "broom"

@@ -1,0 +1,306 @@
+---
+title: "From Model to Regression Table"
+date: '2026-12-28'
+# updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
+# subtitle: One line under the title, no full stop
+description: How to turn lm() models into clean regression tables for a LaTeX paper and a website, straight from R and without editing by hand
+# shareImage: ./share.png # link previews; made with `pnpm cover posts/regression-tables-r`
+tags: [R, LaTeX, Quarto, packages, regression, surveys, political science, guide] # from src/tags.json
+draft: true # remove to publish (drafts only show in `pnpm dev`)
+showToc: true   # table of contents beside the post
+# numberSections: true   # 1, 2, 3 beside the section headings
+# archive: true   # file under Writing → Archive
+---
+
+<!--
+Claim: the table in the paper comes straight from the model; nobody edits it by hand.
+Reader: political scientists and sociologists who fit lm() models and write in LaTeX or Quarto.
+Why now: "the simple best practice standard workflow in Dec 2026"; next in the series after import and DuckDB.
+Format: Quarto + R guide. "showing clean simple concise DRY code, not a lot of hacking around",
+  "comprehensible (and ideally also easy to pick up and learn)". Not about Word.
+Settled: APSA/ASA style with an APA switch; ESS trust in politicians; one function, reg_table().
+Title: "might need more workshopping later". Also: "Regression Tables You Never Edit by Hand", "From lm() to LaTeX".
+Facts and sources: docs/research/regression-tables.md. Test of the LaTeX route: scripts/test-regression-tables.R.
+Style: packages as {modelsummary}, functions as `fn()` with a link to the help page, code up to 60 characters.
+-->
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+options(width = 60) # output fits the text column
+
+# This site: only the bare <table>, in the site's own style ("regression" in prose.css). tinytable's
+# HTML is indented, which Markdown reads as code, and it loads CSS and JavaScript from another server.
+print_table <- \(x, ...) {
+  html <- tinytable::save_tt(x, "html") |>
+    str_extract(regex("<table.*</table>", dotall = TRUE)) |>
+    # Cells with a rule below them have a class of their own: keep it for the row.
+    str_replace_all('<tr>(?=\\s*<td[^>]*class="tinytable_css)', '<tr class="rule">') |>
+    str_replace_all('<(t[dh])(?![^>]*colspan)[^>]*data-col="(?!1")[^>]*>', '<\\1 align="center">') |>
+    str_remove_all(' (id|style|scope|data-row|data-col|class)="(?!rule)[^"]*"') |>
+    str_replace("<table", '<table class="regression" data-quarto-disable-processing="true"') |>
+    str_remove_all("(?m)^\\s+")
+  knitr::asis_output(paste0("\n\n```{=html}\n", html, "\n```\n\n"))
+}
+loadNamespace("tinytable")
+registerS3method("knit_print", "tinytable", print_table, envir = asNamespace("knitr"))
+
+# ESS round 11, not in git: https://ess.sikt.no/en/data-portal. Only the finished tables are published.
+ess_file <- "../../../data/ess/ESS11e04_3.sav"
+stopifnot("Download ESS round 11 to data/ess/" = file.exists(ess_file))
+ess <- haven::read_sav(
+  ess_file,
+  col_select = c(cntry, trstplt, eduyrs, agea, gndr, polintr)
+) |>
+  haven::zap_labels() |>
+  transmute(
+    cntry,
+    trust = trstplt,
+    education = eduyrs,
+    age = agea / 10,
+    woman = as.numeric(gndr == 2),
+    interest = 4 - polintr # 0 = not at all, 3 = very
+  )
+```
+
+## The short answer
+
+{{< include _steps.html >}}
+
+- fit with [`lm()`](https://rdrr.io/r/stats/lm.html), make the table with {modelsummary}, style and save it with {tinytable}
+- one function holds the style; `\input{}` puts the table into the paper, "without any changes needed to the file"
+- TODO: a picture of the finished LaTeX table here?
+
+## One simple model
+
+- example: does education go with trust in politicians? [@ess2026]
+- start with the plain call, before any styling
+
+```{r}
+#| label: model-dat
+model_dat <- ess |>
+  select(trust, education, age, woman, interest, cntry) |>
+  drop_na()
+```
+
+- first the data for all models: complete cases on every variable any model uses. Otherwise [`lm()`](https://rdrr.io/r/stats/lm.html) drops missing values model by model, and the columns describe different people
+- `r scales::comma(nrow(ess))` people in the survey, `r scales::comma(nrow(model_dat))` in the models. Report both in the paper
+
+```{r}
+#| label: base-r
+simple <- lm(trust ~ education, data = model_dat)
+simple
+```
+
+- base R prints only the two coefficients. [`summary()`](https://rdrr.io/r/base/summary.html) has the rest:
+
+```{r}
+#| label: base-r-summary
+summary(simple)
+```
+
+- everything is there, but you would have to copy it by hand. {modelsummary} makes a table from the same model:
+
+```{r}
+#| label: tbl-plain
+#| tbl-cap: "The Default Table"
+modelsummary::modelsummary(simple)
+```
+
+- works, but not ready for a paper: variable names from the data, eight fit statistics, no note
+
+## What journals ask for
+
+- APSA [Style Manual](https://connect.apsanet.org/stylemanual/wp-content/uploads/sites/43/2023/12/Style-Manual-for-Political-Science-December-2023-Revision.pdf), pp. 59–60: readable without the text; stars at .05, .01, and .001 or a column of p-values, "even if standard errors are provided"; order below the table: source, note, significance
+- small things in the same manual: headline capitals in the title, sentence case in the rows, "table 1" in lowercase in the text
+- TODO: APSA sets *Note:* and *N* in italics; the function does not yet
+- American Sociological Review: the same three levels; say if tests are two-tailed
+- APA: prefers exact p-values. TODO: check in the manual itself, so far only from secondary guides
+- TODO: controls in the table or in the note? The "Table 2 fallacy": their coefficients are easy to misread
+
+## One function for every table
+
+- save it as `R/tables.R`; a change here changes every table in the paper
+
+```{r}
+#| label: reg-table
+#| file: tables.R
+#| message: false
+```
+
+```{r}
+#| label: tbl-simple
+#| tbl-cap: "Education and Trust in Politicians"
+labels <- c(
+  education = "Education (years)",
+  age = "Age (decades)",
+  woman = "Woman",
+  interest = "Political interest (0-3)"
+)
+
+reg_table(
+  list("(1)" = simple),
+  labels = labels,
+  note = "Note: OLS. Robust standard errors (HC2).",
+  vcov = "HC2"
+)
+```
+
+- `labels` does three things: names, order, and which rows appear
+- `vcov` changes the standard errors without a new model
+
+## Fixed effects
+
+- 29 country rows nobody reads: leave them out of `labels`, and say so in one row instead
+- TODO: decide between [`lm()`](https://rdrr.io/r/stats/lm.html) with a helper (below) and {fixest}, which adds the row by itself: `feols(trust ~ education | cntry)`. Same estimates and standard errors in the test
+
+```{r}
+#| label: country-row
+country_row <- \(model) {
+  terms <- attr(terms(model), "term.labels")
+  tibble(country = if_else("cntry" %in% terms, "Yes", "No"))
+}
+```
+
+## Several models side by side
+
+```{r}
+#| label: tbl-models
+#| tbl-cap: "Education and Trust in Politicians, Three Models"
+country <- lm(trust ~ education + cntry, data = model_dat)
+full <- lm(
+  trust ~ education + age + woman + interest + cntry,
+  data = model_dat
+)
+
+models <- list(
+  "(1)" = simple,
+  "(2)" = country,
+  "(3)" = full
+)
+
+trust_table <- reg_table(
+  models,
+  labels = labels,
+  note = "Note: OLS. Standard errors clustered by country.",
+  vcov = ~cntry,
+  gof_function = country_row
+)
+trust_table
+```
+
+- one name per model: the table takes the list, a plot takes the one you need, such as `full`
+- every formula written out, so each model can be read by itself. [`update()`](https://rdrr.io/r/stats/update.html) saves typing, but does not keep N the same: that is what `model_dat` is for
+- all models use `model_dat`, so the columns can be compared
+- TODO: one sentence on what the table shows; survey weights in a footnote
+
+Check the model before you report it. {easystats} does that in one line, with a page of plots:
+
+```r
+performance::check_model(full)
+```
+
+- {modelsummary} is built on two packages of {easystats}: {parameters} for the coefficients, {performance} for the fit
+- TODO: show the plots, or one check as text?
+
+The same models in APA style:
+
+```{r}
+#| label: tbl-apa
+#| tbl-cap: "The Same Models in APA Style"
+reg_table(
+  models,
+  labels = labels,
+  note = "Note: OLS. 95% CI in brackets, p in parentheses.",
+  apa = TRUE,
+  vcov = ~cntry,
+  gof_function = country_row
+)
+```
+
+## Into the LaTeX paper
+
+- R writes only the table; caption and label stay in the paper
+
+```r
+trust_table |>
+  theme_latex(environment_table = FALSE) |>
+  save_tt(
+    here::here("tables/trust-education.tex"),
+    overwrite = TRUE
+  )
+```
+
+What goes into the preamble, once:
+
+```{.latex filename="main.tex"}
+% these two only with pdfLaTeX
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usepackage{tabularray}
+\UseTblrLibrary{siunitx}
+```
+
+And where the table goes, in the results section:
+
+```{.latex filename="sections/03-results.tex"}
+\section{Results}
+
+People with more education trust politicians more
+(table~\ref{tab:trust-education}, model 1).
+
+\begin{table}
+  \centering
+  \caption{Education and Trust in Politicians}
+  \label{tab:trust-education}
+  \input{tables/trust-education}
+\end{table}
+```
+
+- `\ref{tab:trust-education}` prints the number of the table with `\label{tab:trust-education}`, so it stays right when tables move. The label comes after the caption: before it, you get the number of the section
+- one name everywhere: `trust-education` is the file, `tab:trust-education` the LaTeX label, `tbl-trust-education` the Quarto label. Outcome first, then the main variable. `tab:` is the [usual prefix](https://latexref.xyz/_005clabel.html) in LaTeX; Quarto needs `tbl-`, lowercase, and no underscores
+- `~` keeps "table" and its number on one line; lowercase "table" is APSA style
+- one file per section (IMRD): `main.tex` loads them with `\input{sections/03-results}`. The path to the table still starts at `main.tex`, not at the section
+- two traps, both found while testing: without `T1`, "p < .05" prints as "p ¡ .05"; an unescaped `%` in the note breaks the document. So the function leaves all escaping to `format_tt()`, for every format
+- `lmodern` belongs to `T1`: without it, TinyTeX puts blurry bitmap fonts into the PDF
+- TODO: the note is only as wide as the table, so with one model it wraps a lot
+- TODO: Overleaf: does it have a new enough tabularray? How to sync `tables/`
+- TODO: a real minus sign and decimal alignment; `align = "d"` fails on the "Yes"/"No" row
+
+## On a website
+
+- the same call works in a Quarto file, for HTML and PDF (tested with both, LuaLaTeX and pdfLaTeX): no saved file and no preamble needed
+
+````markdown
+```{{r}}
+#| label: tbl-trust-education
+#| tbl-cap: "Education and Trust in Politicians"
+trust_table
+```
+
+As @tbl-trust-education shows, …
+````
+
+- `label` has to start with `tbl-`; then `@tbl-trust-education` becomes a numbered link
+- APSA wants "table 1" in lowercase: `crossref: tbl-prefix: table` in the YAML header
+
+## Make it reproducible
+
+- one script from data to `tables/`, so a new dataset means one run
+- journals check: APSR and AJPS both rerun the code before they publish
+- TODO: {targets} or just a script? Keep it simple
+
+## Working with an agent
+
+- {modelsummary} and {tinytable} have no `llms.txt`; {btw} lets an agent read the help pages of the version you have installed
+- TinyTeX leaves out the LaTeX manuals. TODO: test how to add the one for tabularray
+- lines for `CLAUDE.md`:
+
+```text
+- Regression tables come from reg_table() in R/tables.R.
+- Never edit files in tables/. Change the code, run it again.
+- Read the help page before using a tinytable argument.
+- After a change, compile the paper and look at the table.
+```

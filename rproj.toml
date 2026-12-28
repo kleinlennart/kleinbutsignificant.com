@@ -25,6 +25,8 @@ duckdb = "*"
 duckplyr = "*"
 dbplyr = "*"
 countrycode = "*"
+modelsummary = "*"
+sandwich = "*"
 
 [dependency-groups.dev]
 btw = "*"
