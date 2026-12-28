@@ -11,6 +11,10 @@ npm-debug.log*
 pnpm-debug.log*
 .vercel/
 
+## Playwright
+test-results/
+playwright-report/
+
 ## R
 .Rproj.user
 .Rhistory
