@@ -18,6 +18,9 @@ ragg = "*"
 systemfonts = "*"
 glue = "*"
 here = "*"
+nanoparquet = "*"
+haven = "*"
+readxl = "*"
 
 [dependency-groups.dev]
 btw = "*"

@@ -30,6 +30,10 @@ name = "glue"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "haven"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "here"
 constraint = "*"
 
@@ -42,6 +46,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "nanoparquet"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "paletteer"
 constraint = "*"
 
@@ -51,6 +59,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "ragg"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "readxl"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -2401,6 +2413,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "fe855e84941126c272d5a0ae39b14f1c92d7076550d7be627389d452b7d61bd4" }
 
 [[targets.packages]]
+package = "nanoparquet"
+version = "0.5.2"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-09-17/bin/macosx/sonoma-arm64/contrib/4.6/nanoparquet_0.5.2.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/nanoparquet_0.5.2-1b7b2120.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "c9a462cf175f88a02c507e9b53a0c41be0a9c27cd71b3e7cddc61858541094b0" }
+
+[[targets.packages]]
 package = "fontawesome"
 version = "0.5.3"
 binary = true
@@ -2536,6 +2559,10 @@ name = "glue"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "haven"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "here"
 constraint = "*"
 
@@ -2548,6 +2575,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "nanoparquet"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "paletteer"
 constraint = "*"
 
@@ -2557,6 +2588,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "ragg"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "readxl"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -4928,6 +4963,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "fe855e84941126c272d5a0ae39b14f1c92d7076550d7be627389d452b7d61bd4" }
 
 [[targets.packages]]
+package = "nanoparquet"
+version = "0.5.2"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-09-17/src/contrib/nanoparquet_0.5.2.tar.gz"]
+target = "src/nanoparquet_0.5.2-1b7b2120.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "c9a462cf175f88a02c507e9b53a0c41be0a9c27cd71b3e7cddc61858541094b0" }
+
+[[targets.packages]]
 package = "fontawesome"
 version = "0.5.3"
 binary = false
@@ -5065,6 +5111,10 @@ name = "glue"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "haven"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "here"
 constraint = "*"
 
@@ -5077,6 +5127,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "nanoparquet"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "paletteer"
 constraint = "*"
 
@@ -5086,6 +5140,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "ragg"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "readxl"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -7425,6 +7483,17 @@ groups = ["main"]
 metadata = { RemoteHash = "cbcf0671dd551a0ceacc8f88d83c0bb6cdc967d0f817dc4c211f78fdb536b188" }
 
 [[targets.packages]]
+package = "nanoparquet"
+version = "0.5.2"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-09-17/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/nanoparquet_0.5.2.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/nanoparquet_0.5.2-1b7b2120.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "c9a462cf175f88a02c507e9b53a0c41be0a9c27cd71b3e7cddc61858541094b0" }
+
+[[targets.packages]]
 package = "sessioninfo"
 version = "1.2.4"
 binary = true
@@ -7571,6 +7640,10 @@ name = "glue"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "haven"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "here"
 constraint = "*"
 
@@ -7583,6 +7656,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "nanoparquet"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "paletteer"
 constraint = "*"
 
@@ -7592,6 +7669,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "ragg"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "readxl"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -9929,6 +10010,17 @@ sources = ["https://p3m.dev/cran/2026-02-12/bin/windows/contrib/4.6/dtplyr_1.3.3
 target = "bin/windows/4.6/dtplyr_1.3.3-9a8e0550.zip"
 groups = ["main"]
 metadata = { RemoteHash = "cbcf0671dd551a0ceacc8f88d83c0bb6cdc967d0f817dc4c211f78fdb536b188" }
+
+[[targets.packages]]
+package = "nanoparquet"
+version = "0.5.2"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-09-17/bin/windows/contrib/4.6/nanoparquet_0.5.2.zip"]
+target = "bin/windows/4.6/nanoparquet_0.5.2-1b7b2120.zip"
+groups = ["main"]
+metadata = { RemoteHash = "c9a462cf175f88a02c507e9b53a0c41be0a9c27cd71b3e7cddc61858541094b0" }
 
 [[targets.packages]]
 package = "sessioninfo"
