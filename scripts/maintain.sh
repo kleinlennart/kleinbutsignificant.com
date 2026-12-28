@@ -34,7 +34,20 @@ uv sync
 ## R (knitr engine for Quarto)
 rig proj lock --upgrade
 rig proj sync
-rig audit || true # reports only; CI and Dependabot don't cover R
+
+## Reports: these never stop the run, so read their output
+report() {
+  echo "── $*"
+  "$@" || echo "▲ $*: see above"
+}
+report pnpm doctor
+report pnpm peers check
+report pnpm audit
+report uv pip check
+report uv audit --locked
+report rig audit # CI and Dependabot don't cover R
+report rig proj scan --check # R packages used in posts but missing from rproj.toml
+report gh actions-lock --verify
 
 ## Sanity check
 uv run quarto check # Quarto, Chrome, and a test render with R and with Python
