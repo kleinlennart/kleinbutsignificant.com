@@ -1,5 +1,9 @@
 version = 7
 
+[tool.rig]
+exclude-newer = "2026-12-21"
+exclude-newer-span = "7 days"
+
 [[tool.rig.repository]]
 name = "bioc"
 metadata = "https://ppm-bioc.r-pkg.org/%v"
@@ -179,20 +183,6 @@ groups = [
 metadata = { RemoteHash = "61841e3e6edba056a88355a3f1d6698ab8d5d9cb3c05f2af0ec5a44ab516f8ee" }
 
 [[targets.packages]]
-package = "curl"
-version = "8.2.0"
-binary = true
-platform = "aarch64-apple-darwin"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-11-24/bin/macosx/sonoma-arm64/contrib/4.6/curl_8.2.0.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/curl_8.2.0-212aa891.tgz"
-groups = [
-    "dev",
-    "main",
-]
-metadata = { RemoteHash = "9e62dcbb9b9f2a3b1e0df798ce1de83e7c3d05c52d77fa0afa1b0d780691068f" }
-
-[[targets.packages]]
 package = "desc"
 version = "1.4.3"
 binary = true
@@ -236,6 +226,20 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "75eb910c82b350ec33f094779da0f87bff154c232e4ae39c9896a9b89f3ac82d" }
+
+[[targets.packages]]
+package = "curl"
+version = "8.2.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-11-24/bin/macosx/sonoma-arm64/contrib/4.6/curl_8.2.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/curl_8.2.0-212aa891.tgz"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "9e62dcbb9b9f2a3b1e0df798ce1de83e7c3d05c52d77fa0afa1b0d780691068f" }
 
 [[targets.packages]]
 package = "Rcpp"
@@ -605,10 +609,10 @@ dependencies = [
     "textshaping",
     "systemfonts",
 ]
-sources = ["https://p3m.dev/cran/2026-11-22/bin/macosx/sonoma-arm64/contrib/4.6/ragg_1.5.2.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/ragg_1.5.2-340e1105.tgz"
+sources = ["https://p3m.dev/cran/2026-12-04/bin/macosx/sonoma-arm64/contrib/4.6/ragg_1.5.2.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/ragg_1.5.2-fbdd74af.tgz"
 groups = ["main"]
-metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.4=37ab91209edbfe2273c5a8e0928183ce4b6177382189493aaef99b04ef1661de, textshaping@1.1.0=2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7" }
+metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.5=7b140ba53bb16433bc93910e3de648ccc960667a4d2ae5f42c88f7dd5ecd332e, textshaping@1.1.0=2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7" }
 
 [[targets.packages]]
 package = "lattice"
@@ -971,27 +975,27 @@ metadata = { RemoteHash = "94ebd506e9ccf3bf25318be6a182f8f89c3669a77b41864a0b9db
 [[targets.packages]]
 package = "selectr"
 version = "0.8-1"
-binary = false
-platform = "source"
+binary = true
+platform = "aarch64-apple-darwin"
 dependencies = []
-sources = ["https://p3m.dev/cran/2026-11-27/src/contrib/selectr_0.8-1.tar.gz"]
-target = "src/selectr_0.8-1-27182c1a.tar.gz"
+sources = ["https://p3m.dev/cran/2026-11-27/bin/macosx/sonoma-arm64/contrib/4.6/selectr_0.8-1.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/selectr_0.8-1-27182c1a.tgz"
 groups = ["main"]
 metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
 
 [[targets.packages]]
-package = "brio"
-version = "1.1.5"
+package = "cellranger"
+version = "1.1.0"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = []
-sources = ["https://p3m.dev/cran/2024-04-25/bin/macosx/sonoma-arm64/contrib/4.6/brio_1.1.5.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/brio_1.1.5-f71d930d.tgz"
-groups = [
-    "dev",
-    "main",
+dependencies = [
+    "rematch",
+    "tibble",
 ]
-metadata = { RemoteHash = "a9f22335ea39039de25bb27bccd5ff1ffb2b743579b31d150b6b91c9ea81d0b8" }
+sources = ["https://p3m.dev/cran/2017-10-10/bin/macosx/sonoma-arm64/contrib/4.6/cellranger_1.1.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/cellranger_1.1.0-0f3ab431.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "5d38f288c752bbb9cea6ff830b8388bdd65a8571fd82d8d96064586bd588cf99" }
 
 [[targets.packages]]
 package = "rlang"
@@ -1008,18 +1012,18 @@ groups = [
 metadata = { RemoteHash = "80aa537d49e72265f443a15e8936128af583caa5e572086518b503cbf064279c" }
 
 [[targets.packages]]
-package = "cellranger"
-version = "1.1.0"
+package = "brio"
+version = "1.1.5"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = [
-    "rematch",
-    "tibble",
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-04-25/bin/macosx/sonoma-arm64/contrib/4.6/brio_1.1.5.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/brio_1.1.5-f71d930d.tgz"
+groups = [
+    "dev",
+    "main",
 ]
-sources = ["https://p3m.dev/cran/2017-10-10/bin/macosx/sonoma-arm64/contrib/4.6/cellranger_1.1.0.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/cellranger_1.1.0-0f3ab431.tgz"
-groups = ["main"]
-metadata = { RemoteHash = "5d38f288c752bbb9cea6ff830b8388bdd65a8571fd82d8d96064586bd588cf99" }
+metadata = { RemoteHash = "a9f22335ea39039de25bb27bccd5ff1ffb2b743579b31d150b6b91c9ea81d0b8" }
 
 [[targets.packages]]
 package = "modelbased"
@@ -1196,15 +1200,30 @@ groups = ["main"]
 metadata = { RemoteHash = "fe9cbfe99dd7731a0a2a310900d999f80e7486775b67f3f8f388c30737faf7bb" }
 
 [[targets.packages]]
-package = "yaml12"
-version = "0.2.0"
+package = "vroom"
+version = "1.7.1"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-08-26/bin/macosx/sonoma-arm64/contrib/4.6/yaml12_0.2.0.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/yaml12_0.2.0-25e0b97e.tgz"
-groups = ["dev"]
-metadata = { RemoteHash = "a8a1d28aacd448520db73692b0d6b18adbb156b46b19bfa3a712bfef8f9777cd" }
+dependencies = [
+    "hms",
+    "glue",
+    "withr",
+    "crayon",
+    "cli",
+    "tidyselect",
+    "rlang",
+    "progress",
+    "tibble",
+    "lifecycle",
+    "tzdb",
+    "cpp11",
+    "vctrs",
+    "bit64",
+]
+sources = ["https://p3m.dev/cran/2026-05-07/bin/macosx/sonoma-arm64/contrib/4.6/vroom_1.7.1.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/vroom_1.7.1-f9607aa3.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "7d64f6227fdac3ee64c506654bb1d919e407f92fc2d0d5a2398dbb83001e8790", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, progress@1.2.3=ea2b079b894de85c3ab12088c9c52aec06432245047a961d5b4b8aa6889f9276, tzdb@0.5.0=380d5237dbfa722fddb7d1d9ad8520a2b26331dbbb77d51850ded332fcf347db" }
 
 [[targets.packages]]
 package = "readr"
@@ -1232,30 +1251,15 @@ groups = ["main"]
 metadata = { RemoteHash = "8025d797c183e12ad5ebe4af891dbcb5a8e9bd53aa4765006eb25a07f9a9f473", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, tzdb@0.5.0=380d5237dbfa722fddb7d1d9ad8520a2b26331dbbb77d51850ded332fcf347db" }
 
 [[targets.packages]]
-package = "vroom"
-version = "1.7.1"
+package = "yaml12"
+version = "0.2.0"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = [
-    "hms",
-    "glue",
-    "withr",
-    "crayon",
-    "cli",
-    "tidyselect",
-    "rlang",
-    "progress",
-    "tibble",
-    "lifecycle",
-    "tzdb",
-    "cpp11",
-    "vctrs",
-    "bit64",
-]
-sources = ["https://p3m.dev/cran/2026-05-07/bin/macosx/sonoma-arm64/contrib/4.6/vroom_1.7.1.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/vroom_1.7.1-f9607aa3.tgz"
-groups = ["main"]
-metadata = { RemoteHash = "7d64f6227fdac3ee64c506654bb1d919e407f92fc2d0d5a2398dbb83001e8790", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, progress@1.2.3=ea2b079b894de85c3ab12088c9c52aec06432245047a961d5b4b8aa6889f9276, tzdb@0.5.0=380d5237dbfa722fddb7d1d9ad8520a2b26331dbbb77d51850ded332fcf347db" }
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-08-26/bin/macosx/sonoma-arm64/contrib/4.6/yaml12_0.2.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/yaml12_0.2.0-25e0b97e.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "a8a1d28aacd448520db73692b0d6b18adbb156b46b19bfa3a712bfef8f9777cd" }
 
 [[targets.packages]]
 package = "farver"
@@ -1335,7 +1339,7 @@ metadata = { RemoteHash = "3672daf73f7f0238a2c547dce5d4fb31e50235bca796c710d6f7c
 
 [[targets.packages]]
 package = "systemfonts"
-version = "1.3.4"
+version = "1.3.5"
 binary = true
 platform = "aarch64-apple-darwin"
 dependencies = [
@@ -1344,10 +1348,10 @@ dependencies = [
     "jsonlite",
     "cpp11",
 ]
-sources = ["https://p3m.dev/cran/2026-11-22/bin/macosx/sonoma-arm64/contrib/4.6/systemfonts_1.3.4.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/systemfonts_1.3.4-f4b09f16.tgz"
+sources = ["https://p3m.dev/cran/2026-12-04/bin/macosx/sonoma-arm64/contrib/4.6/systemfonts_1.3.5.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/systemfonts_1.3.5-b86107b7.tgz"
 groups = ["main"]
-metadata = { RemoteHash = "37ab91209edbfe2273c5a8e0928183ce4b6177382189493aaef99b04ef1661de", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+metadata = { RemoteHash = "7b140ba53bb16433bc93910e3de648ccc960667a4d2ae5f42c88f7dd5ecd332e", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
 package = "rprojroot"
@@ -1650,21 +1654,6 @@ groups = [
 metadata = { RemoteHash = "19308618da485818f69dcfeeadd2ddc81d43a736a74519df7b3fd98e13128afd" }
 
 [[targets.packages]]
-package = "conflicted"
-version = "1.2.0"
-binary = true
-platform = "aarch64-apple-darwin"
-dependencies = [
-    "cli",
-    "memoise",
-    "rlang",
-]
-sources = ["https://p3m.dev/cran/2023-02-02/bin/macosx/sonoma-arm64/contrib/4.6/conflicted_1.2.0.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/conflicted_1.2.0-8c77fe93.tgz"
-groups = ["main"]
-metadata = { RemoteHash = "c99b86bb52da3e7d1f4d96d70c77304d0434db5bd906edd8d743e89ac9223088" }
-
-[[targets.packages]]
 package = "stringr"
 version = "1.6.0"
 binary = true
@@ -1685,6 +1674,21 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "24f2fc5df980a7eb888659e22b9744d2316c558624015c7a7cd8c3ce3e370064" }
+
+[[targets.packages]]
+package = "conflicted"
+version = "1.2.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "cli",
+    "memoise",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2023-02-02/bin/macosx/sonoma-arm64/contrib/4.6/conflicted_1.2.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/conflicted_1.2.0-8c77fe93.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "c99b86bb52da3e7d1f4d96d70c77304d0434db5bd906edd8d743e89ac9223088" }
 
 [[targets.packages]]
 package = "googledrive"
@@ -1932,25 +1936,6 @@ groups = [
 metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
-package = "vctrs"
-version = "0.7.3"
-binary = true
-platform = "aarch64-apple-darwin"
-dependencies = [
-    "cli",
-    "glue",
-    "lifecycle",
-    "rlang",
-]
-sources = ["https://p3m.dev/cran/2026-04-12/bin/macosx/sonoma-arm64/contrib/4.6/vctrs_0.7.3.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/vctrs_0.7.3-fd6ec28d.tgz"
-groups = [
-    "dev",
-    "main",
-]
-metadata = { RemoteHash = "b45078413e06ac624dddb7221a3a43908b405c8abec09822cb86638d30b0435b" }
-
-[[targets.packages]]
 package = "tidyverse"
 version = "2.0.0"
 binary = true
@@ -1991,6 +1976,25 @@ sources = ["https://p3m.dev/cran/2023-02-24/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/tidyverse_2.0.0-d74370da.tgz"
 groups = ["main"]
 metadata = { RemoteHash = "3d3c2d135056333247d309d1c2cc98cc0d87e2c781f4c6fbceab28d28c0728e5" }
+
+[[targets.packages]]
+package = "vctrs"
+version = "0.7.3"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "cli",
+    "glue",
+    "lifecycle",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2026-04-12/bin/macosx/sonoma-arm64/contrib/4.6/vctrs_0.7.3.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/vctrs_0.7.3-fd6ec28d.tgz"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "b45078413e06ac624dddb7221a3a43908b405c8abec09822cb86638d30b0435b" }
 
 [[targets.packages]]
 package = "skimr"
@@ -2152,10 +2156,10 @@ dependencies = [
     "cpp11",
     "systemfonts",
 ]
-sources = ["https://p3m.dev/cran/2026-11-22/bin/macosx/sonoma-arm64/contrib/4.6/textshaping_1.1.0.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/textshaping_1.1.0-eee31a00.tgz"
+sources = ["https://p3m.dev/cran/2026-12-04/bin/macosx/sonoma-arm64/contrib/4.6/textshaping_1.1.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/textshaping_1.1.0-08e016e4.tgz"
 groups = ["main"]
-metadata = { RemoteHash = "2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.4=37ab91209edbfe2273c5a8e0928183ce4b6177382189493aaef99b04ef1661de" }
+metadata = { RemoteHash = "2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.5=7b140ba53bb16433bc93910e3de648ccc960667a4d2ae5f42c88f7dd5ecd332e" }
 
 [[targets.packages]]
 package = "frontmatter"
@@ -2758,34 +2762,6 @@ groups = ["main"]
 metadata = { RemoteHash = "a5cbe79f347b1dba58de38197b655664d92523e5b521dc0026a3190b15624819" }
 
 [[targets.packages]]
-package = "patchwork"
-version = "1.3.2"
-binary = false
-platform = "source"
-dependencies = [
-    "ggplot2",
-    "gtable",
-    "cli",
-    "farver",
-    "rlang",
-]
-sources = ["https://p3m.dev/cran/2025-08-26/src/contrib/patchwork_1.3.2.tar.gz"]
-target = "src/patchwork_1.3.2-74022778.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "0ec469acfd69d1a4f1a6317c861e6bf000f768c2d5047e3aed6713df9afe27eb" }
-
-[[targets.packages]]
-package = "datawizard"
-version = "1.5.0"
-binary = false
-platform = "source"
-dependencies = ["insight"]
-sources = ["https://p3m.dev/cran/2026-11-05/src/contrib/datawizard_1.5.0.tar.gz"]
-target = "src/datawizard_1.5.0-426c85b5.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
-
-[[targets.packages]]
 package = "cli"
 version = "3.6.6"
 binary = false
@@ -2812,6 +2788,34 @@ sources = ["https://p3m.dev/cran/2026-03-06/src/contrib/later_1.4.8.tar.gz"]
 target = "src/later_1.4.8-edc056f1.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "ce5d88b3fd1df409eaa21aa53bf20b1a9331f75cd69e7e9b2a27b40d2290d219", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
+[[targets.packages]]
+package = "datawizard"
+version = "1.5.0"
+binary = false
+platform = "source"
+dependencies = ["insight"]
+sources = ["https://p3m.dev/cran/2026-11-05/src/contrib/datawizard_1.5.0.tar.gz"]
+target = "src/datawizard_1.5.0-426c85b5.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
+
+[[targets.packages]]
+package = "patchwork"
+version = "1.3.2"
+binary = false
+platform = "source"
+dependencies = [
+    "ggplot2",
+    "gtable",
+    "cli",
+    "farver",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2025-08-26/src/contrib/patchwork_1.3.2.tar.gz"]
+target = "src/patchwork_1.3.2-74022778.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "0ec469acfd69d1a4f1a6317c861e6bf000f768c2d5047e3aed6713df9afe27eb" }
 
 [[targets.packages]]
 package = "crayon"
@@ -3410,6 +3414,20 @@ groups = ["dev"]
 metadata = { RemoteHash = "0deaf4e6caeed17c7430e754990eda0113c9c8c8ac7a04395342f31fdd1852a2" }
 
 [[targets.packages]]
+package = "cellranger"
+version = "1.1.0"
+binary = false
+platform = "source"
+dependencies = [
+    "rematch",
+    "tibble",
+]
+sources = ["https://p3m.dev/cran/2017-10-10/src/contrib/cellranger_1.1.0.tar.gz"]
+target = "src/cellranger_1.1.0-0f3ab431.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "5d38f288c752bbb9cea6ff830b8388bdd65a8571fd82d8d96064586bd588cf99" }
+
+[[targets.packages]]
 package = "modelbased"
 version = "0.19.0"
 binary = false
@@ -3424,20 +3442,6 @@ sources = ["https://p3m.dev/cran/2026-11-23/src/contrib/modelbased_0.19.0.tar.gz
 target = "src/modelbased_0.19.0-a660f3e9.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "162e6c4789f4abb6a97f161b26bbd0348173e37320bc6ff408bfd7f31fbf65c1" }
-
-[[targets.packages]]
-package = "cellranger"
-version = "1.1.0"
-binary = false
-platform = "source"
-dependencies = [
-    "rematch",
-    "tibble",
-]
-sources = ["https://p3m.dev/cran/2017-10-10/src/contrib/cellranger_1.1.0.tar.gz"]
-target = "src/cellranger_1.1.0-0f3ab431.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "5d38f288c752bbb9cea6ff830b8388bdd65a8571fd82d8d96064586bd588cf99" }
 
 [[targets.packages]]
 package = "repr"
@@ -3589,17 +3593,6 @@ system_requirements = "Cargo (Rust's package manager), rustc >= 1.71.0, xz. On W
 metadata = { RemoteHash = "a8a1d28aacd448520db73692b0d6b18adbb156b46b19bfa3a712bfef8f9777cd" }
 
 [[targets.packages]]
-package = "farver"
-version = "2.1.2"
-binary = false
-platform = "source"
-dependencies = []
-sources = ["https://p3m.dev/cran/2024-05-14/src/contrib/farver_2.1.2.tar.gz"]
-target = "src/farver_2.1.2-473ba4c4.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "528823b95daab4566137711f1c842027a952bea1b2ae6ff098e2ca512b17fe25" }
-
-[[targets.packages]]
 package = "readr"
 version = "2.2.0"
 binary = false
@@ -3649,6 +3642,17 @@ sources = ["https://p3m.dev/cran/2026-04-01/src/contrib/vroom_1.7.1.tar.gz"]
 target = "src/vroom_1.7.1-0a78d83a.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "7d64f6227fdac3ee64c506654bb1d919e407f92fc2d0d5a2398dbb83001e8790", RemoteLinkingToHashes = "tzdb@0.5.0=380d5237dbfa722fddb7d1d9ad8520a2b26331dbbb77d51850ded332fcf347db, cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, progress@1.2.3=ea2b079b894de85c3ab12088c9c52aec06432245047a961d5b4b8aa6889f9276" }
+
+[[targets.packages]]
+package = "farver"
+version = "2.1.2"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-05-14/src/contrib/farver_2.1.2.tar.gz"]
+target = "src/farver_2.1.2-473ba4c4.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "528823b95daab4566137711f1c842027a952bea1b2ae6ff098e2ca512b17fe25" }
 
 [[targets.packages]]
 package = "tidyselect"
@@ -4304,6 +4308,20 @@ groups = [
 metadata = { RemoteHash = "56102222347f91ef0446dfb203016ff5935d6d6b0bff3b8776673c5e46a94baf" }
 
 [[targets.packages]]
+package = "cpp11"
+version = "0.5.5"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-05-07/src/contrib/cpp11_0.5.5.tar.gz"]
+target = "src/cpp11_0.5.5-73034f81.tar.gz"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+
+[[targets.packages]]
 package = "vctrs"
 version = "0.7.3"
 binary = false
@@ -4365,20 +4383,6 @@ groups = ["main"]
 metadata = { RemoteHash = "3d3c2d135056333247d309d1c2cc98cc0d87e2c781f4c6fbceab28d28c0728e5" }
 
 [[targets.packages]]
-package = "cpp11"
-version = "0.5.5"
-binary = false
-platform = "source"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-05-07/src/contrib/cpp11_0.5.5.tar.gz"]
-target = "src/cpp11_0.5.5-73034f81.tar.gz"
-groups = [
-    "dev",
-    "main",
-]
-metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
-
-[[targets.packages]]
 package = "skimr"
 version = "2.2.2"
 binary = false
@@ -4417,32 +4421,6 @@ groups = [
 metadata = { RemoteHash = "3fcfca6f950dadeb9448bcf17ba51d21a0f891130d5196e469085e6cc78c9a31" }
 
 [[targets.packages]]
-package = "performance"
-version = "0.20.0"
-binary = false
-platform = "source"
-dependencies = [
-    "bayestestR",
-    "datawizard",
-    "insight",
-]
-sources = ["https://p3m.dev/cran/2026-11-21/src/contrib/performance_0.20.0.tar.gz"]
-target = "src/performance_0.20.0-c869ab0f.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "37fd1d590fd4a4d6caaa4732ca78f9568fa5847366c6e2a0f3d62b879c391bdf" }
-
-[[targets.packages]]
-package = "coro"
-version = "1.1.0"
-binary = false
-platform = "source"
-dependencies = ["rlang"]
-sources = ["https://p3m.dev/cran/2024-11-06/src/contrib/coro_1.1.0.tar.gz"]
-target = "src/coro_1.1.0-1d04dd14.tar.gz"
-groups = ["dev"]
-metadata = { RemoteHash = "6c9a498006a8ead71ce1a12c492d663481e88cb6805b52bfb1cd688248716acf" }
-
-[[targets.packages]]
 package = "tidyr"
 version = "1.3.2"
 binary = false
@@ -4468,6 +4446,32 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "04c0e6daf0af682af73763a42c027d7171761cdbdbf9ff7a77a0e421343d665a", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+
+[[targets.packages]]
+package = "coro"
+version = "1.1.0"
+binary = false
+platform = "source"
+dependencies = ["rlang"]
+sources = ["https://p3m.dev/cran/2024-11-06/src/contrib/coro_1.1.0.tar.gz"]
+target = "src/coro_1.1.0-1d04dd14.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "6c9a498006a8ead71ce1a12c492d663481e88cb6805b52bfb1cd688248716acf" }
+
+[[targets.packages]]
+package = "performance"
+version = "0.20.0"
+binary = false
+platform = "source"
+dependencies = [
+    "bayestestR",
+    "datawizard",
+    "insight",
+]
+sources = ["https://p3m.dev/cran/2026-11-21/src/contrib/performance_0.20.0.tar.gz"]
+target = "src/performance_0.20.0-c869ab0f.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "37fd1d590fd4a4d6caaa4732ca78f9568fa5847366c6e2a0f3d62b879c391bdf" }
 
 [[targets.packages]]
 package = "ggplot2"
@@ -4969,20 +4973,6 @@ groups = [
 metadata = { RemoteHash = "550839fc2ae5d865db475ba2c1714144f07fa0c052c72135b0e4a70287492e21" }
 
 [[targets.packages]]
-package = "curl"
-version = "8.2.0"
-binary = true
-platform = "x86_64-unknown-linux-gnu"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-11-24/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/curl_8.2.0.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/curl_8.2.0-212aa891.tar.gz"
-groups = [
-    "dev",
-    "main",
-]
-metadata = { RemoteHash = "9e62dcbb9b9f2a3b1e0df798ce1de83e7c3d05c52d77fa0afa1b0d780691068f" }
-
-[[targets.packages]]
 package = "jsonlite"
 version = "2.0.0"
 binary = true
@@ -4995,6 +4985,20 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "75eb910c82b350ec33f094779da0f87bff154c232e4ae39c9896a9b89f3ac82d" }
+
+[[targets.packages]]
+package = "curl"
+version = "8.2.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-11-24/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/curl_8.2.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/curl_8.2.0-212aa891.tar.gz"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "9e62dcbb9b9f2a3b1e0df798ce1de83e7c3d05c52d77fa0afa1b0d780691068f" }
 
 [[targets.packages]]
 package = "Rcpp"
@@ -5161,17 +5165,6 @@ groups = [
 metadata = { RemoteHash = "b2b58d6dd82f5798b335e39c00591686a01fd3e94399ef898e146173e36f18f9" }
 
 [[targets.packages]]
-package = "datawizard"
-version = "1.5.0"
-binary = true
-platform = "x86_64-unknown-linux-gnu"
-dependencies = ["insight"]
-sources = ["https://p3m.dev/cran/2026-11-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/datawizard_1.5.0.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/datawizard_1.5.0-426c85b5.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
-
-[[targets.packages]]
 package = "later"
 version = "1.4.8"
 binary = true
@@ -5184,6 +5177,17 @@ sources = ["https://p3m.dev/cran/2026-07-06/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/later_1.4.8-65d05100.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "ce5d88b3fd1df409eaa21aa53bf20b1a9331f75cd69e7e9b2a27b40d2290d219", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
+[[targets.packages]]
+package = "datawizard"
+version = "1.5.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = ["insight"]
+sources = ["https://p3m.dev/cran/2026-11-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/datawizard_1.5.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/datawizard_1.5.0-426c85b5.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
 
 [[targets.packages]]
 package = "patchwork"
@@ -5345,20 +5349,6 @@ groups = ["main"]
 metadata = { RemoteHash = "fe31b35031020d8c0b4c7bc18770feefc0100618dd4a38da9be126bb6439361e" }
 
 [[targets.packages]]
-package = "ragg"
-version = "1.5.2"
-binary = true
-platform = "x86_64-unknown-linux-gnu"
-dependencies = [
-    "textshaping",
-    "systemfonts",
-]
-sources = ["https://p3m.dev/cran/2026-11-17/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/ragg_1.5.2.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/ragg_1.5.2-f4469ffd.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31, textshaping@1.0.5=12209d5535884b8b49bb56de10996cd797f806f44c691eefae2e8eb9786443dd" }
-
-[[targets.packages]]
 package = "fansi"
 version = "1.0.7"
 binary = true
@@ -5368,6 +5358,20 @@ sources = ["https://p3m.dev/cran/2025-11-20/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/fansi_1.0.7-68d46f47.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "32a43f073aeb5c1d31c804014b95c2cb644bb4132119fcea313838b7ea4eb792" }
+
+[[targets.packages]]
+package = "ragg"
+version = "1.5.2"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "textshaping",
+    "systemfonts",
+]
+sources = ["https://p3m.dev/cran/2026-12-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/ragg_1.5.2.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/ragg_1.5.2-fbdd74af.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.5=7b140ba53bb16433bc93910e3de648ccc960667a4d2ae5f42c88f7dd5ecd332e, textshaping@1.1.0=2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7" }
 
 [[targets.packages]]
 package = "lattice"
@@ -5730,11 +5734,11 @@ metadata = { RemoteHash = "94ebd506e9ccf3bf25318be6a182f8f89c3669a77b41864a0b9db
 [[targets.packages]]
 package = "selectr"
 version = "0.8-1"
-binary = false
-platform = "source"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
 dependencies = []
-sources = ["https://p3m.dev/cran/2026-11-27/src/contrib/selectr_0.8-1.tar.gz"]
-target = "src/selectr_0.8-1-27182c1a.tar.gz"
+sources = ["https://p3m.dev/cran/2026-11-27/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/selectr_0.8-1.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/selectr_0.8-1-27182c1a.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
 
@@ -6094,7 +6098,7 @@ metadata = { RemoteHash = "3672daf73f7f0238a2c547dce5d4fb31e50235bca796c710d6f7c
 
 [[targets.packages]]
 package = "systemfonts"
-version = "1.3.3"
+version = "1.3.5"
 binary = true
 platform = "x86_64-unknown-linux-gnu"
 dependencies = [
@@ -6103,10 +6107,10 @@ dependencies = [
     "jsonlite",
     "cpp11",
 ]
-sources = ["https://p3m.dev/cran/2026-11-17/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/systemfonts_1.3.3.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/systemfonts_1.3.3-77582206.tar.gz"
+sources = ["https://p3m.dev/cran/2026-12-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/systemfonts_1.3.5.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/systemfonts_1.3.5-b86107b7.tar.gz"
 groups = ["main"]
-metadata = { RemoteHash = "3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+metadata = { RemoteHash = "7b140ba53bb16433bc93910e3de648ccc960667a4d2ae5f42c88f7dd5ecd332e", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
 package = "rprojroot"
@@ -6409,21 +6413,6 @@ groups = [
 metadata = { RemoteHash = "19308618da485818f69dcfeeadd2ddc81d43a736a74519df7b3fd98e13128afd" }
 
 [[targets.packages]]
-package = "conflicted"
-version = "1.2.0"
-binary = true
-platform = "x86_64-unknown-linux-gnu"
-dependencies = [
-    "cli",
-    "memoise",
-    "rlang",
-]
-sources = ["https://p3m.dev/cran/2023-02-02/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/conflicted_1.2.0.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/conflicted_1.2.0-8c77fe93.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "c99b86bb52da3e7d1f4d96d70c77304d0434db5bd906edd8d743e89ac9223088" }
-
-[[targets.packages]]
 package = "stringr"
 version = "1.6.0"
 binary = true
@@ -6444,6 +6433,21 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "24f2fc5df980a7eb888659e22b9744d2316c558624015c7a7cd8c3ce3e370064" }
+
+[[targets.packages]]
+package = "conflicted"
+version = "1.2.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "cli",
+    "memoise",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2023-02-02/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/conflicted_1.2.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/conflicted_1.2.0-8c77fe93.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "c99b86bb52da3e7d1f4d96d70c77304d0434db5bd906edd8d743e89ac9223088" }
 
 [[targets.packages]]
 package = "googledrive"
@@ -6902,7 +6906,7 @@ metadata = { RemoteHash = "f946601f57b4d90e7d2ea88c55c1516dacb8220cb12a980ba1e0f
 
 [[targets.packages]]
 package = "textshaping"
-version = "1.0.5"
+version = "1.1.0"
 binary = true
 platform = "x86_64-unknown-linux-gnu"
 dependencies = [
@@ -6911,10 +6915,10 @@ dependencies = [
     "cpp11",
     "systemfonts",
 ]
-sources = ["https://p3m.dev/cran/2026-11-17/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/textshaping_1.0.5.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/textshaping_1.0.5-6868738f.tar.gz"
+sources = ["https://p3m.dev/cran/2026-12-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/textshaping_1.1.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/textshaping_1.1.0-08e016e4.tar.gz"
 groups = ["main"]
-metadata = { RemoteHash = "12209d5535884b8b49bb56de10996cd797f806f44c691eefae2e8eb9786443dd", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31" }
+metadata = { RemoteHash = "2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.5=7b140ba53bb16433bc93910e3de648ccc960667a4d2ae5f42c88f7dd5ecd332e" }
 
 [[targets.packages]]
 package = "frontmatter"
@@ -7320,20 +7324,6 @@ groups = [
 metadata = { RemoteHash = "75eb910c82b350ec33f094779da0f87bff154c232e4ae39c9896a9b89f3ac82d" }
 
 [[targets.packages]]
-package = "curl"
-version = "8.2.0"
-binary = true
-platform = "x86_64-w64-mingw32"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-11-24/bin/windows/contrib/4.6/curl_8.2.0.zip"]
-target = "bin/windows/4.6/curl_8.2.0-212aa891.zip"
-groups = [
-    "dev",
-    "main",
-]
-metadata = { RemoteHash = "9e62dcbb9b9f2a3b1e0df798ce1de83e7c3d05c52d77fa0afa1b0d780691068f" }
-
-[[targets.packages]]
 package = "desc"
 version = "1.4.3"
 binary = true
@@ -7363,6 +7353,20 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "550839fc2ae5d865db475ba2c1714144f07fa0c052c72135b0e4a70287492e21" }
+
+[[targets.packages]]
+package = "curl"
+version = "8.2.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-11-24/bin/windows/contrib/4.6/curl_8.2.0.zip"]
+target = "bin/windows/4.6/curl_8.2.0-212aa891.zip"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "9e62dcbb9b9f2a3b1e0df798ce1de83e7c3d05c52d77fa0afa1b0d780691068f" }
 
 [[targets.packages]]
 package = "Rcpp"
@@ -7529,17 +7533,6 @@ groups = [
 metadata = { RemoteHash = "b2b58d6dd82f5798b335e39c00591686a01fd3e94399ef898e146173e36f18f9" }
 
 [[targets.packages]]
-package = "datawizard"
-version = "1.5.0"
-binary = true
-platform = "x86_64-w64-mingw32"
-dependencies = ["insight"]
-sources = ["https://p3m.dev/cran/2026-11-05/bin/windows/contrib/4.6/datawizard_1.5.0.zip"]
-target = "bin/windows/4.6/datawizard_1.5.0-426c85b5.zip"
-groups = ["main"]
-metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
-
-[[targets.packages]]
 package = "later"
 version = "1.4.8"
 binary = true
@@ -7552,6 +7545,17 @@ sources = ["https://p3m.dev/cran/2026-07-06/bin/windows/contrib/4.6/later_1.4.8.
 target = "bin/windows/4.6/later_1.4.8-65d05100.zip"
 groups = ["dev"]
 metadata = { RemoteHash = "ce5d88b3fd1df409eaa21aa53bf20b1a9331f75cd69e7e9b2a27b40d2290d219", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+
+[[targets.packages]]
+package = "datawizard"
+version = "1.5.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["insight"]
+sources = ["https://p3m.dev/cran/2026-11-05/bin/windows/contrib/4.6/datawizard_1.5.0.zip"]
+target = "bin/windows/4.6/datawizard_1.5.0-426c85b5.zip"
+groups = ["main"]
+metadata = { RemoteHash = "3493aadb142e7c581597771c96708583b487160afd6e74bbeacec89a28357f4a" }
 
 [[targets.packages]]
 package = "patchwork"
@@ -7732,10 +7736,10 @@ dependencies = [
     "textshaping",
     "systemfonts",
 ]
-sources = ["https://p3m.dev/cran/2026-11-22/bin/windows/contrib/4.6/ragg_1.5.2.zip"]
-target = "bin/windows/4.6/ragg_1.5.2-340e1105.zip"
+sources = ["https://p3m.dev/cran/2026-12-04/bin/windows/contrib/4.6/ragg_1.5.2.zip"]
+target = "bin/windows/4.6/ragg_1.5.2-fbdd74af.zip"
 groups = ["main"]
-metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.4=37ab91209edbfe2273c5a8e0928183ce4b6177382189493aaef99b04ef1661de, textshaping@1.1.0=2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7" }
+metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.5=7b140ba53bb16433bc93910e3de648ccc960667a4d2ae5f42c88f7dd5ecd332e, textshaping@1.1.0=2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7" }
 
 [[targets.packages]]
 package = "lattice"
@@ -8098,11 +8102,11 @@ metadata = { RemoteHash = "94ebd506e9ccf3bf25318be6a182f8f89c3669a77b41864a0b9db
 [[targets.packages]]
 package = "selectr"
 version = "0.8-1"
-binary = false
-platform = "source"
+binary = true
+platform = "x86_64-w64-mingw32"
 dependencies = []
-sources = ["https://p3m.dev/cran/2026-11-27/src/contrib/selectr_0.8-1.tar.gz"]
-target = "src/selectr_0.8-1-27182c1a.tar.gz"
+sources = ["https://p3m.dev/cran/2026-11-27/bin/windows/contrib/4.6/selectr_0.8-1.zip"]
+target = "bin/windows/4.6/selectr_0.8-1-27182c1a.zip"
 groups = ["main"]
 metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
 
@@ -8462,7 +8466,7 @@ metadata = { RemoteHash = "3672daf73f7f0238a2c547dce5d4fb31e50235bca796c710d6f7c
 
 [[targets.packages]]
 package = "systemfonts"
-version = "1.3.4"
+version = "1.3.5"
 binary = true
 platform = "x86_64-w64-mingw32"
 dependencies = [
@@ -8471,10 +8475,10 @@ dependencies = [
     "jsonlite",
     "cpp11",
 ]
-sources = ["https://p3m.dev/cran/2026-11-22/bin/windows/contrib/4.6/systemfonts_1.3.4.zip"]
-target = "bin/windows/4.6/systemfonts_1.3.4-f4b09f16.zip"
+sources = ["https://p3m.dev/cran/2026-12-04/bin/windows/contrib/4.6/systemfonts_1.3.5.zip"]
+target = "bin/windows/4.6/systemfonts_1.3.5-b86107b7.zip"
 groups = ["main"]
-metadata = { RemoteHash = "37ab91209edbfe2273c5a8e0928183ce4b6177382189493aaef99b04ef1661de", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+metadata = { RemoteHash = "7b140ba53bb16433bc93910e3de648ccc960667a4d2ae5f42c88f7dd5ecd332e", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
 package = "rprojroot"
@@ -8777,21 +8781,6 @@ groups = [
 metadata = { RemoteHash = "19308618da485818f69dcfeeadd2ddc81d43a736a74519df7b3fd98e13128afd" }
 
 [[targets.packages]]
-package = "conflicted"
-version = "1.2.0"
-binary = true
-platform = "x86_64-w64-mingw32"
-dependencies = [
-    "cli",
-    "memoise",
-    "rlang",
-]
-sources = ["https://p3m.dev/cran/2023-02-02/bin/windows/contrib/4.6/conflicted_1.2.0.zip"]
-target = "bin/windows/4.6/conflicted_1.2.0-8c77fe93.zip"
-groups = ["main"]
-metadata = { RemoteHash = "c99b86bb52da3e7d1f4d96d70c77304d0434db5bd906edd8d743e89ac9223088" }
-
-[[targets.packages]]
 package = "stringr"
 version = "1.6.0"
 binary = true
@@ -8812,6 +8801,21 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "24f2fc5df980a7eb888659e22b9744d2316c558624015c7a7cd8c3ce3e370064" }
+
+[[targets.packages]]
+package = "conflicted"
+version = "1.2.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "cli",
+    "memoise",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2023-02-02/bin/windows/contrib/4.6/conflicted_1.2.0.zip"]
+target = "bin/windows/4.6/conflicted_1.2.0-8c77fe93.zip"
+groups = ["main"]
+metadata = { RemoteHash = "c99b86bb52da3e7d1f4d96d70c77304d0434db5bd906edd8d743e89ac9223088" }
 
 [[targets.packages]]
 package = "googledrive"
@@ -9279,10 +9283,10 @@ dependencies = [
     "cpp11",
     "systemfonts",
 ]
-sources = ["https://p3m.dev/cran/2026-11-22/bin/windows/contrib/4.6/textshaping_1.1.0.zip"]
-target = "bin/windows/4.6/textshaping_1.1.0-eee31a00.zip"
+sources = ["https://p3m.dev/cran/2026-12-04/bin/windows/contrib/4.6/textshaping_1.1.0.zip"]
+target = "bin/windows/4.6/textshaping_1.1.0-08e016e4.zip"
 groups = ["main"]
-metadata = { RemoteHash = "2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.4=37ab91209edbfe2273c5a8e0928183ce4b6177382189493aaef99b04ef1661de" }
+metadata = { RemoteHash = "2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.5=7b140ba53bb16433bc93910e3de648ccc960667a4d2ae5f42c88f7dd5ecd332e" }
 
 [[targets.packages]]
 package = "frontmatter"

@@ -1,0 +1,57 @@
+# Checks for pull requests and pushes to master. Vercel does the deploy; this only tests.
+# Actions are locked to commits in actions.lock: run `gh actions-lock` after changing a `uses:`.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6.1.1 # version from packageManager in package.json
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm build
+      - name: Audit the built site
+        run: node .claude/skills/repo-maintenance/scripts/audit-dist.mjs
+      # Reports only, so a new advisory doesn't block unrelated work.
+      - name: Audit packages
+        run: pnpm audit --audit-level high
+        continue-on-error: true
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: latest-known
+          require-checksums: true
+      - run: uv lock --check
+      - run: uv run --locked --only-group dev ruff format --check .
+      - name: Audit packages
+        run: uv audit --locked
+        continue-on-error: true

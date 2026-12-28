@@ -3,6 +3,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+## Running Node must be the pinned major (.nvmrc): pnpm only warns about a mismatch
+pinned="$(cat .nvmrc)"
+running="$(node --version)"
+if [[ "${running#v}" != "$pinned"* ]]; then
+  echo "Node $running is running, but .nvmrc pins $pinned. Run: nvm use (and nvm alias default $pinned)" >&2
+  exit 1
+fi
+
 ## Versions
 node --version
 pnpm --version
@@ -11,6 +19,9 @@ uv --version
 air --version
 rig --version
 R --version | head -1
+
+# All three lock only releases that are at least 7 days old (pnpm-workspace.yaml, pyproject.toml,
+# rproj.toml).
 
 ## JavaScript (Astro)
 pnpm outdated || true

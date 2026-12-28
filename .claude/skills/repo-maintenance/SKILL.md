@@ -1,20 +1,30 @@
 ---
 name: repo-maintenance
-description: Routine upkeep of this site's repo (kleinbutsignificant.com) - upgrades dependencies (pnpm, uv, rig) and toolchain pins (Node, pnpm, Python, R, Quarto, devcontainer), triages Dependabot security alerts, updates the vendored skills in skills-lock.json, fixes whatever the upgrades break, audits the built site (SEO tags, internal links, sitemap, alt text, Lighthouse), skims the release notes of what moved for features worth adopting, catches docs and files drifting from the repo, and logs the run in docs/MAINTENANCE.md. Use whenever the user asks for maintenance, upkeep, a checkup or cleanup ("update everything", "bump deps", "upgrade Astro/Quarto", "update the skills", "is anything outdated", "check SEO / Lighthouse", "anything new in Astro worth using", "tidy the repo"), runs or mentions `pnpm maintain` / scripts/maintain.sh, or brings up a Dependabot alert or PR, even when only one of these areas is meant. Only for this repo.
+description: Routine upkeep of this site's repo (kleinbutsignificant.com) - upgrades dependencies (pnpm, uv, rig) and toolchain pins (Node, pnpm, Python, R, Quarto, devcontainer), triages Dependabot security alerts, updates the vendored skills in skills-lock.json, fixes whatever the upgrades break, audits the built site (SEO tags, internal links, sitemap, alt text, Lighthouse), skims the release notes of what moved for features worth adopting, catches docs and files drifting from the repo, and logs the run in docs/MAINTENANCE.md. Use whenever the user asks for maintenance, upkeep, a checkup or cleanup ("update everything", "bump deps", "upgrade Astro/Quarto", "update the skills", "is anything outdated", "check SEO / Lighthouse", "anything new in Astro worth using", "tidy the repo", "what needs to be done"), runs or mentions `pnpm maintain` / scripts/maintain.sh, or brings up a Dependabot alert or PR, even when only one of these areas is meant. Only for this repo.
 ---
 
 # Repo maintenance
 
-The owner runs this every few weeks or months. It should be done properly, but in proportion: a bounded pass over each area, not a research project. The agent does the legwork and fixes what breaks. The owner reviews the diff and commits.
+The owner runs this every few weeks or months. It should be done properly, but in proportion: a bounded pass over each area, not a research project. The agent does the legwork and fixes what breaks. The owner reviews the diff, and the upgrades reach `master` through a pull request.
 
 ## Ground rules
 
-- **Commit, push and merge nothing.** Leave every change in the working tree. Don't close or merge Dependabot PRs.
+- **Publish only after a yes.** Leave every change in the working tree until the report is done, then ask once whether to open a pull request (see [Handover](#handover)). Never push to `master`, never merge, and don't close or merge Dependabot PRs.
+- **Change versions with commands, not by editing files:** `pnpm update` / `pnpm add`, `pnpm self-update <version>`, `uv lock --upgrade` / `uv add`, `rig proj lock --upgrade` / `rig proj add`, `gh actions-lock`. Never hand-edit a lockfile or a dependency version in a manifest. Pins without a command (`.nvmrc`, the devcontainer) are edited by hand.
+- **New releases wait 7 days.** `pnpm-workspace.yaml`, `pyproject.toml`, `rproj.toml` and `.github/dependabot.yml` set this. pnpm, uv and rig then skip younger releases by themselves, so "Latest" in `pnpm outdated` can be newer than what gets installed. That's expected. For tools without the setting (GitHub Actions, Node, Quarto), check the release date. The only exceptions are security fixes, see [Alerts](#alerts).
 - **Stay proportional.** Each area has a budget below. When something needs real investigation (a rewrite for a major version, a design-level Lighthouse issue), stop at a one-line finding with a suggested next step, and list it under "Open" in the report. Don't chase it.
 - **Repo files the agent may change freely:** lockfiles, version pins, broken code, factual errors in docs. **The owner decides** design, copy (titles, descriptions, alt text wording), deleting or moving files, major-version upgrades, and anything installed machine-wide (R via `rig add`, Quarto, Node, Homebrew). Ask with `AskUserQuestion`, grouping the questions of one area into one call.
 - **The repo is public**, and so is everything the run writes to `docs/MAINTENANCE.md` and `notes/IDEAS.md`. Follow the allowlist in [Log](#log).
 - **Leave the owner's dev server alone** (`pnpm astro dev status`). After dependency upgrades, tell the owner it may need a restart. Don't restart it. The Lighthouse script runs its own preview on port 4322 and stops it again. If a run is interrupted, check `pnpm astro preview status` and run `pnpm astro preview stop` if one was left behind.
 - Keep large command output out of context: redirect it to a temp file outside the repo and read the tail or grep it.
+
+## Status mode
+
+A question ("what needs to be done?", "is anything outdated?") gets an answer, not a run. Change nothing, and don't write the log.
+
+1. `git status --short`, the newest entry in `docs/MAINTENANCE.md` with its "Open" items, and running vs. pinned Node.
+2. `pnpm outdated`, `uv lock --upgrade --dry-run`, the pins table in area 2, and the read-only alert, CI and settings commands from area 1.
+3. Answer with a short prioritised list (do now, look at, can wait), say what wasn't checked, and offer the full run.
 
 ## Areas and order
 
@@ -22,19 +32,25 @@ The owner runs this every few weeks or months. It should be done properly, but i
 
 | # | Area | Covers |
 |---|---|---|
-| 0 | Baseline | clean tree, last log entry |
-| 1 | Dependencies | `pnpm maintain`, majors, Dependabot |
-| 2 | Toolchain pins | Node, pnpm, Python, R, Quarto, devcontainer |
+| 0 | Baseline | clean tree, running Node, last log entry |
+| 1 | Dependencies | `pnpm maintain`, majors, alerts, CI and GitHub settings |
+| 2 | Toolchain pins | Node, pnpm, Python, R, Quarto, devcontainer, GitHub Actions |
 | 3 | Vendored skills | `skills-lock.json` |
 | 4 | Built-site audit | `audit-dist.mjs`, `lighthouse.mjs` |
 | 5 | What's new | release notes of what moved |
 | 6 | Docs drift and tidiness | CLAUDE.md, README, docs/, stray files |
-| 7 | Log and report | `docs/MAINTENANCE.md`, chat summary |
+| 7 | Log, report, handover | `docs/MAINTENANCE.md`, chat summary, pull request |
+
+Two checks are **opt-in**. Never run them unasked; offer each one only when it applies:
+
+- **Visual before/after:** offer it before upgrades that can change styling (Astro, `@fontsource-variable/*`, the remark/rehype plugins, Shiki). It needs the "before" pictures, so ask before `pnpm maintain`. See [Visual check](#visual-check-opt-in).
+- **Live site:** offer it once the pull request is merged. See [Live check](#live-check-opt-in).
 
 ### 0. Baseline
 
 - `git status --short`. If the tree isn't clean, write down which files were already changed, so the final report separates the owner's edits from the run's. Don't stash and don't restore anything.
-- Read the newest entry in `docs/MAINTENANCE.md` for the last run's date, versions and Lighthouse scores. Later steps compare against it. If there is no entry yet, this is the baseline run: report findings as counts plus a few examples, not in full detail, and the next run has something to compare against.
+- **Running Node = pinned Node.** Compare `node --version` with `.nvmrc` (major version). If they differ, pnpm only warns (`Unsupported engine`) and `pnpm maintain` stops with an error. If the pinned major is installed (`ls ~/.nvm/versions/node`), start every Node/pnpm command of the run with `source ~/.nvm/nvm.sh && nvm use >/dev/null &&` (shell state doesn't carry over between calls), and tell the owner to run `nvm alias default <major>`; don't change their default. If it isn't installed, ask before `nvm install`.
+- Read the newest entry in `docs/MAINTENANCE.md` for the last run's date, versions, Lighthouse scores and "Open" items. **Recheck every open item during the run:** close it, or carry it over to the new entry with the date it was first seen. Later steps compare against it. If there is no entry yet, this is the baseline run: report findings as counts plus a few examples, not in full detail, and the next run has something to compare against.
 
 ### 1. Dependencies
 
@@ -48,8 +64,28 @@ The owner runs this every few weeks or months. It should be done properly, but i
      -q '.[] | [.security_advisory.severity, .dependency.package.ecosystem, .dependency.package.name, .security_vulnerability.first_patched_version.identifier] | @tsv'
    gh pr list --author 'app/dependabot' --state open
    ```
-   Check whether the upgraded lockfile already has the patched version. If it does, the alert and PR close by themselves once the owner pushes. If it doesn't (a transitive dependency stuck behind a range), try `pnpm update <pkg>` or a `pnpm.overrides` entry, and say so. Alert details go in chat only, never into the log.
+   Check whether the upgraded lockfile already has the patched version. If it does, the alert and PR close by themselves once the change is on `master`. If it doesn't, follow [Alerts](#alerts). Alert details go in chat only, never into the log.
 6. If R or Python packages changed, re-render nothing. Frozen posts keep their output. If the owner wants to check one: `pnpm render <slug>`.
+
+7. **CI and GitHub settings** (read-only):
+   ```sh
+   gh run list --branch master --limit 5    # a failed "Dependabot Updates" run usually means a range blocks the fix: see Alerts
+   gh api 'repos/{owner}/{repo}' -q .security_and_analysis               # Dependabot updates, secret scanning, push protection: enabled
+   gh api 'repos/{owner}/{repo}/actions/permissions/workflow'            # default_workflow_permissions: read
+   gh api 'repos/{owner}/{repo}/rules/branches/master' -q '.[].type'     # non_fast_forward, deletion
+   ```
+   Fix a failing run. If a setting is off, propose the `gh api` call that fixes it, and run it after the owner's yes (token: `PUT …/actions/permissions/workflow`; branch rules: `POST …/rulesets`).
+
+#### Alerts
+
+For an alert the normal upgrade doesn't clear, because the fix is younger than 7 days or a parent package's range blocks it:
+
+- **High or critical:** propose a fix, and apply it only after the owner's yes. Try it on a copy of `package.json`, `pnpm-lock.yaml` and `pnpm-workspace.yaml` in a temp folder first.
+  - *npm:* `pnpm audit --fix override --audit-level high`, then `pnpm install --no-frozen-lockfile`. This writes the override to `pnpm-workspace.yaml` (pnpm 11 ignores overrides in package.json). It may also add the package to `minimumReleaseAgeExclude`. An override can force a major the parent wasn't built for, so check that what uses the package still works, then run check/lint/build.
+  - *Python, fix too young:* `exclude-newer-package = { <name> = false }` under `[tool.uv]`, then `uv lock --upgrade-package <name>`.
+- **Medium or low:** wait for the normal route and list it as a count under "Open".
+- **No fix published:** report it, nothing else.
+- **Remove exceptions when they're no longer needed.** In every run, go through `overrides` and `minimumReleaseAgeExclude` in `pnpm-workspace.yaml` and `exclude-newer-package` in `pyproject.toml`. Take each one out on a temp copy and lock again; if the patched version still gets installed, remove it for real. Name the exceptions that stay under "Open".
 
 ### 2. Toolchain pins
 
@@ -62,9 +98,10 @@ The same versions are written in several places. Keep each row consistent and te
 | Python | `.python-version`, `requires-python` in pyproject.toml | `uv python list --only-downloads \| head -3`; move only to a new stable minor (not an rc) once jupyter, matplotlib and pandas support it |
 | R | `R = ">= …"` in rproj.toml, devcontainer image tag `r-ver:…`, and the exact patch as `r_version` in rproj.lock | `rig available \| grep release \| tail -1`, `rig ls` for what's installed. After the owner installs a new R (`rig add` needs `sudo`, so the owner runs it), run `rig proj lock` then `rig proj sync`. Otherwise sync tries to install the R version the old lock names, with `sudo` |
 | Quarto | not pinned; the installed one renders | `gh release view -R quarto-dev/quarto-cli --json tagName -q .tagName` vs `quarto --version` |
+| GitHub Actions | `uses:` in `.github/workflows/`, locked to commits in `actions.lock` | `gh release list -R <owner>/<repo> --limit 3`; take the newest that is at least 7 days old, change the tag, then run `gh actions-lock` and `gh actions-lock --verify` |
 | uv, rig, air | not pinned | `uv self version`, `rig --version`, `air --version` vs their GitHub releases |
 
-Bump repo pins (pnpm patch/minor, devcontainer tags kept in step) directly. A new `packageManager` version makes pnpm fetch that version into its user cache the next time it runs. That's fine and doesn't count as a machine-wide install. A new Node LTS major, a new R minor, or a new Quarto version needs a machine-wide install, so propose it and let the owner say yes.
+Bump repo pins (pnpm patch/minor with `pnpm self-update <version>`, devcontainer tags kept in step) directly. A new `packageManager` version makes pnpm fetch that version into its user cache the next time it runs. That's fine and doesn't count as a machine-wide install. A new Node LTS major, a new R minor, or a new Quarto version needs a machine-wide install, so propose it and let the owner say yes.
 
 ### 3. Vendored skills
 
@@ -85,6 +122,22 @@ node .claude/skills/repo-maintenance/scripts/lighthouse.mjs        # /, /project
 
 - `audit-dist.mjs` checks head tags (lang, title, description, canonical, Open Graph), one `<h1>`, `<img>` alt, internal links, sitemap vs. pages, robots.txt, rss.xml and redirect targets. **Errors** that come from code (a layout missing a tag, a link broken by a renamed slug) get fixed. Findings that come down to copy (a short description, a long title, missing alt text) go to the owner as proposed wording, and so do fixes that add new files to the site (e.g. `public/robots.txt`) or change what every page shows (a default og:image). Compare with the last log entry and report only what's new in detail; repeat known warnings as counts.
 - `lighthouse.mjs` prints category scores and failing audits per page (mobile, local preview). Compare with the last log. Look into a drop of 5+ points or a newly failing audit with one look at the JSON report (`audits[<id>].details`). If the cause isn't obvious from that, list it under "Open". Some audits stay failing until the owner makes a design call (e.g. colour contrast in the black-and-white palette); report those, don't restyle.
+
+#### Visual check (opt-in)
+
+Take the same screenshots of the old and the new build and compare them:
+
+1. Before upgrading: `pnpm build`, `pnpm astro preview --background --port 4322 --host 127.0.0.1`, then for `/`, `/projects/`, `/writing/`, `/cv/`, `/art/` and the newest published post: `SCALE=1 HEIGHT=4000 pnpm shot <temp folder>/before-<name>.png http://127.0.0.1:4322<path>`. Then `pnpm astro preview stop`.
+2. After the upgrades and the build: the same again as `after-<name>.png`.
+3. `cmp` each pair. Look at both pictures of every pair that differs, and report what changed. Whether a visual change is acceptable is the owner's call.
+
+#### Live check (opt-in)
+
+After the merge, once Vercel has deployed (`gh api 'repos/{owner}/{repo}/commits/master/status' -q .state`):
+
+- `/`, `/projects/`, `/writing/`, the newest post, `/rss.xml` and `/sitemap-index.xml` return 200 on https://www.kleinbutsignificant.com.
+- One old `/post/<slug>/` URL leads to `/writing/<slug>/`. It's a static page with status 200 and a `<meta http-equiv="refresh">`, so read the HTML instead of looking for a 3xx.
+- `<meta name="generator">` shows the Astro version from the lockfile.
 
 ### 5. What's new
 
@@ -135,7 +188,7 @@ Add an entry to `docs/MAINTENANCE.md` right below the intro paragraph, so the ne
 - **Audit:** 0 errors; warnings: no og:image (43 pages), description length (7), no robots.txt
 - **Lighthouse (mobile; perf/a11y/best/SEO):** / 100/95/100/100 · /projects/ 89/95/100/100 · newest post 100/94/100/100
 - **Ideas:** 2, see notes/IDEAS.md
-- **Open:** projects TBT 450 ms (embedded maps?); colour contrast (design call)
+- **Open:** projects TBT 450 ms (embedded maps?); colour contrast (design call, since 2026-11-27); 1 override (since 2026-11-27)
 ```
 
 **Allowlist** (the log and IDEAS.md are public): dates, package and tool names with versions, counts, scores, paths of *published* pages and repo files, and short descriptions of fixes and findings. **Never** write alert details (advisory ids, vulnerable versions, severity), absolute paths, user, machine or host names, tokens or environment values, private repo names, or titles and slugs of draft posts. When unsure, leave it in the chat report.
@@ -160,3 +213,12 @@ Changed files   `git status --short` (marking the owner's pre-existing edits)
 ```
 
 Mention that the owner's dev server may need a restart if dependencies changed.
+
+#### Handover
+
+Ask once, with `AskUserQuestion`, whether to open the pull request. After a yes:
+
+1. Create a branch `maintenance/<date>`, and commit only the run's files. Leave the owner's own edits from the baseline uncommitted; if a file has both, ask.
+2. Use Conventional Commits for the commits and the title, e.g. `build(deps): upgrade dependencies`. The PR text is public, so the log's allowlist applies to it. Keep it to a title and a few bullets.
+3. Push, open the PR and wait for CI (`gh pr checks --watch`). Fix what fails.
+4. Stop there: the owner merges. Then offer the live check.
