@@ -2,7 +2,7 @@
 import '@fontsource-variable/source-sans-3';
 import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
-import { SITE, NAV, STACK, EMAIL } from '../consts';
+import { SITE, NAV, EMAIL } from '../consts';
 import { portraitShareUrl } from '../lib/content';
 
 // Spam protection for email links: the address is never in the HTML. Links written as
@@ -72,15 +72,13 @@ const path = Astro.url.pathname;
 
     <footer class="site-footer wrap">
       <span class="grp">
-        Built with{' '}
-        {STACK.map((t, i) => (
-          <>
-            {i > 0 && (i === STACK.length - 1 ? ' & ' : ', ')}
-            <a href={t.href} target="_blank" rel="noopener noreferrer">
-              {t.label}
-            </a>
-          </>
-        ))}
+        <a class="built" href="/stack/">
+          Built with {/* GitHub Octicons heart-fill-16 (MIT) */}
+          <svg class="heart" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z" />
+          </svg>
+          <span class="sr-only">love</span>
+        </a>
       </span>
       <span class="sep"> · </span>
       <span class="grp">
@@ -174,7 +172,22 @@ const path = Astro.url.pathname;
   .site-footer a {
     text-decoration-color: transparent;
   }
+  .heart {
+    width: 0.8em;
+    height: 0.8em;
+    fill: currentColor;
+    vertical-align: -0.06em;
+    overflow: visible; /* the shape touches the edges, which clips it at small sizes */
+  }
   .site-footer a:hover {
     text-decoration-color: currentColor;
+  }
+  /* Text underlines skip the heart, so this link draws its own at the same height. */
+  .site-footer .built {
+    text-decoration: none;
+  }
+  .site-footer .built:hover {
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.2em) / 100% 1px
+      no-repeat;
   }
 </style>

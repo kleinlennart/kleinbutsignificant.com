@@ -1,0 +1,54 @@
+---
+// The site's tech stack (src/stack.ts). Linked from the footer only: noindex, not in the sitemap or llms.txt.
+import { execFileSync } from 'node:child_process';
+import { slug } from 'github-slugger';
+import Base from '../layouts/Base.astro';
+import ToolList from '../components/ToolList.astro';
+import { SITE } from '../consts';
+import { fmtDate } from '../lib/content';
+import { STACK_SECTIONS } from '../stack';
+
+const built = new Date();
+const commit =
+  process.env.VERCEL_GIT_COMMIT_SHA ??
+  execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+---
+
+<Base
+  title="Stack"
+  description="The tools this site is written, computed, built, checked and hosted with."
+  source={`${SITE.repo}/blob/master/src/stack.ts`}
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <h1 class="page-title">Stack</h1>
+  <p class="status">
+    Built <time datetime={built.toISOString()}>{fmtDate(built)}</time>
+    {' · '}
+    <a href={`${SITE.repo}/commit/${commit}`}>{commit.slice(0, 7)}</a>
+  </p>
+  {STACK_SECTIONS.map(({ title, tools }) => (
+    <section aria-labelledby={slug(title)}>
+      <h2 id={slug(title)} class="section-title">
+        {title}
+      </h2>
+      <ToolList tools={tools} />
+    </section>
+  ))}
+</Base>
+
+<style>
+  .status {
+    margin: calc(-1 * var(--space-3)) 0 var(--space-5);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+  }
+  section {
+    max-width: 44rem;
+  }
+  section + section {
+    margin-top: var(--space-5);
+  }
+  .section-title {
+    margin-bottom: var(--space-2);
+  }
+</style>

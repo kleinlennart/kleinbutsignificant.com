@@ -22,7 +22,11 @@ export default defineConfig({
   vite: { server: { strictPort: true } },
   // Responsive srcset for all images, including Markdown ones (photos are camera-sized originals).
   image: { layout: 'constrained', responsiveStyles: true },
-  integrations: [mdx(), sitemap(), contentAssets({ sections: ['writing'] })],
+  integrations: [
+    mdx(),
+    sitemap({ filter: (page) => !page.endsWith('/stack/') }), // noindex
+    contentAssets({ sections: ['writing'] }),
+  ],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkObsidian],

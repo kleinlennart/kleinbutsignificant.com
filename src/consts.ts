@@ -73,10 +73,3 @@ export const PROJECT_GITHUB: Partial<Record<(typeof PROJECT_GROUPS)[number], str
   'Social Change Lab': ['SocialChangeLab'],
   Fun: ['kleinlennart'], // last section, so this closes the page
 };
-
-// Shown in the footer.
-export const STACK = [
-  { label: 'Astro', href: 'https://astro.build' },
-  { label: 'Quarto', href: 'https://quarto.org' },
-  { label: 'Obsidian', href: 'https://obsidian.md' },
-];

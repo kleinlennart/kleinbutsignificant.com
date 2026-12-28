@@ -212,9 +212,6 @@ importers:
       github-slugger:
         specifier: ^2.0.0
         version: 2.0.0
-      hastscript:
-        specifier: ^9.0.3
-        version: 9.0.3
       mdast-util-find-and-replace:
         specifier: ^3.0.5
         version: 3.0.5
@@ -243,6 +240,9 @@ importers:
       prettier-plugin-astro:
         specifier: ^1.1.2
         version: 1.1.2(prettier@3.10.3)
+      simple-icons:
+        specifier: ^16.41.0
+        version: 16.41.0
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -2294,6 +2294,10 @@ packages:
   shiki@4.7.0:
     resolution: {integrity: sha512-qdBKhmB4e61aXnz7u+FG/JwE4qOhv6O+ebisrIxCyu0eCaH3yZGmm20lgUltIOeY+JKUPNXNs5vic2kyLwfexA==}
     engines: {node: '>=20'}
+
+  simple-icons@16.41.0:
+    resolution: {integrity: sha512-29nOUWjDlGmcPn2IOPbYRsvDDPnQgtI3WHv2Fm/BD4eVe8rtdf+h07v4rAEco0B/jx9H3vsFjPbKZzrbzs/xbQ==}
+    engines: {node: '>=0.12.18'}
 
   sisteransi@2.0.1:
     resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
@@ -5172,6 +5176,8 @@ snapshots:
       '@shikijs/types': 4.7.0
       '@shikijs/vscode-textmate': 10.1.0
       '@types/hast': 3.0.5
+
+  simple-icons@16.41.0: {}
 
   sisteransi@2.0.1: {}
 

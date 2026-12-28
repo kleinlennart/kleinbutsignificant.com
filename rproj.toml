@@ -13,10 +13,19 @@ reticulate = "*"
 parameters = "*"
 downlit = "*"
 easystats = "*"
+jsonlite = "*"
+ragg = "*"
+systemfonts = "*"
+glue = "*"
+here = "*"
 
 [dependency-groups.dev]
 btw = "*"
+lintr = "*"
 
 [tool.rig]
 # Only lock releases that are at least 7 days old (see pnpm-workspace.yaml).
 exclude-newer = "7 days"
+
+[tool.rig.scan]
+ignore-packages = ["git2r"] # only in the commit-badge post, which is no longer rendered

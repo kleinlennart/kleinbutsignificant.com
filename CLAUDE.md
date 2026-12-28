@@ -18,7 +18,7 @@ pnpm check         # astro check (TypeScript + content schemas)
 pnpm test          # browser checks on dist/ (Playwright, tests/); run `pnpm build` first
 pnpm lint          # oxlint (also lints .astro frontmatter and scripts)
 pnpm format        # Prettier on code; content/, notes/ and *.md are skipped (.prettierignore)
-air format .       # R scripts (air.toml)
+uv run air format .    # R scripts (air.toml; Air is locked in uv.lock)
 pnpm format:qmd    # code chunks in .qmd/.Rmd: {r} via Air, {python} via Ruff; prose untouched (--check to list)
 uv run ruff format .   # Python scripts ([tool.ruff] in pyproject.toml)
 pnpm new           # new post from templates/ (md | r | python | mdx), draft, opens in VS Code
@@ -26,6 +26,7 @@ pnpm render <slug> # render one computational post (= uv run quarto render conte
 pnpm watch <slug>  # re-render it on every save (quarto preview --no-serve); with pnpm dev the page updates live
 pnpm cover <slug>  # render a made project cover: scripts/covers/<slug>.html → content/projects/images/<slug>.png (style: docs/STYLE.md)
 pnpm shot <slug> <url>  # screenshot a live site as a project cover: 2880×1800 JPG → content/projects/images/<slug>.jpg
+pnpm logos         # download logos for /stack/ that Simple Icons lacks → src/assets/stack/ (sources in scripts/stack-logos.mjs)
 pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, uv, rig) + check/lint/build/test; the repo-maintenance skill drives it. Needs the Node from .nvmrc
 ```
 
@@ -34,12 +35,14 @@ pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, 
 - **Find the running server first.** `pnpm astro dev status` (or read `.astro/dev.json`: url, port, pid). The owner usually has one running on http://localhost:4321; use it.
 - **Which mode:** `grep drafts .astro/dev.log` → `drafts visible (pnpm dev)` or `drafts hidden (pnpm dev:public)`. The log also holds request lines and errors, including for servers started in a normal terminal.
 - **None running and you need one:** `pnpm dev --background` (or `pnpm dev:public --background`). It then shows in `astro dev status`, `pnpm astro dev logs` works, and the owner can see it. Stop it with `pnpm astro dev stop` when done.
+- **Is it ready?** `curl -s localhost:4321/_astro/status` returns `{"ok":true}` (dev server only).
 - **Never** start a second server (`--ignore-lock`, other ports) and never `pkill` broadly; stop only a server you started. Port 4321 is fixed (`strictPort`).
 - For a production check without touching the dev server: `pnpm build` and inspect `dist/`.
 
 ## Content (`content/` is also an Obsidian vault)
 
 - `writing/<slug>/<slug>.md`: one folder per post. The folder name is the URL slug (`/writing/<slug>/`) and the note's file name, so Obsidian `[[wikilinks]]` resolve. Computational posts keep `<slug>.qmd` (or `.Rmd`) next to the rendered `<slug>.md` and `<slug>.markdown_strict_files/` (figures). Optional flags, both default `false`: `draft: true` (dev only) and `archive: true` (listed under Writing → Archive). For computational posts, set frontmatter in the `.qmd`/`.Rmd` too, or the next render overwrites it. To go from an idea to an outlined draft (brainstorm rounds, then `pnpm new`), use the `repo-new-post` skill.
+- `/stack/` (linked from the footer; noindex, not in the sitemap) lists the tech stack from [src/stack.ts](src/stack.ts); package lists and versions come from the manifests, lockfiles and config at build time, and the build fails if a listed package is gone.
 - `projects/*.md` (files starting with `_` are templates and are not published; add or edit entries with the `repo-add-project` skill), `art/*.md` + `art/images/`, `pages/*.md` (single pages; `pages/home.md` feeds the landing page, including the `portrait` headshot), and `attachments/` (Obsidian's paste target).
 - Schemas are in [src/content.config.ts](src/content.config.ts) and use Zod from `astro/zod`. Unknown frontmatter keys are stripped rather than rejected.
 - Every post, plus the pages in `MARKDOWN_PAGES` ([src/lib/markdown.ts](src/lib/markdown.ts)), also gets a Markdown copy at `<url>.md`, listed in `/llms.txt`.

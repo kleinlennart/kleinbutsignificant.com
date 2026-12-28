@@ -2,6 +2,8 @@
 // Format the code chunks in .qmd/.Rmd files: {r} with Air, {python} with Ruff (project settings:
 // air.toml, [tool.ruff] in pyproject.toml). Prose and `#|` chunk options are left as they are.
 //
+// A chunk with the option `#| fmt: skip` keeps its layout (e.g. code that has to fit on a slide).
+//
 //   pnpm format:qmd                    # every .qmd/.Rmd under content/
 //   pnpm format:qmd path/to/post.qmd   # just these files
 //   pnpm format:qmd --check            # list files that would change, change nothing (exit 1)
@@ -16,7 +18,7 @@ const check = args.includes('--check');
 const given = args.filter((a) => !a.startsWith('--'));
 
 const FORMATTERS = {
-  r: (code) => run('air', ['format', '--stdin-file-path', 'chunk.R'], code),
+  r: (code) => run('uv', ['run', '-q', 'air', 'format', '--stdin-file-path', 'chunk.R'], code),
   python: (code) =>
     run('uv', ['run', '-q', 'ruff', 'format', '--stdin-filename', 'chunk.py', '-'], code),
 };
@@ -67,7 +69,8 @@ function formatFile(file) {
     const opts = nOpts === -1 ? body : body.slice(0, nOpts);
     const code = nOpts === -1 ? [] : body.slice(nOpts);
     let formatted = code;
-    if (code.some((l) => l.trim())) {
+    const skip = opts.some((l) => /^\s*#\|\s*fmt:\s*skip\s*$/.test(l));
+    if (!skip && code.some((l) => l.trim())) {
       try {
         formatted = FORMATTERS[lang](code.join('\n') + '\n')
           .replace(/\n+$/, '')

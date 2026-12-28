@@ -25,6 +25,7 @@ const pages: { name: string; path: string | ((page: Page) => Promise<string>); s
     { name: 'research', path: '/research/' },
     { name: 'CV', path: '/cv/' },
     { name: 'art', path: '/art/' },
+    { name: 'stack', path: '/stack/' },
     { name: '404', path: '/no-such-page/', status: 404 },
   ];
 

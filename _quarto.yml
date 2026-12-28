@@ -3,6 +3,8 @@
 # Render locally and commit the output; Vercel never runs R or Python.
 #   uv run quarto render content/writing/<slug>/<slug>.qmd
 
+quarto-required: ">=1.11"
+
 project:
   type: default
   execute-dir: file

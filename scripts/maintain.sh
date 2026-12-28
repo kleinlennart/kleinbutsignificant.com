@@ -16,7 +16,7 @@ node --version
 pnpm --version
 quarto --version
 uv --version
-air --version
+uv run air --version
 rig --version
 R --version | head -1
 
@@ -35,7 +35,22 @@ uv sync
 rig proj lock --upgrade
 rig proj sync
 
+## Reports: these never stop the run, so read their output
+report() {
+  echo "── $*"
+  "$@" || echo "▲ $*: see above"
+}
+report pnpm doctor
+report pnpm peers check
+report pnpm audit
+report uv pip check
+report uv audit --locked
+report rig audit # CI and Dependabot don't cover R
+report rig proj scan --check # R packages used in posts but missing from rproj.toml
+report gh actions-lock --verify
+
 ## Sanity check
+uv run quarto check # Quarto, Chrome, and a test render with R and with Python
 pnpm check
 pnpm lint
 pnpm build

@@ -1,5 +1,7 @@
 # [kleinbutsignificant.com](https://www.kleinbutsignificant.com)
 
+[![CI](https://github.com/kleinlennart/kleinbutsignificant.com/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/kleinlennart/kleinbutsignificant.com/actions/workflows/ci.yml)
+
 Personal site of Lennart Klein: projects, writing, CV, and art.
 
 **v2** is hand-built with [Astro](https://astro.build). Posts are written in Markdown in an [Obsidian](https://obsidian.md) vault (`content/`), and computational posts in [Quarto](https://quarto.org), rendered locally with R packages from [rig](https://github.com/r-lib/rig) and Python from [uv](https://docs.astral.sh/uv/). The site is hosted on Vercel.
