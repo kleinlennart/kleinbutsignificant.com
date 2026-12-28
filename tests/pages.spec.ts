@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /** Newest post: the first entry on the writing page. */
@@ -62,6 +63,11 @@ for (const { name, path, status = 200 } of pages) {
     );
     expect(overflow, 'sideways scrolling (px)').toBeLessThanOrEqual(0);
     expect(errors, 'console errors').toEqual([]);
+
+    // Contrast is a design decision: --color-faint is lighter than the guideline on purpose.
+    const { violations } = await new AxeBuilder({ page }).disableRules('color-contrast').analyze();
+    const problems = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`);
+    expect(problems, 'accessibility').toEqual([]);
   });
 }
 
