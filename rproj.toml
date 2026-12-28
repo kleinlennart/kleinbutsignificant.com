@@ -28,6 +28,12 @@ countrycode = "*"
 modelsummary = "*"
 sandwich = "*"
 fixest = "*"
+tidymodels = "*"
+marginaleffects = "*"
+lme4 = "*"
+glmnet = "*"
+lightgbm = "*"
+bonsai = "*"
 
 [dependency-groups.dev]
 btw = "*"
