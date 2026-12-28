@@ -1,0 +1,55 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/post",
+      "destination": "/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/post/2021-03-15-tool-i-use",
+      "destination": "/writing/tools-i-use/",
+      "permanent": true
+    },
+    {
+      "source": "/post/2024-01-11-github-commit-difference-badge",
+      "destination": "/writing/commit-badge/",
+      "permanent": true
+    },
+    {
+      "source": "/post/2024-01-17-using-github-codespaces-for-quarto-development",
+      "destination": "/writing/codespaces-quarto/",
+      "permanent": true
+    },
+    {
+      "source": "/post/perfect-palette",
+      "destination": "/writing/perfect-palette/",
+      "permanent": true
+    },
+    {
+      "source": "/archives",
+      "destination": "/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/pubs",
+      "destination": "/research/",
+      "permanent": true
+    },
+    {
+      "source": "/vitae",
+      "destination": "/cv/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/projects",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/scl",
+      "destination": "/projects/",
+      "permanent": true
+    }
+  ]
+}
