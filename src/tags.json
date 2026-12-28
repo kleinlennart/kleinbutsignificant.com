@@ -9,6 +9,7 @@
   "devcontainer",
   "tidyverse",
   "ggplot2",
+  "DuckDB",
   "packages",
   "dataviz",
   "color",

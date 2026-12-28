@@ -21,6 +21,10 @@ here = "*"
 nanoparquet = "*"
 haven = "*"
 readxl = "*"
+duckdb = "*"
+duckplyr = "*"
+dbplyr = "*"
+countrycode = "*"
 
 [dependency-groups.dev]
 btw = "*"

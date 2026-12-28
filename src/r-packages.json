@@ -1,8 +1,11 @@
 {
   "brms": "https://paulbuerkner.com/brms/",
   "countrycode": "https://vincentarelbundock.github.io/countrycode/",
+  "DBI": "https://dbi.r-dbi.org",
+  "dbplyr": "https://dbplyr.tidyverse.org",
   "did": "https://bcallaway11.github.io/did/",
   "dplyr": "https://dplyr.tidyverse.org",
+  "duckdb": "https://r.duckdb.org",
   "duckplyr": "https://duckplyr.tidyverse.org",
   "easystats": "https://easystats.github.io/easystats/",
   "fixest": "https://lrberge.github.io/fixest/",

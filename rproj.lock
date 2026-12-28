@@ -18,7 +18,23 @@ platform = "aarch64-apple-darwin"
 bioc-version = "3.23"
 
 [[targets.direct_dependencies]]
+name = "countrycode"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "dbplyr"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "downlit"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "duckdb"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "duckplyr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -88,6 +104,27 @@ constraint = "*"
 [[targets.direct_dependencies]]
 name = "lintr"
 constraint = "*"
+
+[[targets.packages]]
+package = "reticulate"
+version = "1.48.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "RcppTOML",
+    "here",
+    "rappdirs",
+    "rlang",
+    "jsonlite",
+    "png",
+    "withr",
+    "Rcpp",
+    "Matrix",
+]
+sources = ["https://p3m.dev/cran/2026-12-15/bin/macosx/sonoma-arm64/contrib/4.6/reticulate_1.48.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/reticulate_1.48.0-83170502.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "da074458fa4e0a0749ab71757686ae648b00a1a87c343f070eec1f7312cf3764", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "uuid"
@@ -942,6 +979,17 @@ groups = ["main"]
 metadata = { RemoteHash = "1de46b83b7038a293e612775197b7ffe47bd079cd2385aa7c65e98171bbd3605" }
 
 [[targets.packages]]
+package = "countrycode"
+version = "1.9.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-08-21/bin/macosx/sonoma-arm64/contrib/4.6/countrycode_1.9.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/countrycode_1.9.0-ecddf667.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "d560b1c2011e19ebf21f7576ba0be9f5bad573082eda1f555f9153b0ba5ae7da" }
+
+[[targets.packages]]
 package = "pillar"
 version = "1.11.1"
 binary = true
@@ -1075,15 +1123,15 @@ groups = ["main"]
 metadata = { RemoteHash = "94ebd506e9ccf3bf25318be6a182f8f89c3669a77b41864a0b9dbcc1d4337bd3" }
 
 [[targets.packages]]
-package = "selectr"
-version = "0.8-1"
+package = "duckdb"
+version = "2.0.1"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-11-27/bin/macosx/sonoma-arm64/contrib/4.6/selectr_0.8-1.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/selectr_0.8-1-27182c1a.tgz"
+dependencies = ["DBI"]
+sources = ["https://p3m.dev/cran/2026-11-24/bin/macosx/sonoma-arm64/contrib/4.6/duckdb_2.0.1.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/duckdb_2.0.1-b1cefb1a.tgz"
 groups = ["main"]
-metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
+metadata = { RemoteHash = "5740d9b4e039232ce0dc8d147eef1267429ad2caae3038cb3a5b9f4b4da1a73b" }
 
 [[targets.packages]]
 package = "cellranger"
@@ -1181,6 +1229,17 @@ sources = ["https://p3m.dev/cran/2024-03-23/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/repr_1.1.7-7ff11d54.tgz"
 groups = ["dev"]
 metadata = { RemoteHash = "73bd696b4d4211096e0d1e382d5ce6591527d2ff400cc7ae8230f0235eed021b" }
+
+[[targets.packages]]
+package = "selectr"
+version = "0.8-1"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-11-27/bin/macosx/sonoma-arm64/contrib/4.6/selectr_0.8-1.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/selectr_0.8-1-27182c1a.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
 
 [[targets.packages]]
 package = "tzdb"
@@ -2452,6 +2511,33 @@ groups = ["main"]
 metadata = { RemoteHash = "4f42f5423c45688b39f492c7892d93f37b4541831c8ffb140364d2bd89031ac0" }
 
 [[targets.packages]]
+package = "duckplyr"
+version = "1.2.2"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "glue",
+    "memoise",
+    "duckdb",
+    "cli",
+    "dplyr",
+    "rlang",
+    "tidyselect",
+    "tibble",
+    "DBI",
+    "lifecycle",
+    "jsonlite",
+    "pillar",
+    "collections",
+    "magrittr",
+    "vctrs",
+]
+sources = ["https://p3m.dev/cran/2026-10-23/bin/macosx/sonoma-arm64/contrib/4.6/duckplyr_1.2.2.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/duckplyr_1.2.2-c43d06b4.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "e6875c8b7d022a871c72585ce7dfe46fda6156e11ff618fce5d165c6d5284731" }
+
+[[targets.packages]]
 package = "R6"
 version = "2.6.1"
 binary = true
@@ -2521,25 +2607,15 @@ groups = ["main"]
 metadata = { RemoteHash = "5f4521b17005e998c4949f5c2a8f5a3948e7d47e77a9f63099c29f5feb04fd04" }
 
 [[targets.packages]]
-package = "reticulate"
-version = "1.48.0"
+package = "collections"
+version = "0.3.12"
 binary = true
 platform = "aarch64-apple-darwin"
-dependencies = [
-    "RcppTOML",
-    "here",
-    "rappdirs",
-    "rlang",
-    "jsonlite",
-    "png",
-    "withr",
-    "Rcpp",
-    "Matrix",
-]
-sources = ["https://p3m.dev/cran/2026-12-15/bin/macosx/sonoma-arm64/contrib/4.6/reticulate_1.48.0.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/reticulate_1.48.0-83170502.tgz"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-03-23/bin/macosx/sonoma-arm64/contrib/4.6/collections_0.3.12.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/collections_0.3.12-c84fd5fd.tgz"
 groups = ["main"]
-metadata = { RemoteHash = "da074458fa4e0a0749ab71757686ae648b00a1a87c343f070eec1f7312cf3764", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+metadata = { RemoteHash = "60e63ee65bc1889e54a008410f53cb5b643f2fffdb926c3ed12316094709c60d" }
 
 [[targets]]
 r_version = "4.6.2"
@@ -2547,7 +2623,23 @@ platform = "source"
 bioc-version = "3.23"
 
 [[targets.direct_dependencies]]
+name = "countrycode"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "dbplyr"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "downlit"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "duckdb"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "duckplyr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -2617,6 +2709,28 @@ constraint = "*"
 [[targets.direct_dependencies]]
 name = "lintr"
 constraint = "*"
+
+[[targets.packages]]
+package = "reticulate"
+version = "1.48.0"
+binary = false
+platform = "source"
+dependencies = [
+    "RcppTOML",
+    "here",
+    "rappdirs",
+    "rlang",
+    "jsonlite",
+    "png",
+    "withr",
+    "Rcpp",
+    "Matrix",
+]
+sources = ["https://p3m.dev/cran/2026-12-15/src/contrib/reticulate_1.48.0.tar.gz"]
+target = "src/reticulate_1.48.0-fd483145.tar.gz"
+groups = ["main"]
+system_requirements = "Python (>= 3.0.0)"
+metadata = { RemoteHash = "da074458fa4e0a0749ab71757686ae648b00a1a87c343f070eec1f7312cf3764", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "uuid"
@@ -3479,6 +3593,17 @@ groups = ["main"]
 metadata = { RemoteHash = "1de46b83b7038a293e612775197b7ffe47bd079cd2385aa7c65e98171bbd3605" }
 
 [[targets.packages]]
+package = "countrycode"
+version = "1.9.0"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-08-21/src/contrib/countrycode_1.9.0.tar.gz"]
+target = "src/countrycode_1.9.0-ecddf667.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "d560b1c2011e19ebf21f7576ba0be9f5bad573082eda1f555f9153b0ba5ae7da" }
+
+[[targets.packages]]
 package = "pillar"
 version = "1.11.1"
 binary = false
@@ -3705,6 +3830,17 @@ sources = ["https://p3m.dev/cran/2026-12-19/src/contrib/modelbased_0.20.0.tar.gz
 target = "src/modelbased_0.20.0-56cdafac.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "87c2db0b53583435d7679d49d8f3c95ee7941b68e3f87c22030e8a2298c3e735" }
+
+[[targets.packages]]
+package = "duckdb"
+version = "2.0.1"
+binary = false
+platform = "source"
+dependencies = ["DBI"]
+sources = ["https://p3m.dev/cran/2026-11-24/src/contrib/duckdb_2.0.1.tar.gz"]
+target = "src/duckdb_2.0.1-b1cefb1a.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "5740d9b4e039232ce0dc8d147eef1267429ad2caae3038cb3a5b9f4b4da1a73b" }
 
 [[targets.packages]]
 package = "repr"
@@ -5002,6 +5138,33 @@ groups = ["main"]
 metadata = { RemoteHash = "4f42f5423c45688b39f492c7892d93f37b4541831c8ffb140364d2bd89031ac0" }
 
 [[targets.packages]]
+package = "duckplyr"
+version = "1.2.2"
+binary = false
+platform = "source"
+dependencies = [
+    "glue",
+    "memoise",
+    "duckdb",
+    "cli",
+    "dplyr",
+    "rlang",
+    "tidyselect",
+    "tibble",
+    "DBI",
+    "lifecycle",
+    "jsonlite",
+    "pillar",
+    "collections",
+    "magrittr",
+    "vctrs",
+]
+sources = ["https://p3m.dev/cran/2026-10-23/src/contrib/duckplyr_1.2.2.tar.gz"]
+target = "src/duckplyr_1.2.2-c43d06b4.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "e6875c8b7d022a871c72585ce7dfe46fda6156e11ff618fce5d165c6d5284731" }
+
+[[targets.packages]]
 package = "R6"
 version = "2.6.1"
 binary = false
@@ -5072,26 +5235,15 @@ groups = ["main"]
 metadata = { RemoteHash = "5f4521b17005e998c4949f5c2a8f5a3948e7d47e77a9f63099c29f5feb04fd04" }
 
 [[targets.packages]]
-package = "reticulate"
-version = "1.48.0"
+package = "collections"
+version = "0.3.12"
 binary = false
 platform = "source"
-dependencies = [
-    "RcppTOML",
-    "here",
-    "rappdirs",
-    "rlang",
-    "jsonlite",
-    "png",
-    "withr",
-    "Rcpp",
-    "Matrix",
-]
-sources = ["https://p3m.dev/cran/2026-12-15/src/contrib/reticulate_1.48.0.tar.gz"]
-target = "src/reticulate_1.48.0-fd483145.tar.gz"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-03-23/src/contrib/collections_0.3.12.tar.gz"]
+target = "src/collections_0.3.12-c84fd5fd.tar.gz"
 groups = ["main"]
-system_requirements = "Python (>= 3.0.0)"
-metadata = { RemoteHash = "da074458fa4e0a0749ab71757686ae648b00a1a87c343f070eec1f7312cf3764", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+metadata = { RemoteHash = "60e63ee65bc1889e54a008410f53cb5b643f2fffdb926c3ed12316094709c60d" }
 
 [[targets]]
 r_version = "4.6.2"
@@ -5099,7 +5251,23 @@ platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
 bioc-version = "3.23"
 
 [[targets.direct_dependencies]]
+name = "countrycode"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "dbplyr"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "downlit"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "duckdb"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "duckplyr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -5169,6 +5337,27 @@ constraint = "*"
 [[targets.direct_dependencies]]
 name = "lintr"
 constraint = "*"
+
+[[targets.packages]]
+package = "reticulate"
+version = "1.48.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = [
+    "RcppTOML",
+    "here",
+    "rappdirs",
+    "rlang",
+    "jsonlite",
+    "png",
+    "withr",
+    "Rcpp",
+    "Matrix",
+]
+sources = ["https://p3m.dev/cran/2026-12-15/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/reticulate_1.48.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/reticulate_1.48.0-83170502.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "da074458fa4e0a0749ab71757686ae648b00a1a87c343f070eec1f7312cf3764", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "uuid"
@@ -6023,6 +6212,17 @@ groups = ["main"]
 metadata = { RemoteHash = "1de46b83b7038a293e612775197b7ffe47bd079cd2385aa7c65e98171bbd3605" }
 
 [[targets.packages]]
+package = "countrycode"
+version = "1.9.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-08-21/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/countrycode_1.9.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/countrycode_1.9.0-ecddf667.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "d560b1c2011e19ebf21f7576ba0be9f5bad573082eda1f555f9153b0ba5ae7da" }
+
+[[targets.packages]]
 package = "pillar"
 version = "1.11.1"
 binary = true
@@ -6156,15 +6356,15 @@ groups = ["main"]
 metadata = { RemoteHash = "94ebd506e9ccf3bf25318be6a182f8f89c3669a77b41864a0b9dbcc1d4337bd3" }
 
 [[targets.packages]]
-package = "selectr"
-version = "0.8-1"
+package = "duckdb"
+version = "2.0.1"
 binary = true
 platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-11-27/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/selectr_0.8-1.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/selectr_0.8-1-27182c1a.tar.gz"
+dependencies = ["DBI"]
+sources = ["https://p3m.dev/cran/2026-11-24/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/duckdb_2.0.1.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/duckdb_2.0.1-b1cefb1a.tar.gz"
 groups = ["main"]
-metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
+metadata = { RemoteHash = "5740d9b4e039232ce0dc8d147eef1267429ad2caae3038cb3a5b9f4b4da1a73b" }
 
 [[targets.packages]]
 package = "brio"
@@ -6262,6 +6462,17 @@ sources = ["https://p3m.dev/cran/2024-03-23/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/repr_1.1.7-7ff11d54.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "73bd696b4d4211096e0d1e382d5ce6591527d2ff400cc7ae8230f0235eed021b" }
+
+[[targets.packages]]
+package = "selectr"
+version = "0.8-1"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-11-27/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/selectr_0.8-1.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/selectr_0.8-1-27182c1a.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
 
 [[targets.packages]]
 package = "tzdb"
@@ -7533,6 +7744,33 @@ groups = ["main"]
 metadata = { RemoteHash = "4f42f5423c45688b39f492c7892d93f37b4541831c8ffb140364d2bd89031ac0" }
 
 [[targets.packages]]
+package = "duckplyr"
+version = "1.2.2"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = [
+    "glue",
+    "memoise",
+    "duckdb",
+    "cli",
+    "dplyr",
+    "rlang",
+    "tidyselect",
+    "tibble",
+    "DBI",
+    "lifecycle",
+    "jsonlite",
+    "pillar",
+    "collections",
+    "magrittr",
+    "vctrs",
+]
+sources = ["https://p3m.dev/cran/2026-10-23/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/duckplyr_1.2.2.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/duckplyr_1.2.2-c43d06b4.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "e6875c8b7d022a871c72585ce7dfe46fda6156e11ff618fce5d165c6d5284731" }
+
+[[targets.packages]]
 package = "R6"
 version = "2.6.1"
 binary = true
@@ -7602,25 +7840,15 @@ groups = ["main"]
 metadata = { RemoteHash = "5f4521b17005e998c4949f5c2a8f5a3948e7d47e77a9f63099c29f5feb04fd04" }
 
 [[targets.packages]]
-package = "reticulate"
-version = "1.48.0"
+package = "collections"
+version = "0.3.12"
 binary = true
 platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
-dependencies = [
-    "RcppTOML",
-    "here",
-    "rappdirs",
-    "rlang",
-    "jsonlite",
-    "png",
-    "withr",
-    "Rcpp",
-    "Matrix",
-]
-sources = ["https://p3m.dev/cran/2026-12-15/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/reticulate_1.48.0.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/reticulate_1.48.0-83170502.tar.gz"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-03-23/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/collections_0.3.12.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/collections_0.3.12-c84fd5fd.tar.gz"
 groups = ["main"]
-metadata = { RemoteHash = "da074458fa4e0a0749ab71757686ae648b00a1a87c343f070eec1f7312cf3764", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+metadata = { RemoteHash = "60e63ee65bc1889e54a008410f53cb5b643f2fffdb926c3ed12316094709c60d" }
 
 [[targets]]
 r_version = "4.6.2"
@@ -7628,7 +7856,23 @@ platform = "x86_64-w64-mingw32"
 bioc-version = "3.23"
 
 [[targets.direct_dependencies]]
+name = "countrycode"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "dbplyr"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "downlit"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "duckdb"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "duckplyr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -7698,6 +7942,27 @@ constraint = "*"
 [[targets.direct_dependencies]]
 name = "lintr"
 constraint = "*"
+
+[[targets.packages]]
+package = "reticulate"
+version = "1.48.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "RcppTOML",
+    "here",
+    "rappdirs",
+    "rlang",
+    "jsonlite",
+    "png",
+    "withr",
+    "Rcpp",
+    "Matrix",
+]
+sources = ["https://p3m.dev/cran/2026-12-15/bin/windows/contrib/4.6/reticulate_1.48.0.zip"]
+target = "bin/windows/4.6/reticulate_1.48.0-83170502.zip"
+groups = ["main"]
+metadata = { RemoteHash = "da074458fa4e0a0749ab71757686ae648b00a1a87c343f070eec1f7312cf3764", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
 
 [[targets.packages]]
 package = "uuid"
@@ -8552,6 +8817,17 @@ groups = ["main"]
 metadata = { RemoteHash = "1de46b83b7038a293e612775197b7ffe47bd079cd2385aa7c65e98171bbd3605" }
 
 [[targets.packages]]
+package = "countrycode"
+version = "1.9.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-08-21/bin/windows/contrib/4.6/countrycode_1.9.0.zip"]
+target = "bin/windows/4.6/countrycode_1.9.0-ecddf667.zip"
+groups = ["main"]
+metadata = { RemoteHash = "d560b1c2011e19ebf21f7576ba0be9f5bad573082eda1f555f9153b0ba5ae7da" }
+
+[[targets.packages]]
 package = "pillar"
 version = "1.11.1"
 binary = true
@@ -8685,15 +8961,15 @@ groups = ["main"]
 metadata = { RemoteHash = "94ebd506e9ccf3bf25318be6a182f8f89c3669a77b41864a0b9dbcc1d4337bd3" }
 
 [[targets.packages]]
-package = "selectr"
-version = "0.8-1"
+package = "duckdb"
+version = "2.0.1"
 binary = true
 platform = "x86_64-w64-mingw32"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-11-27/bin/windows/contrib/4.6/selectr_0.8-1.zip"]
-target = "bin/windows/4.6/selectr_0.8-1-27182c1a.zip"
+dependencies = ["DBI"]
+sources = ["https://p3m.dev/cran/2026-11-24/bin/windows/contrib/4.6/duckdb_2.0.1.zip"]
+target = "bin/windows/4.6/duckdb_2.0.1-b1cefb1a.zip"
 groups = ["main"]
-metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
+metadata = { RemoteHash = "5740d9b4e039232ce0dc8d147eef1267429ad2caae3038cb3a5b9f4b4da1a73b" }
 
 [[targets.packages]]
 package = "brio"
@@ -8791,6 +9067,17 @@ sources = ["https://p3m.dev/cran/2024-03-23/bin/windows/contrib/4.6/repr_1.1.7.z
 target = "bin/windows/4.6/repr_1.1.7-7ff11d54.zip"
 groups = ["dev"]
 metadata = { RemoteHash = "73bd696b4d4211096e0d1e382d5ce6591527d2ff400cc7ae8230f0235eed021b" }
+
+[[targets.packages]]
+package = "selectr"
+version = "0.8-1"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-11-27/bin/windows/contrib/4.6/selectr_0.8-1.zip"]
+target = "bin/windows/4.6/selectr_0.8-1-27182c1a.zip"
+groups = ["main"]
+metadata = { RemoteHash = "79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4" }
 
 [[targets.packages]]
 package = "tzdb"
@@ -10062,6 +10349,33 @@ groups = ["main"]
 metadata = { RemoteHash = "4f42f5423c45688b39f492c7892d93f37b4541831c8ffb140364d2bd89031ac0" }
 
 [[targets.packages]]
+package = "duckplyr"
+version = "1.2.2"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "glue",
+    "memoise",
+    "duckdb",
+    "cli",
+    "dplyr",
+    "rlang",
+    "tidyselect",
+    "tibble",
+    "DBI",
+    "lifecycle",
+    "jsonlite",
+    "pillar",
+    "collections",
+    "magrittr",
+    "vctrs",
+]
+sources = ["https://p3m.dev/cran/2026-10-23/bin/windows/contrib/4.6/duckplyr_1.2.2.zip"]
+target = "bin/windows/4.6/duckplyr_1.2.2-c43d06b4.zip"
+groups = ["main"]
+metadata = { RemoteHash = "e6875c8b7d022a871c72585ce7dfe46fda6156e11ff618fce5d165c6d5284731" }
+
+[[targets.packages]]
 package = "R6"
 version = "2.6.1"
 binary = true
@@ -10131,22 +10445,12 @@ groups = ["main"]
 metadata = { RemoteHash = "5f4521b17005e998c4949f5c2a8f5a3948e7d47e77a9f63099c29f5feb04fd04" }
 
 [[targets.packages]]
-package = "reticulate"
-version = "1.48.0"
+package = "collections"
+version = "0.3.12"
 binary = true
 platform = "x86_64-w64-mingw32"
-dependencies = [
-    "RcppTOML",
-    "here",
-    "rappdirs",
-    "rlang",
-    "jsonlite",
-    "png",
-    "withr",
-    "Rcpp",
-    "Matrix",
-]
-sources = ["https://p3m.dev/cran/2026-12-15/bin/windows/contrib/4.6/reticulate_1.48.0.zip"]
-target = "bin/windows/4.6/reticulate_1.48.0-83170502.zip"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-03-23/bin/windows/contrib/4.6/collections_0.3.12.zip"]
+target = "bin/windows/4.6/collections_0.3.12-c84fd5fd.zip"
 groups = ["main"]
-metadata = { RemoteHash = "da074458fa4e0a0749ab71757686ae648b00a1a87c343f070eec1f7312cf3764", RemoteLinkingToHashes = "Rcpp@1.1.2=2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3" }
+metadata = { RemoteHash = "60e63ee65bc1889e54a008410f53cb5b643f2fffdb926c3ed12316094709c60d" }

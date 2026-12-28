@@ -1,0 +1,346 @@
+---
+title: "Do Social Scientists Need DuckDB?"
+date: '2026-12-28'
+# updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
+# description: When it pays off, and when a Parquet file is enough
+tags: [R, tidyverse, packages, data, DuckDB] # from src/tags.json
+showToc: true # table of contents beside the post
+# numberSections: true   # 1, 2, 3 beside the section headings
+# archive: true   # file under Writing → Archive
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+source("../../../scripts/theme-blog.R")
+options(width = 60) # output fits the text column
+
+# Numbers in the text: num(ess$people), secs(ess$seconds_sav).
+num <- scales::label_comma()
+pct <- scales::label_percent(accuracy = 1)
+secs <- \(x) sprintf(if (x < 0.01) "%.3f" else "%.2f", x)
+ess <- read_csv("ess.csv", show_col_types = FALSE) |> # scripts/test-duckdb-ess.R
+  deframe() |>
+  as.list()
+timings <- read_csv("timings.csv", show_col_types = FALSE) # scripts/duckdb-benchmark.R
+largest <- timings |>
+  slice_max(rows) |>
+  pivot_wider(names_from = tool, values_from = seconds)
+# Where the lines in the chart cross.
+overtakes <- timings |>
+  pivot_wider(names_from = tool, values_from = seconds) |>
+  with(10^approx(dplyr - DuckDB, log10(rows), xout = 0)$y)
+
+# What the text says in words. If this fails after new measurements, rewrite the sentence.
+stopifnot(
+  "DuckDB adds nothing here" = abs(ess$seconds_duckdb - ess$seconds_parquet) < 0.003,
+  "five variables differ" = ess$variables_differing == 5,
+  "10 million rows" = largest$rows == 1e7
+)
+
+# A temporary project, so here::here() works as it would for the reader. ParlGov 2024 (CC0) comes
+# from data/parlgov/ (not in git): view_party.csv, view_election.csv, view_cabinet.csv.
+parlgov <- list.files("../../../data/parlgov", full.names = TRUE)
+stopifnot(length(parlgov) == 3)
+root <- file.path(tempdir(), "my-paper")
+dir.create(file.path(root, "data/raw/parlgov"), recursive = TRUE)
+dir.create(file.path(root, "data/processed"))
+file.create(file.path(root, ".here"))
+file.copy(parlgov, file.path(root, "data/raw/parlgov"))
+knitr::opts_knit$set(root.dir = root)
+
+# Show a readable project folder instead of the temporary one.
+output_hook <- knitr::knit_hooks$get("output")
+knitr::knit_hooks$set(output = \(x, options) {
+  output_hook(gsub(normalizePath(root), "/Users/kleinlennart/my-paper", x, fixed = TRUE), options)
+})
+
+# A made-up survey of six people, as in the import post.
+haven::write_sav(
+  tibble(
+    cntry = c("DE", "DE", "FR", "FR", "PL", "PL"),
+    gndr = haven::labelled(c(1, 2, 2, 1, 2, 1), c(Male = 1, Female = 2), "Gender"),
+    trstplt = c(4, NA, 6, 2, NA, 5)
+  ),
+  file.path(root, "data/raw/survey.sav")
+)
+```
+
+## The short answer
+
+Probably not yet. [DuckDB](https://duckdb.org/) is a very fast database that runs inside R, with no server to set up. But most survey and country datasets are too small for you to notice. **Save your data as [Parquet](https://parquet.apache.org/) first. Add DuckDB when you have millions of rows.**
+
+| Pros | Cons |
+|:------------------------------------|:------------------------------------|
+| very fast with millions of rows | no gain for a normal survey |
+| reads files without loading them into R | can't open `.sav` or `.dta` itself[^addon] |
+| you keep writing {dplyr} code | value labels get lost |
+| short checks for whole files | models still run in R |
+| the same files work in {Python} too | rows come back in no fixed order |
+
+[^addon]: The add-on [stats_duck](https://duckdb.org/community_extensions/extensions/stats_duck) can, but the value labels are lost, and {haven} was faster in a test with the European Social Survey.
+
+## Save a Parquet copy first
+
+Parquet files store each variable separately, so R reads only the ones you ask for. Read the original once with {haven}, then save a copy:
+
+```{r}
+#| label: save-parquet
+survey <- haven::read_sav(
+  here::here("data/raw/survey.sav")
+)
+
+survey_clean <- survey |>
+  mutate(gender = haven::as_factor(gndr))
+
+survey_clean |>
+  nanoparquet::write_parquet(
+    here::here("data/processed/survey.parquet")
+  )
+```
+
+Turn labels into factors before you save, because Parquet keeps only the numbers:
+
+```{r}
+#| label: read-parquet
+nanoparquet::read_parquet(
+  here::here("data/processed/survey.parquet")
+)
+```
+
+This one step brings most of the speed, for example when averaging trust in politicians by country in the European Social Survey [-@ess2026], with `r num(ess$people)` people:[^ess]
+
+| File | Read with | Seconds |
+|:-----------------------|:-----------------------|-----------------------:|
+| `.sav` | {haven} | `r secs(ess$seconds_sav)` |
+| `.csv` | {readr} | `r secs(ess$seconds_csv)` |
+| Parquet | {nanoparquet} | `r secs(ess$seconds_parquet)` |
+| Parquet | DuckDB | `r secs(ess$seconds_duckdb)` |
+
+DuckDB adds nothing here.
+
+[^ess]: Reading five variables of round 11 and calculating the average.
+
+## When DuckDB starts to pay off
+
+When running the same task on larger and larger made-up surveys, {dplyr} is faster at first:[^laptop]
+
+```{r}
+#| label: timings
+#| echo: false
+#| fig-alt: !expr |-
+#|   sprintf(
+#|     "Line chart of seconds by number of rows, from 10 thousand to 10 million. dplyr starts lower, passes DuckDB at about %s rows, and reaches %s seconds. DuckDB stays almost flat and ends at %s seconds.",
+#|     num(signif(overtakes, 1)), secs(largest$dplyr), secs(largest$DuckDB)
+#|   )
+ends <- filter(timings, rows == max(rows))
+ggplot(timings, aes(rows, seconds, color = tool)) +
+  geom_vline(xintercept = ess$people, color = blog_light["line"], linewidth = 0.4) +
+  annotate(
+    "text",
+    x = 57000,
+    y = 0.5,
+    label = "one ESS round",
+    hjust = 0,
+    color = blog_light["muted"],
+    size = 4.2
+  ) +
+  geom_line(linewidth = 1.3, lineend = "round", linejoin = "round") +
+  geom_point(data = ends, size = 2.6) +
+  geom_label(
+    data = ends,
+    aes(label = tool),
+    color = blog_light["ink"],
+    hjust = 0,
+    nudge_x = 0.06,
+    fontface = "bold",
+    border.color = NA
+  ) +
+  scale_x_log10(
+    breaks = 10^(4:7),
+    labels = c("10 thousand", "100 thousand", "1 million", "10 million"),
+    expand = expansion(mult = c(0.05, 0.24))
+  ) +
+  scale_y_continuous(breaks = seq(0, 0.6, 0.2)) +
+  scale_color_manual(
+    values = c(
+      dplyr = blog_colors[["ink"]],
+      DuckDB = blog_colors[["orange"]]
+    )
+  ) +
+  labs(
+    title = paste(
+      "DuckDB overtakes dplyr at about",
+      num(signif(overtakes, 1)),
+      "rows"
+    ),
+    subtitle = "Seconds for a weighted average by country and year",
+    x = "Rows",
+    y = NULL
+  )
+```
+
+At 10 million rows, DuckDB needs `r secs(largest$DuckDB)` seconds and {dplyr} `r secs(largest$dplyr)`. That is `r round(largest$dplyr / largest$DuckDB)` times faster, but you only feel it if you run it again and again.
+
+The better reason is memory. {dplyr} has to load the variables into R first, while DuckDB works on the file and can handle [data larger than your memory](https://duckdb.org/docs/lts/guides/performance/how_to_tune_workloads). Think of register data, web tracking, or millions of social media posts.
+
+[^laptop]: Average trust by country and year, weighted, median of five runs. {dplyr} reads the file with {nanoparquet}, DuckDB runs through {dbplyr}. Measured on a laptop with an Apple M3 Pro.
+
+## Use it from R
+
+You don't have to learn SQL. {dbplyr} translates your {dplyr} code:
+
+```{r}
+#| label: dbplyr
+#| message: false
+con <- DBI::dbConnect(duckdb::duckdb())
+
+survey_db <- duckdb::tbl_file(
+  con,
+  here::here("data/processed/survey.parquet")
+)
+
+survey_db |>
+  summarise(
+    .by = cntry,
+    trust = mean(trstplt, na.rm = TRUE)
+  ) |>
+  arrange(cntry) |>
+  collect()
+```
+
+Nothing runs until [`collect()`](https://dplyr.tidyverse.org/reference/compute.html). Before that, you only build a query, and [`show_query()`](https://dplyr.tidyverse.org/reference/explain.html) shows the SQL. Four things are different from {dplyr}:
+
+- **Order:** without [`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html), rows come back in any order.
+- **Missing values:** [`mean()`](https://rdrr.io/r/base/mean.html) always ignores them, even without `na.rm = TRUE`. {dbplyr} warns you once.
+- **Factors** arrive as text. Set the order of the levels after [`collect()`](https://dplyr.tidyverse.org/reference/compute.html).
+- **Some functions don't exist in SQL**, such as [`weighted.mean()`](https://rdrr.io/r/stats/weighted.mean.html). You get an error, so divide [`sum(x * w)`](https://rdrr.io/r/base/sum.html) by [`sum(w)`](https://rdrr.io/r/base/sum.html), and drop the missing values first.
+
+{duckplyr} promises the same without any changes to your code. But it can't translate [`case_when()`](https://dplyr.tidyverse.org/reference/case-and-replace-when.html), [`str_detect()`](https://stringr.tidyverse.org/reference/str_detect.html), or [`pivot_longer()`](https://tidyr.tidyverse.org/reference/pivot_longer.html) yet. It then goes back to {dplyr} without telling you, and the speed is gone.[^stingy]
+
+[^stingy]: Tested with {duckplyr} `r packageVersion("duckplyr")`. To get an error instead, open the file with `prudence = "stingy"`.
+
+## Relational data
+
+Some data come as several tables that belong together. [ParlGov](https://www.parlgov.org/data-info/) has one for parties, one for elections, and one for governments, linked by IDs [@doring2024ParlGov]. This is what databases are made for:
+
+```{r}
+#| label: parlgov
+parlgov_file <- \(name) {
+  duckdb::tbl_file(
+    con,
+    here::here("data/raw/parlgov", name)
+  )
+}
+party <- parlgov_file("view_party.csv")
+election <- parlgov_file("view_election.csv")
+cabinet <- parlgov_file("view_cabinet.csv")
+```
+
+Which party families have led governments since 1990? The governments are in one table, the families in another:
+
+```{r}
+#| label: join
+cabinet |>
+  filter(
+    prime_minister == 1,
+    start_date >= "1990-01-01"
+  ) |>
+  left_join(
+    party |> select(party_id, family_name),
+    by = "party_id"
+  ) |>
+  count(family_name) |>
+  arrange(desc(n)) |>
+  head(5) |>
+  collect()
+```
+
+These tables are small, so {dplyr} would be just as good. DuckDB is worth it when one of them has millions of rows, such as single speeches in parliament.
+
+Before you trust a join, look for rows without a partner. Does every party in government have an election result?
+
+```{r}
+#| label: anti-join
+cabinet |>
+  filter(cabinet_party == 1) |>
+  anti_join(
+    election,
+    by = join_by(election_id, party_id)
+  ) |>
+  count(country_name, party_name_short) |>
+  arrange(desc(n)) |>
+  head(3) |>
+  collect()
+```
+
+```{r}
+#| label: merkel
+#| include: false
+merkel <- cabinet |>
+  filter(cabinet_name == "Merkel I", cabinet_party == 1) |>
+  left_join(
+    election |> select(election_id, party_id, vote_share),
+    by = join_by(election_id, party_id)
+  ) |>
+  collect() |>
+  summarise(
+    found = toString(party_name_short[!is.na(vote_share)]),
+    share = sum(vote_share, na.rm = TRUE)
+  )
+stopifnot("only the SPD is found" = merkel$found == "SPD")
+```
+
+No. ParlGov counts CDU and CSU as one party in governments, but as two in elections. If you add up the vote shares of Merkel's first government, you get `r pct(merkel$share / 100)`, because only the SPD is found. DuckDB doesn't warn you about this, and neither does {dplyr} by default.
+
+## Check your data
+
+A little SQL is worth it here. `SUMMARIZE` describes every variable in a file:
+
+```{r}
+#| label: summarize
+DBI::dbGetQuery(
+  con,
+  "SELECT column_name, min, max, null_percentage
+   FROM (SUMMARIZE FROM
+     'data/raw/parlgov/view_party.csv')
+   WHERE column_name IN
+     ('left_right', 'eu_anti_pro', 'party_id')"
+)
+```
+
+```{r}
+#| label: no-eu-position
+#| include: false
+no_eu_position <- party |>
+  summarise(share = mean(if_else(is.na(eu_anti_pro), 1, 0))) |>
+  pull(share)
+```
+
+Of the parties, `r pct(no_eu_position)` have no position on the EU, which is good to know before you use it.
+
+Comparing two files is just as short, and it can bring surprises. The European Social Survey offers the same data for SPSS and for Stata, but five variables differ. In the Stata file, the country of birth is `6666` for `r num(ess$birth_country_6666)` people. That is the code for "not applicable", mostly because they were born in the country they live in. In the SPSS file, they are `NA`.
+
+```{r}
+#| label: disconnect
+#| include: false
+DBI::dbDisconnect(con)
+```
+
+## A workflow that works
+
+1. Read the original with {haven}, and turn labels into factors.
+2. Save a Parquet copy in `data/processed/`.
+3. Work with {nanoparquet} and {dplyr}.
+4. Too slow, or too big for your memory? Open the same file with DuckDB and keep your {dplyr} code.
+5. [`collect()`](https://dplyr.tidyverse.org/reference/compute.html) only what you need, and run your models in R.
+
+You can start with the first three today, and add DuckDB later without changing your files.
+
+## Further reading
+
+- [A Political Scientist's Guide to Getting Data into R](../import-data-r/), for everything before the Parquet file.
+- [Databases](https://r4ds.hadley.nz/databases.html) in *R for Data Science*, on {dbplyr} and a first look at SQL.
+- [Introduction to {dbplyr}](https://dbplyr.tidyverse.org/articles/dbplyr.html).
+- [DuckDB in R](https://duckdb.org/docs/lts/clients/r), the official guide.

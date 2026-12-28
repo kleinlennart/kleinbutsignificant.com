@@ -1,0 +1,8 @@
+name,value
+people,50116
+seconds_sav,0.203
+seconds_csv,0.14
+seconds_parquet,0.006
+seconds_duckdb,0.006
+variables_differing,5
+birth_country_6666,45534
