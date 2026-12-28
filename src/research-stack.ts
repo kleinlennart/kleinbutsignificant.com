@@ -1,4 +1,4 @@
-// Everything on /research-stack/ (draft: only in `pnpm dev`). PLACEHOLDER picks, to try out the map.
+// Everything on /research-stack/. Work in progress: not all picks are final.
 // A hex shows its sticker once src/assets/hex/<name>.webp exists, else its name.
 import type { ImageMetadata } from 'astro';
 import packages from './r-packages.json';
@@ -288,7 +288,7 @@ export const CLUSTERS: Cluster[] = [
   {
     title: 'Report',
     post: 'regression-tables-r',
-    postHexes: ['modelsummary', 'tinytable', 'easystats', 'LaTeX', 'Quarto'],
+    postHexes: ['fixest', 'modelsummary', 'tinytable', 'LaTeX', 'Quarto'],
     picks: [
       {
         name: 'modelsummary',

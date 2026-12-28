@@ -1,15 +1,10 @@
 ---
-// Clickable hex map of research tools (src/research-stack.ts). Draft: no page in production builds.
-// To publish, move this file to src/pages/research-stack.astro and drop getStaticPaths.
+// Clickable hex map of research tools (src/research-stack.ts). noindex while it is work in progress.
 import { slug } from 'github-slugger';
-import Base from '../../layouts/Base.astro';
-import Hex from '../../components/Hex.astro';
-import { getWriting, hideDrafts } from '../../lib/content';
-import { CLUSTERS, hue, website } from '../../research-stack';
-
-export function getStaticPaths() {
-  return hideDrafts ? [] : [{ params: { index: undefined } }];
-}
+import Base from '../layouts/Base.astro';
+import Hex from '../components/Hex.astro';
+import { getWriting, hideDrafts } from '../lib/content';
+import { CLUSTERS, hue, website } from '../research-stack';
 
 const picks = CLUSTERS.flatMap(({ picks }) => picks);
 const links = new Map(picks.map(({ name }) => [name, new Set<string>()]));
@@ -48,7 +43,7 @@ const replaces = (name: string) => picks.filter((p) => p.replacedBy === name).ma
 >
   <meta slot="head" name="robots" content="noindex" />
   <h1 class="page-title">Research Stack Map</h1>
-  <p class="status">Rough draft. The picks are placeholders.</p>
+  <p class="status">Work in progress</p>
 
   <div class="layout">
     <div class="map">

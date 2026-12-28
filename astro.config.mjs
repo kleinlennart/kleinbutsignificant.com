@@ -11,6 +11,7 @@ import rehypeCitation from 'rehype-citation';
 import remarkObsidian from './src/plugins/remark-obsidian.mjs';
 import rehypeSidenotes from './src/plugins/rehype-sidenotes.mjs';
 import rehypeCodeFile from './src/plugins/rehype-code-file.mjs';
+import rehypeCodeLinks from './src/plugins/rehype-code-links.mjs';
 import rehypeCodeOutput from './src/plugins/rehype-code-output.mjs';
 import rehypeDecimalAlign from './src/plugins/rehype-decimal-align.mjs';
 import rehypeQuartoFigures from './src/plugins/rehype-quarto-figures.mjs';
@@ -47,7 +48,7 @@ export default defineConfig({
   image: { layout: 'constrained', responsiveStyles: true },
   integrations: [
     mdx(),
-    sitemap({ filter: (page) => !page.endsWith('/stack/') }), // noindex
+    sitemap({ filter: (page) => !/\/(research-)?stack\/$/.test(page) }), // noindex
     contentAssets({ sections: ['writing'] }),
     quartoRender(), // dev only: saving a .qmd/.Rmd renders it
     {
@@ -78,6 +79,7 @@ export default defineConfig({
         rehypeDecimalAlign, // numbers in tables line up on the point
         rehypeCodeFile,
         rehypeCodeOutput, // what code printed looks different from code
+        rehypeCodeLinks, // [`labels`](#labels) jumps to that line of code
         // {readr} links to the package's website
         [rehypeRPackages, { packages: JSON.parse(fs.readFileSync(rPackages, 'utf8')) }],
         // `version` is only for Astro: it renders posts again when the config changes, but doesn't
