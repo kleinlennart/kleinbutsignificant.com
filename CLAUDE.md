@@ -65,6 +65,15 @@ Tokens are in [src/styles/tokens.css](src/styles/tokens.css). The palette is cur
 - Keep commit and pull request text terse: what changed, and the reason only where the diff doesn't show it.
 - Upgrades go through a pull request; writing and small edits can go straight to `master`. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on both: check, lint, format check, build, site audit, browser tests, and the `uv` lockfile. A high or critical npm advisory fails it. After changing a `uses:`, run `gh actions-lock`.
 
+## Looking up docs
+
+Don't answer version-specific questions about these tools from memory. Check the installed version, then use the first source that covers it:
+
+1. What's installed: `--help`, the types in `node_modules/`, and the `r-btw` MCP server for R help pages and package NEWS.
+2. Astro: the `astro-docs` MCP server. Vercel: `vercel docs search <query>`.
+3. `llms.txt` (an index of the latest docs, which can be ahead of the installed version): [Quarto](https://quarto.org/llms.txt), [uv](https://docs.astral.sh/uv/llms.txt), [Ruff](https://docs.astral.sh/ruff/llms.txt), [oxlint](https://oxc.rs/llms.txt), [Prettier](https://prettier.io/llms.txt), [ggplot2](https://ggplot2.tidyverse.org/llms.txt), [GitHub](https://docs.github.com/llms.txt), [Claude Code](https://code.claude.com/docs/llms.txt).
+4. Everything else: the tool's official docs pages, and `gh release view -R <owner>/<repo>` for what changed.
+
 ## Redirects and deploy
 
 - v1 URLs redirect in [vercel.json](vercel.json), one rule per address that existed. They work only on Vercel, not in `pnpm dev` or `dist/`.
