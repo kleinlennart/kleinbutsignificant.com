@@ -232,6 +232,73 @@ Table 2: Education and Trust in Politicians
 - `labels` does three things: names, order, and which rows appear
 - `vcov` changes the standard errors without a new model
 
+How the packages and functions fit together:
+
+<figure class="chain">
+<section class="chain-step">
+
+![](../../../src/assets/stack/r.webp)
+
+**base R**  
+[`lm()`](https://rdrr.io/r/stats/lm.html)  
+fits the model
+
+</section>
+<section class="chain-box">
+
+**`reg_table()`** the one function you write
+
+<section class="chain-step">
+
+<span class="chain-hex">modelsummary</span>
+
+**modelsummary**  
+[`modelsummary()`](https://modelsummary.com/man/modelsummary.html)  
+puts the numbers in a table
+
+</section>
+<section class="chain-step">
+
+![](../../../src/assets/hex/tinytable.webp)
+
+**tinytable**  
+[`format_tt()`](https://vincentarelbundock.github.io/tinytable/man/format_tt.html)  
+gets it ready to print
+
+</section>
+<section class="chain-base">
+
+the numbers come from {easystats}:
+
+![](../../../src/assets/hex/parameters.webp) **parameters**  
+coefficients
+
+![](../../../src/assets/hex/performance.webp) **performance**  
+model fit
+
+</section>
+</section>
+<section class="chain-out">
+<section class="chain-step">
+
+![](../../../src/assets/hex/latex.webp)
+
+**LaTeX**  
+[`save_tt()`](https://vincentarelbundock.github.io/tinytable/man/save_tt.html)  
+`\input{}`
+
+</section>
+<section class="chain-step">
+
+![](../../../src/assets/hex/quarto.webp)
+
+**Quarto**  
+print it in a chunk
+
+</section>
+</section>
+</figure>
+
 ## Fixed effects
 
 - 29 country rows nobody reads: leave them out of `labels`, and say so in one row instead

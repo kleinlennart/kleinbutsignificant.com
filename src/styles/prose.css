@@ -487,6 +487,168 @@
 .steps .mac-green {
   fill: #28c840;
 }
+/* How packages and functions fit together: hexes in the order they run, with a box around those that
+   one function hides. The arrows are the path to follow. */
+.prose .chain {
+  --w: 4.5rem;
+  display: grid;
+  gap: 2rem;
+  margin: var(--space-4) 0;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+.prose .chain p {
+  margin: 0;
+  color: var(--color-muted);
+}
+.prose .chain strong {
+  font-size: var(--step-0);
+  color: var(--color-fg);
+}
+.prose .chain code {
+  padding: 0;
+  background: none;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--color-fg);
+}
+.prose .chain p > img {
+  display: block;
+  width: var(--w);
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+.prose .chain-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--w) 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+/* {R} has a logo, not a hex: centred in the space of one. */
+.prose .chain > .chain-step p > img {
+  width: 3.5rem;
+  margin: 0 auto 0 0;
+}
+.prose .chain-hex {
+  display: grid;
+  place-items: center;
+  width: var(--w);
+  aspect-ratio: 1 / 1.1547;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: oklch(0.52 0.14 222); /* as on the Research Stack Map */
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.prose .chain-box {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: var(--space-3);
+  border-radius: 12px;
+  background: var(--color-code-bg);
+}
+.prose .chain-box > p {
+  margin-bottom: -1rem;
+}
+.prose .chain-box > p code {
+  font-size: 0.9375rem;
+}
+.prose .chain-base {
+  --w: 2.25rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: var(--space-2) 1.25rem;
+}
+.prose .chain-base p:first-child {
+  grid-column: 1 / -1;
+}
+.prose .chain-base p > img {
+  float: left;
+  margin-right: var(--space-2);
+}
+.prose .chain-base strong {
+  font-size: inherit;
+  white-space: nowrap;
+}
+.prose .chain-out {
+  --w: 3.25rem;
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+}
+/* The arrows */
+.prose .chain > .chain-box::before,
+.prose .chain-step + .chain-step::before,
+.prose .chain-out .chain-step::before,
+.prose .chain > .chain-out::before {
+  content: '↓';
+  position: absolute;
+  top: -2rem;
+  left: 0;
+  width: 4.5rem;
+  line-height: 2rem;
+  text-align: center;
+  font-size: var(--step-1);
+  color: var(--color-muted);
+}
+.prose .chain-out .chain-step::before {
+  content: none;
+}
+@media (min-width: 40rem) {
+  .prose .chain {
+    grid-template-columns: 5rem 1fr 8.5rem;
+  }
+  .prose .chain > .chain-step,
+  .prose .chain-box > .chain-step {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: var(--space-2);
+  }
+  .prose .chain > .chain-step {
+    padding-top: 3.1rem;
+  }
+  .prose .chain-box {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3) 1.75rem;
+  }
+  .prose .chain-box > p,
+  .prose .chain-base {
+    grid-column: 1 / -1;
+  }
+  .prose .chain-box > p {
+    margin: 0;
+  }
+  .prose .chain-out {
+    align-content: space-evenly;
+  }
+  .prose .chain-out .chain-step {
+    gap: var(--space-2);
+  }
+  .prose .chain > .chain-box::before,
+  .prose .chain-step + .chain-step::before,
+  .prose .chain-out .chain-step::before {
+    content: '→';
+    top: 0;
+    left: -2rem;
+    width: 2rem;
+    line-height: 5.2rem;
+  }
+  .prose .chain > .chain-box::before {
+    top: 3.1rem;
+  }
+  .prose .chain-out .chain-step::before {
+    top: calc(50% - 1rem);
+    line-height: 2rem;
+  }
+  .prose .chain > .chain-out::before {
+    content: none;
+  }
+}
 /* What code printed (rehype-code-output.mjs): on the bare page, on a line, like a margin note. */
 .prose pre.output {
   margin: 0.75rem 0 0 var(--space-3);

@@ -45,6 +45,7 @@ R posts load [scripts/theme-blog.R](../scripts/theme-blog.R) in their setup chun
 - a workflow is a row of small drawings (`.steps`), not a flowchart: copy [_steps.html](../content/writing/regression-tables-r/_steps.html). Pretty before technical: no code or object names in it
 - captions describe the step in general, not the example of the post
 - grey shapes, UN blue `#009edb` only for the one thing to follow; other colours only where they name a thing (red PDF label, the Mac window buttons)
+- packages and functions: hexes in the order they run (`.chain`, in the same post), a box around what one function hides, grey arrows (the hexes bring the colour). Written as Markdown inside `<figure>` and `<section>`, because Quarto drops `:::` divs from the `.md`
 
 ## Share images
 
