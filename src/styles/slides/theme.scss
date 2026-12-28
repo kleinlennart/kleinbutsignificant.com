@@ -4,8 +4,13 @@
 // and embed-resources: true, so the fonts below end up inside the one HTML file.
 
 /*-- scss:defaults --*/
-$font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
-$font-family-monospace: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+$font-family-sans-serif:
+  'Source Sans 3',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  sans-serif;
+$font-family-monospace: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
 $body-bg: #ffffff;
 $body-color: #111111;
@@ -26,11 +31,11 @@ $code-block-font-size: 0.75em;
 // The url is resolved from the compiled CSS, content/writing/<slug>/slides_files/libs/revealjs/dist/theme/,
 // so it climbs 8 levels to the repo root. It works for any deck at content/writing/<slug>/.
 @font-face {
-  font-family: "Source Sans 3";
+  font-family: 'Source Sans 3';
   font-style: normal;
   font-weight: 200 900;
-  src: url("../../../../../../../../src/styles/slides/fonts/source-sans-3-latin-wght-normal.woff2")
-    format("woff2");
+  src: url('../../../../../../../../src/styles/slides/fonts/source-sans-3-latin-wght-normal.woff2')
+    format('woff2');
 }
 
 .reveal a {
