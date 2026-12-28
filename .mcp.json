@@ -4,6 +4,10 @@
       "type": "stdio",
       "command": "Rscript",
       "args": ["-e", "btw::btw_mcp_server(btw::btw_tools(c('docs', 'env', 'sessioninfo', 'cran')))"]
+    },
+    "astro-docs": {
+      "type": "http",
+      "url": "https://mcp.docs.astro.build/mcp"
     }
   }
 }
