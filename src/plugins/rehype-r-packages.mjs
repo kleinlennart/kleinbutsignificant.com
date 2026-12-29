@@ -1,7 +1,7 @@
 // {readr} in text becomes a link to the package's website, with muted braces (src/r-packages.json: the pkgdown site,
 // or CRAN for packages without one),
 // after a mini hex if there is a sticker (src/assets/hex/<name>.webp).
-// {R} and {Python} become the word after its logo, without braces. Tools also get a link: {uv} as a package,
+// {R}, {Python}, {HTML}, and {PDF} become the word after its logo, without braces. Tools also get a link: {uv} as a package,
 // {Docker} as a service, which looks like any other link (`service`).
 // Code stays as it is; in headings and links the name is styled but not linked.
 import fs from 'node:fs';
@@ -9,15 +9,23 @@ import path from 'node:path';
 import { SKIP, visit } from 'unist-util-visit';
 
 const HEXES = path.resolve('src/assets/hex');
-/** Languages and tools written as {R}, with their logo (scripts/stack-logos.mjs), 16 px high. */
+/** Languages, file formats, and tools written as {R}, with their logo (scripts/stack-logos.mjs), 16 px high. */
 export const TOOLS = {
   R: { logo: 'src/assets/stack/r.webp', width: 20, height: 16 },
   Python: { logo: 'src/assets/stack/python.webp', width: 16, height: 16 },
+  HTML: { logo: 'src/assets/stack/html.webp', width: 14, height: 16 },
+  PDF: { logo: 'src/assets/stack/pdf.webp', width: 15, height: 16 },
   uv: {
     logo: 'src/assets/stack/uv.webp',
     width: 16,
     height: 16,
     href: 'https://docs.astral.sh/uv/',
+  },
+  Quarto: {
+    logo: 'src/assets/stack/quarto.webp',
+    width: 16,
+    height: 16,
+    href: 'https://quarto.org',
   },
   Docker: {
     logo: 'src/assets/stack/docker.webp',

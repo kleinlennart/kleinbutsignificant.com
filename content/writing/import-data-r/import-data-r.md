@@ -77,7 +77,7 @@ The one rule that matters: **never change a file in `data/raw/`**. Everything in
 
 ### Find files with {here}
 
-[`here::here()`](https://here.r-lib.org/reference/here.html) builds paths from the project folder. The same line works in a script, in a Quarto file in a subfolder, and on your coauthor's laptop. No [`setwd()`](https://rdrr.io/r/base/getwd.html).
+[`here::here()`](https://here.r-lib.org/reference/here.html) builds paths from the project folder. The same line works in a script, in a {Quarto} file in a subfolder, and on your coauthor's laptop. No [`setwd()`](https://rdrr.io/r/base/getwd.html).
 
 <figure>
 <img src="here.webp" width="400" height="344" loading="lazy" alt="Cartoon of two paths. On the left, a scared fuzzy monster runs out of a spooky forest, where setwd() calls and broken file paths are written on the branches. On the right, a sunny path with flowers and a rainbow, with signs saying “here!” and “it’s all right here!”. A monster with a backpack looks towards the sunny path. Title: “here: find your path!”">

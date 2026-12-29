@@ -14,6 +14,7 @@
 //   package-braces      a package from src/r-packages.json that isn't written as {readr}
 //   planning-notes      a comment over several lines, which ends up in the page's source (not checked in drafts)
 //   tool-braces         a tool with a logo (uv, Docker, …) that isn't written as {uv} (not checked in the archive)
+//   tool-link           a tool without a logo (LuaLaTeX, TinyTeX, …) that is never linked (not checked in the archive)
 //   package-unknown     {pkg} that isn't in src/r-packages.json, so it gets no link
 //   oxford-comma        "a, b and c"
 //   share-image         no `shareImage` (not checked in drafts and the archive)
@@ -36,6 +37,8 @@ const WORDS = new Set(
   'did glue haven here labelled margins mice ordinal parameters performance survey'.split(' '),
 );
 const WIDTH = 60;
+// Tools without a logo: a normal link at the first mention.
+const PLAIN_TOOLS = ['LuaLaTeX', 'pdfLaTeX', 'TinyTeX', 'TeX Live', 'CTAN'];
 const ERRORS = new Set([
   'subtitle-full-stop',
   'function-link',
@@ -168,6 +171,12 @@ function lint(raw) {
         new RegExp(`(?<![\\w{:./@-])${escape(name)}(?![\\w}:/-])`, 'g'),
       ))
         add(index, 'tool-braces', `Write {${name}}, which adds its logo and link`);
+  if (!/^archive: *true\b/m.test(frontmatter))
+    for (const name of PLAIN_TOOLS) {
+      const index = words.search(new RegExp(`(?<!\\w)${name}(?!\\w)`));
+      if (index !== -1 && !prose.includes(`[${name}`))
+        add(index, 'tool-link', `Link ${name} at the first mention`);
+    }
   const seen = new Set();
   for (const { 1: name, index } of words.matchAll(/(?<![\w$\\{])\{([A-Za-z][\w.]+)\}/g)) {
     if (seen.has(name) || !PACKAGES.includes(name) || !lacksHex(name)) continue;

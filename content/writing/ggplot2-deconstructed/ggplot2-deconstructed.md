@@ -35,4 +35,4 @@ European Social Survey: years of education and left-right self-placement for 39,
 
 The animation follows the ggplot2-deconstructed style from Emil Hvitfeldt's [tidy-animations](https://github.com/EmilHvitfeldt/tidy-animations).
 
-Here the cards are drawn in R. Each one is the same ggplot with every other part made transparent, so all cards share the exact same layout and line up when they're stacked. R saves them as transparent PNGs, reveal.js fragments step through the stages, and [anime.js](https://animejs.com/) does the motion. The deck is a Quarto file in the same folder as this post, rendered to one self-contained HTML file.
+Here the cards are drawn in R. Each one is the same ggplot with every other part made transparent, so all cards share the exact same layout and line up when they're stacked. R saves them as transparent PNGs, reveal.js fragments step through the stages, and [anime.js](https://animejs.com/) does the motion. The deck is a {Quarto} file in the same folder as this post, rendered to one self-contained HTML file.

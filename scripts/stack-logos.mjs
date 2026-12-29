@@ -41,6 +41,9 @@ const LOGOS = {
   python: iconify('logos/python'),
   uv: `${iconify('simple-icons/uv')}?color=%23de5fe9`,
   docker: `${iconify('simple-icons/docker')}?color=%236172ff`,
+  quarto: `${iconify('simple-icons/quarto')}?color=%2339729e`,
+  html: `${iconify('simple-icons/html5')}?color=%23e34f26`,
+  pdf: `${iconify('ph/file-pdf-fill')}?color=%23d93025`, // Phosphor (MIT); PDF has no logo of its own
   overleaf: `${iconify('simple-icons/overleaf')}?color=%2347a141`,
   // Icon sets: gilbarbara/logos (CC0), vscode-icons (MIT)
   vscode: iconify('logos/visual-studio-code'),
