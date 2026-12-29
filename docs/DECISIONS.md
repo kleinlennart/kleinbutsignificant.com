@@ -4,6 +4,20 @@ Why the site is the way it is, newest first. One entry per choice someone could 
 
 Each entry: what was decided, why, what else was considered. If a decision changes, add a new entry and mark the old one as replaced.
 
+## 2026-12-29
+
+### A Share menu on every post
+
+"Copy link" for colleagues, "Copy link to Markdown" (the `.md` address) for AI models that open links, and "Copy as Markdown" (the text) for those that don't ([Share.astro](../src/components/Share.astro)). It replaces the single "Copy as Markdown" button. The links are always the public address, also on the dev server. Considered: "Copy link for AI" as the name.
+
+### LaTeX updates come from a dated snapshot
+
+`pnpm maintain` updates TinyTeX from the TeX Live archive of 7 days ago ([texlive.mjs](../scripts/texlive.mjs)): the same waiting time as for the other packages, and the recorded day is enough to install the same versions again. The PDFs are committed, so nobody needs LaTeX to build the site. Considered: the live server (no waiting time, not repeatable), and Docker or Nix (too much for one post).
+
+### UI icons come from Phosphor
+
+Thin lines and square corners, like the rules and boxes of the site. Considered: Octicons (used before; heavier), Lucide and Tabler (rounder). The link to Markdown has a document icon, not the Markdown logo. All icons and signs are listed in [STYLE.md](STYLE.md#icons-signs-and-logos).
+
 ## 2026-12-28
 
 ### Posts of one day are sorted by time
@@ -46,7 +60,7 @@ Each chart is saved in a light and a dark version, and the page picks one. The d
 
 ### "Copy as Markdown" on every post
 
-Readers hand posts to an AI agent, so each post has a button that copies its `.md` copy. That copy is now shorter: function names lose their help links, tables their padding, and images are Markdown instead of HTML. The same text is at `<url>.md` for agents that fetch it themselves.
+*Replaced on 2026-12-29: now part of the Share menu.* Readers hand posts to an AI agent, so each post has a button that copies its `.md` copy. That copy is now shorter: function names lose their help links, tables their padding, and images are Markdown instead of HTML. The same text is at `<url>.md` for agents that fetch it themselves.
 
 ### Tags come from one list
 

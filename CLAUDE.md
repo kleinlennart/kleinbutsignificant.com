@@ -29,7 +29,7 @@ pnpm cover <slug>  # render a made project cover: scripts/covers/<slug>.html →
 pnpm cover posts/<slug>  # share image of a post: scripts/covers/posts/<slug>.html → content/writing/<slug>/share.png (frontmatter: shareImage)
 pnpm shot <slug> <url>  # screenshot a live site as a project cover: 2880×1800 JPG → content/projects/images/<slug>.jpg
 pnpm logos         # download logos for /stack/ that Simple Icons lacks → src/assets/stack/ (sources in scripts/stack-logos.mjs)
-pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, uv, rig) + check/lint/build/test; the repo-maintenance skill drives it. Needs the Node from .nvmrc
+pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, uv, rig, TinyTeX) + check/lint/build/test; the repo-maintenance skill drives it. Needs the Node from .nvmrc
 ```
 
 **Before a commit**, run what CI runs: `pnpm check`, `lint`, `lint:prose`, `format:check`, then `build`, then `test` and `node .claude/skills/repo-maintenance/scripts/audit-dist.mjs`. For R code also `pnpm format:qmd --check`, `uv run air format --check .`, and the post's `scripts/test-*.R`. Go by exit codes, not the last line: Playwright ends with "26 passed" even when 2 failed. `lint:prose` is stricter once a post is no longer a draft, and the browser tests open only the newest post, so publishing or re-dating a post can turn up new failures.
@@ -48,12 +48,12 @@ pnpm maintain      # scripts/maintain.sh: versions + dependency upgrades (pnpm, 
 ## Content (`content/` is also an Obsidian vault)
 
 - `writing/<slug>/<slug>.md`: one folder per post. The folder name is the URL slug (`/writing/<slug>/`) and the note's file name, so Obsidian `[[wikilinks]]` resolve. Computational posts keep `<slug>.qmd` (or `.Rmd`) next to the rendered `<slug>.md` and `<slug>.markdown_strict_files/` (figures). Optional flags, all default `false`: `draft: true` (dev only), `archive: true` (listed under Writing → Archive), `showToc: true` (table of contents), and `numberSections: true` (numbers instead of lines beside the `##` headings). For computational posts, set frontmatter in the `.qmd`/`.Rmd` too, or the next render overwrites it. To go from an idea to an outlined draft (brainstorm rounds, then `pnpm new`), use the `repo-new-post` skill.
-- `/stack/` (linked from the footer; noindex, not in the sitemap) lists the tech stack from [src/stack.ts](src/stack.ts); package lists and versions come from the manifests, lockfiles and config at build time, and the build fails if a listed package is gone.
+- `/stack/` (linked from the footer; noindex, not in the sitemap) lists the tech stack from [src/stack.ts](src/stack.ts); package lists and versions come from the manifests, lockfiles and config at build time (LaTeX: `src/texlive.json`, written by `node scripts/texlive.mjs`), and the build fails if a listed package is gone.
   - **Keep it from drifting:** nothing flags a new tool that isn't listed. When a change adds, removes or replaces a tool, package, service or editor extension, or changes what one is used for, check `src/stack.ts` and suggest the matching edit in the same change. Leave out transitive packages. The owner decides what is listed and how it is worded.
 - Citations: `[@key]` in a post, from [content/references.json](content/references.json), which Zotero exports by itself from the collection **Blog** (key `NKAQTT9W`). To cite something new, add it to that collection (`zotero-cli add doi <doi> -c NKAQTT9W`; for datasets, which CrossRef lacks, `add csl-json`), never edit the JSON.
 - `projects/*.md` (files starting with `_` are templates and are not published; add or edit entries with the `repo-add-project` skill), `art/*.md` + `art/images/`, `pages/*.md` (single pages; `pages/home.md` feeds the landing page, including the `portrait` headshot), and `attachments/` (Obsidian's paste target).
 - Schemas are in [src/content.config.ts](src/content.config.ts) and use Zod from `astro/zod`. Unknown frontmatter keys are stripped rather than rejected.
-- Every post, plus the pages in `MARKDOWN_PAGES` ([src/lib/markdown.ts](src/lib/markdown.ts)), also gets a Markdown copy at `<url>.md`, listed in `/llms.txt`. It is shortened (no function links, HTML, or table padding); the "Copy as Markdown" button on posts copies it.
+- Every post, plus the pages in `MARKDOWN_PAGES` ([src/lib/markdown.ts](src/lib/markdown.ts)), also gets a Markdown copy at `<url>.md`, listed in `/llms.txt`. It is shortened (no function links, HTML, or table padding); the "Share" menu on posts copies it or its link.
 - `.qmd`/`.Rmd` are never loaded by Astro. Only `.md`/`.mdx` are.
 
 ## Details that load on demand
@@ -66,9 +66,11 @@ These load by themselves when a matching file is read. Read them directly when t
 
 Tokens are in [src/styles/tokens.css](src/styles/tokens.css). The palette is currently black and white: `--color-accent` aliases `--color-fg`, ready for a colour later. Type is Source Sans 3 (UI) and Source Serif 4 (body), self-hosted via `@fontsource-variable`. Light and dark follow the system until the reader uses the switch in the header ([ThemeToggle.astro](src/components/ThemeToggle.astro)): write colours as `light-dark(…, …)`, or select on `[data-theme='dark']`, not `prefers-color-scheme`. [src/pages/writing/style-guide](content/writing/style-guide/style-guide.md) is a draft post showing every styled element; use it to check visual changes.
 
+Icons, signs, and logos: the table in [docs/STYLE.md](docs/STYLE.md#icons-signs-and-logos) lists every one in use and its source. Read it before adding an icon, and update it when one changes. UI icons are Phosphor, in [src/lib/icons.ts](src/lib/icons.ts).
+
 ## Dependencies and CI
 
-- Change versions with `pnpm`, `uv`, `rig proj` and `gh actions-lock`, never by editing manifests or lockfiles. All of them skip releases younger than 7 days, except `gh actions-lock`, which has no such setting: check the release date.
+- Change versions with `pnpm`, `uv`, `rig proj` and `gh actions-lock`, never by editing manifests or lockfiles. All of them skip releases younger than 7 days, except `gh actions-lock`, which has no such setting: check the release date. LaTeX (TinyTeX, only on the owner's machine) updates from a 7-day-old snapshot: `node scripts/texlive.mjs --update`, never plain `tlmgr update`.
 - Commits and pull request titles follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>(<optional scope>): <description>`, e.g. `feat(writing): add ggplot2 slides`, `build(deps): upgrade astro to 7.5.2`.
 - Keep commit and pull request text terse: what changed, and the reason only where the diff doesn't show it.
 - Upgrades go through a pull request; writing and small edits can go straight to `master`. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on both: check, lint, format check, build, site audit, browser tests, and the `uv` lockfile. A high or critical npm advisory fails it. After changing a `uses:`, run `gh actions-lock`.

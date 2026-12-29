@@ -42,6 +42,7 @@
 ## Upkeep
 
 - Vercel Deployment Checks: hold a release until CI is green (see `docs/research/vercel-tooling.md`)
+- install Vale for the prose checks, e.g. with an APSA style; decide what stays in `pnpm lint:prose`, and replace "Own style linter instead of Vale" in `docs/DECISIONS.md`
 - TypeScript 7, once `@astrojs/check` supports it
 - drop the domutils override in `pnpm-workspace.yaml`, once svgo depends on css-select 7
 
@@ -53,3 +54,5 @@
 - pre-commit hook?
 - lock emoji style?
 - more path-scoped rules in `.claude/rules/`: `writing.md` (writing part of `docs/STYLE.md`, `docs/CITATION.md`), `design.md` (design system, check phone width and light/dark)
+- transition to Quarto 2 once released in Jan 2027
+- bring devcontainer up to date?
