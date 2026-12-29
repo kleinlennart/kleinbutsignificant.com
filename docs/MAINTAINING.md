@@ -7,12 +7,17 @@ Commands for keeping this site up to date and finding out what broke. Everyday c
 Every few weeks:
 
 ```sh
-pnpm maintain    # upgrade npm, Python and R packages, print reports, then check, build and test
+pnpm maintain    # upgrade npm, Python, R and LaTeX packages, print reports, then check, build and test
 ```
 
 It needs the Node version from [.nvmrc](../.nvmrc). The reports never stop the run, so read them: `▲` marks the ones that found something. Past runs are logged in [docs/MAINTENANCE.md](MAINTENANCE.md). In Claude Code, the `repo-maintenance` skill does the whole routine, including toolchain versions, site checks and the log entry.
 
 Upgrades go through a pull request. Change versions with the tools (`pnpm`, `uv`, `rig proj`, `gh actions-lock`), never by editing a lockfile.
+
+LaTeX has no lockfile, and TinyTeX is installed only on my machine. `pnpm maintain` updates it from the [daily TeX Live archive](https://www.texlive.info/) as it was 7 days ago, compiles the tables of the regression tables post, and records the snapshot and versions in [texlive.json](../src/texlive.json), which `/stack/` shows. After adding a LaTeX package to a post, run `node scripts/texlive.mjs`.
+
+- **New TeX Live year** (each spring): `tlmgr` refuses to update. Run `tinytex::reinstall_tinytex()` in R.
+- **Same LaTeX again later:** `tinytex::install_tinytex(version = "<YYYY.MM>", repository = "https://www.texlive.info/tlnet-archive/<YYYY/MM/DD>/tlnet")`, with the date of `snapshot` and a TinyTeX release from before it.
 
 ## Dependencies
 
