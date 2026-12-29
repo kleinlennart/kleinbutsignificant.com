@@ -9,11 +9,13 @@ import {
   siGithubactions,
   siGooglechrome,
   siJson,
+  siLatex,
   siLighthouse,
   siMermaid,
   siNodedotjs,
   siObsidian,
   siOxc,
+  siPhosphoricons,
   siPnpm,
   siPrettier,
   siPython,
@@ -75,6 +77,70 @@ const packageList = (tools: Tool[], total: number) => ({
   tools,
 });
 
+/** Everything in src/plugins/ and src/integrations/. */
+const ownPlugins: Tool[] = [
+  {
+    name: 'remark-obsidian',
+    href: own('src/plugins/remark-obsidian.mjs'),
+    note: 'wikilinks, embeds',
+  },
+  {
+    name: 'rehype-sidenotes',
+    href: own('src/plugins/rehype-sidenotes.mjs'),
+    note: 'footnotes in the margin',
+  },
+  {
+    name: 'rehype-cite-links',
+    href: own('src/plugins/rehype-cite-links.mjs'),
+    note: 'clickable DOIs',
+  },
+  {
+    name: 'rehype-external-links',
+    href: own('src/plugins/rehype-external-links.mjs'),
+    note: 'signs after links, new tab',
+  },
+  {
+    name: 'rehype-r-packages',
+    href: own('src/plugins/rehype-r-packages.mjs'),
+    note: 'R packages with link and hex',
+  },
+  {
+    name: 'rehype-quarto-figures',
+    href: own('src/plugins/rehype-quarto-figures.mjs'),
+    note: 'alt texts, dark charts',
+  },
+  {
+    name: 'rehype-decimal-align',
+    href: own('src/plugins/rehype-decimal-align.mjs'),
+    note: 'numbers in tables',
+  },
+  {
+    name: 'rehype-code-file',
+    href: own('src/plugins/rehype-code-file.mjs'),
+    note: 'file names on code',
+  },
+  {
+    name: 'rehype-code-output',
+    href: own('src/plugins/rehype-code-output.mjs'),
+    note: 'output set apart from code',
+  },
+  {
+    name: 'rehype-code-links',
+    href: own('src/plugins/rehype-code-links.mjs'),
+    note: 'links to a line of code',
+  },
+  {
+    name: 'content-assets',
+    href: own('src/integrations/content-assets.mjs'),
+    note: 'files in post folders',
+  },
+  {
+    name: 'quarto-render',
+    href: own('src/integrations/quarto-render.mjs'),
+    note: 'renders posts on save',
+  },
+];
+
 export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
   {
     title: 'Write',
@@ -123,6 +189,12 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
             href: own('csl/apsa.csl'),
             note: 'citation style',
           },
+          {
+            name: 'zotero-cli',
+            icon: siZotero,
+            href: 'https://github.com/54yyyu/zotero-mcp',
+            note: 'finds, adds sources from the shell',
+          },
         ],
       },
     ],
@@ -159,6 +231,13 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
             version: python('air-formatter'),
             note: 'formats R',
           },
+          {
+            name: 'lintr',
+            icon: logo('lintr'),
+            href: 'https://lintr.r-lib.org',
+            version: r('lintr'),
+            note: 'lints R',
+          },
         ],
         more: packageList(withHex(packages.r()), locked.r()),
       },
@@ -184,6 +263,22 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
           },
         ],
         more: packageList(packages.python(), locked.python()),
+      },
+      {
+        name: 'LaTeX',
+        icon: siLatex,
+        href: 'https://www.latex-project.org',
+        note: 'tables as PDF',
+        uses: [
+          {
+            name: 'TinyTeX',
+            icon: siLatex,
+            href: 'https://yihui.org/tinytex/',
+            version: pinned.texlive(),
+            note: 'TeX Live distribution',
+          },
+        ],
+        more: { label: `${packages.latex().length} packages`, tools: packages.latex() },
       },
     ],
   },
@@ -212,36 +307,7 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
             note: 'frontmatter schemas',
           },
         ],
-        more: {
-          label: '5 own plugins',
-          tools: [
-            {
-              name: 'remark-obsidian',
-              href: own('src/plugins/remark-obsidian.mjs'),
-              note: 'wikilinks, embeds',
-            },
-            {
-              name: 'rehype-sidenotes',
-              href: own('src/plugins/rehype-sidenotes.mjs'),
-              note: 'footnotes in the margin',
-            },
-            {
-              name: 'rehype-cite-links',
-              href: own('src/plugins/rehype-cite-links.mjs'),
-              note: 'clickable DOIs',
-            },
-            {
-              name: 'rehype-external-links',
-              href: own('src/plugins/rehype-external-links.mjs'),
-              note: 'open in a new tab',
-            },
-            {
-              name: 'content-assets',
-              href: own('src/integrations/content-assets.mjs'),
-              note: 'files in post folders',
-            },
-          ],
-        },
+        more: { label: `${ownPlugins.length} own plugins`, tools: ownPlugins },
       },
       {
         name: 'Node',
@@ -286,7 +352,7 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
         note: 'code; own theme, light and dark',
       },
       { name: 'Simple Icons', icon: siSimpleicons, href: 'https://simpleicons.org' },
-      { name: 'Octicons', icon: logo('octicons'), href: 'https://primer.style/octicons/' },
+      { name: 'Phosphor', icon: siPhosphoricons, href: 'https://phosphoricons.com' },
       {
         name: 'Chrome',
         icon: siGooglechrome,
@@ -311,6 +377,12 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
         href: 'https://oxc.rs/docs/guide/usage/linter',
         version: npm('oxlint'),
         note: 'lints JS, TS, Astro',
+      },
+      {
+        name: 'pnpm lint:prose',
+        icon: siPnpm,
+        href: own('scripts/lint-prose.mjs'),
+        note: 'own; posts against the style guide',
       },
       {
         name: 'Prettier',
@@ -396,17 +468,29 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
         href: 'https://claude.com/product/claude-code',
         uses: [
           {
-            name: 'btw',
+            name: 'posit-dev/btw',
             icon: logo('btw'),
             href: 'https://posit-dev.github.io/btw/',
             version: r('btw'),
-            note: 'R docs over MCP',
+            note: 'MCP server; R docs',
           },
           {
-            name: 'Astro Docs',
+            name: 'withastro/docs-mcp',
             icon: siAstro,
-            href: 'https://docs.astro.build/en/guides/build-with-ai/',
-            note: 'Astro docs over MCP',
+            href: 'https://github.com/withastro/docs-mcp',
+            note: 'MCP server; Astro docs',
+          },
+          {
+            name: 'posit-dev/skills/quarto-authoring',
+            icon: logo('posit'),
+            href: 'https://github.com/posit-dev/skills/tree/main/quarto/quarto-authoring',
+            note: 'skill',
+          },
+          {
+            name: 'posit-dev/skills/r-tidyverse-style',
+            icon: logo('posit'),
+            href: 'https://github.com/posit-dev/skills/tree/main/r-lib/r-tidyverse-style',
+            note: 'skill',
           },
         ],
       },

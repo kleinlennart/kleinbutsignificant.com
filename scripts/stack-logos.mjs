@@ -27,6 +27,7 @@ const LOGOS = {
   air: raw('posit-dev/air', 'docs/images/favicon.svg'),
   btw: hex('btw'),
   knitr: hex('knitr'),
+  lintr: hex('lintr'),
   ragg: hex('ragg'),
   reticulate: hex('reticulate'),
   rmarkdown: hex('rmarkdown'),
@@ -45,10 +46,10 @@ const LOGOS = {
   sitemap: iconify('vscode-icons/file-type-sitemap'),
   // The tools' own sites
   shiki: raw('shikijs/shiki', 'docs/public/logo.svg'),
-  octicons: 'https://primer.style/icon.svg',
   axe: { url: 'https://www.deque.com/wp-content/uploads/2025/10/favicon.svg', tile: true },
   'better-bibtex': raw('retorquere/zotero-better-bibtex', 'content/skin/better-bibtex.svg'),
   llmstxt: 'https://llmstxt.org/favicon.ico',
+  posit: { url: 'https://github.com/posit-dev.png', tile: true },
   gitlens: { extension: 'eamodio.gitlens' },
   'material-icon-theme': { extension: 'pkief.material-icon-theme' },
 };

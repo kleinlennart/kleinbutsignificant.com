@@ -2,6 +2,7 @@
 // lockfiles (which version). Vercel has no R, Python or Quarto, so nothing here runs a tool to ask.
 import fs from 'node:fs';
 import type { Tool } from '../stack';
+import texlive from '../texlive.json';
 
 const read = (file: string) => fs.readFileSync(file, 'utf8');
 const escape = (name: string) => name.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
@@ -35,6 +36,7 @@ export const pinned = {
   python: () => read('.python-version').trim(),
   r: () => find('rproj.lock', /^r_version = "([^"]+)"/m, 'R'),
   uv: () => `≥ ${find('pyproject.toml', /^required-version = ">=([^"]+)"/m, 'uv')}`,
+  texlive: () => texlive.year, // recorded by scripts/texlive.mjs, not a pin
   quarto: () => `≥ ${find('_quarto.yml', /^quarto-required: ">=([^"]+)"/m, 'Quarto')}`,
 };
 
@@ -49,6 +51,11 @@ const list = (
 
 /** Packages the site itself depends on, without the dev tools: those have their own rows. */
 export const packages = {
+  /** LaTeX packages that posts load. */
+  latex: (): Tool[] =>
+    Object.entries<{ ctan: string; version?: string }>(texlive.packages).map(
+      ([name, { ctan, version }]) => ({ name, href: `https://ctan.org/pkg/${ctan}`, version }),
+    ),
   npm: () =>
     list(
       Object.keys(JSON.parse(read('package.json')).dependencies),

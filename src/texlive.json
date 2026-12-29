@@ -1,0 +1,21 @@
+{
+  "year": "2026",
+  "snapshot": "2026-12-22",
+  "packages": {
+    "caption": {
+      "ctan": "caption"
+    },
+    "lmodern": {
+      "ctan": "lm",
+      "version": "2.005"
+    },
+    "siunitx": {
+      "ctan": "siunitx",
+      "version": "3.6.8"
+    },
+    "tabularray": {
+      "ctan": "tabularray",
+      "version": "2025C"
+    }
+  }
+}

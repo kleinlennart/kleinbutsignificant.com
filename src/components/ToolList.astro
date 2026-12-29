@@ -99,6 +99,12 @@ const { tools } = Astro.props;
     font-size: var(--step--1);
     color: var(--color-muted);
   }
+  /* A long name (owner/repo/skill) runs on into the empty version column. */
+  @media (min-width: 40.01rem) {
+    a {
+      white-space: nowrap;
+    }
+  }
   @media (max-width: 40rem) {
     .row {
       grid-template-columns: 1fr auto;
