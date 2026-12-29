@@ -21,6 +21,15 @@
       "problemMatcher": []
     },
     {
+      "label": "dev:restart",
+      "detail": "Stop the running dev server, then start it again (drafts visible, Quarto posts render on save); after changes to src/plugins/",
+      "type": "shell",
+      "command": "pnpm -s astro dev stop; pnpm dev",
+      "isBackground": true,
+      "presentation": { "reveal": "always", "clear": true },
+      "problemMatcher": []
+    },
+    {
       "label": "dev:status",
       "detail": "Is a dev server running (yours or an agent's)? URL, pid, mode and last log lines",
       "type": "shell",
@@ -133,6 +142,14 @@
       "detail": "typecheck + lint + lint:prose + format:check",
       "dependsOn": ["typecheck", "lint", "lint:prose", "format:check"],
       "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "verify:full",
+      "detail": "Every check that CI runs on the site: verify + build + site audit + browser tests",
+      "type": "shell",
+      "command": "pnpm verify --full",
+      "presentation": { "reveal": "always", "clear": true },
       "problemMatcher": []
     },
     {

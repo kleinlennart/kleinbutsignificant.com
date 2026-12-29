@@ -16,6 +16,7 @@
     "cover": "node scripts/cover.mjs",
     "shot": "node scripts/shot.mjs",
     "logos": "node scripts/stack-logos.mjs",
+    "hexes": "node scripts/hexes.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -26,7 +27,8 @@
     "format:qmd": "node scripts/format-qmd.mjs",
     "maintain": "bash scripts/maintain.sh",
     "astro": "astro",
-    "test": "playwright test"
+    "test": "playwright test",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",

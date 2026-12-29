@@ -80,12 +80,14 @@ test('llms.txt lists pages that exist', async ({ request }) => {
 
 test('a post can be shared: link, link to Markdown, Markdown', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.clock.install(); // to skip the two seconds that "Copied" stays
   const path = await newestPost(page);
   await page.goto(path);
   const copy = async (name: string) => {
     await page.getByRole('button', { name: 'Share' }).click();
     await page.getByRole('button', { name, exact: true }).click();
     await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+    await page.clock.fastForward(2000);
     await expect(page.locator('#share-menu')).toBeHidden();
     await expect(page.getByRole('button', { name: 'Share' })).toBeVisible();
     return page.evaluate(() => navigator.clipboard.readText());
