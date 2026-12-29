@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../cover.css" />
+<link rel="stylesheet" href="card.css" />
+<style>
+  /* The Okabe-Ito colours as a fan of paint chips, held together at the bottom */
+  .fan {
+    position: relative;
+    width: 1100px;
+    height: 1160px;
+  }
+  .chip {
+    position: absolute;
+    left: 328px;
+    bottom: 175px;
+    box-sizing: border-box;
+    width: 270px;
+    height: 870px;
+    padding: 18px;
+    border-radius: 24px;
+    background: var(--cover-surface);
+    box-shadow:
+      0 20px 50px rgb(0 0 0 / 0.1),
+      0 4px 14px rgb(0 0 0 / 0.08);
+    transform-origin: 50% calc(100% - 70px);
+    transform: rotate(calc((var(--i) - 3.5) * 12deg));
+  }
+  .chip i {
+    display: block;
+    height: 590px;
+    border-radius: 12px;
+    background: var(--c);
+  }
+  .fan::after {
+    content: '';
+    position: absolute;
+    left: 445px;
+    bottom: 227px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--cover-line);
+  }
+</style>
+<main class="card">
+  <div class="text">
+    <h1>In Search of<br />the Perfect<br />Palette</h1>
+    <p>Lennart Klein <span>kleinbutsignificant.com</span></p>
+  </div>
+  <div class="fan">
+    <div class="chip" style="--i: 0; --c: #000000"><i></i></div>
+    <div class="chip" style="--i: 1; --c: #e69f00"><i></i></div>
+    <div class="chip" style="--i: 2; --c: #56b4e9"><i></i></div>
+    <div class="chip" style="--i: 3; --c: #009e73"><i></i></div>
+    <div class="chip" style="--i: 4; --c: #f0e442"><i></i></div>
+    <div class="chip" style="--i: 5; --c: #0072b2"><i></i></div>
+    <div class="chip" style="--i: 6; --c: #d55e00"><i></i></div>
+    <div class="chip" style="--i: 7; --c: #cc79a7"><i></i></div>
+  </div>
+</main>

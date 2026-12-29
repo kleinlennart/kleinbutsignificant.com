@@ -114,7 +114,7 @@ Look here before adding one: use what exists, then the same source, never a new 
 
 | What | Where it shows | Source |
 | --- | --- | --- |
-| UI icons | Share menu, copy button on code, ✓ after copying | [Phosphor](https://phosphoricons.com), regular weight, in [icons.ts](../src/lib/icons.ts); add a path there |
+| UI icons | Share menu, copy button on code and palette colours, ✓ after copying | [Phosphor](https://phosphoricons.com), regular weight, in [icons.ts](../src/lib/icons.ts); add a path there |
 | heart | footer | Phosphor, filled, inline in [Base.astro](../src/layouts/Base.astro) |
 | half-filled disc | light/dark switch | own drawing, [ThemeToggle.astro](../src/components/ThemeToggle.astro) |
 | envelope | home page | own drawing, [SocialIcons.astro](../src/components/SocialIcons.astro) |

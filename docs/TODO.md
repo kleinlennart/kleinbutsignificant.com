@@ -9,7 +9,7 @@
 - Research Stack Map: go through the picks (some are placeholders), write the missing reasons, decide where packages that fit several clusters go, take out DBI and here?, then remove `noindex` and add it to the sitemap
 - improve accesibility
     - colour contrast (Lighthouse): footer `--color-faint` #a3a3a3 on white is 2.52:1 (AA needs 4.5:1)
-    - add alt texts: 7 photos in `content/art/` still say "alt text"; the charts in the palette post and the badge screenshot have none
+    - add alt texts: 7 photos in `content/art/` still say "alt text"; the badge screenshot has none
 
 ## Site
 
@@ -29,7 +29,7 @@
 ## Writing
 
 - make my class Quartos into blog posts
-- share images for the ggplot2 and palette posts
+- share image for the ggplot2 post
 - merge similar tags
 - [latex-manuals skill](https://github.com/kleinlennart/latex-manuals): compare agents with and without it on real LaTeX tasks
 - post idea: checking a regression model before reporting it, with `performance::check_model()`

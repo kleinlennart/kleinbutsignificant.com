@@ -82,6 +82,36 @@ const { title, subtitle, description, kicker, draft, source, page, image, markdo
     wrap.append(button);
   }
 
+  // A click on a colour of a palette copies its hex code.
+  for (const swatch of document.querySelectorAll<HTMLElement>('.prose .palette .swatch')) {
+    const hex = swatch.parentElement?.querySelector('code')?.textContent;
+    if (!hex) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'swatch';
+    button.style.background = swatch.style.background;
+    const reset = () => {
+      button.innerHTML = COPY;
+      button.classList.remove('copied');
+      button.setAttribute('aria-label', `Copy ${hex}`);
+    };
+    reset();
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(hex);
+      } catch {
+        return;
+      }
+      button.innerHTML = CHECK;
+      button.classList.add('copied');
+      button.setAttribute('aria-label', `Copied ${hex}`);
+      clearTimeout(timer);
+      timer = window.setTimeout(reset, 1500);
+    });
+    swatch.replaceWith(button);
+  }
+
   // Headings link to themselves, so a click puts the section's address in the URL bar.
   // Skipped: headings that contain a link already, and the hidden "Footnotes" one.
   for (const heading of document.querySelectorAll<HTMLElement>('.prose :is(h2, h3, h4)[id]')) {

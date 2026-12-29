@@ -34,6 +34,7 @@ const slim = (text: string) =>
       /<div class="step"><p><strong>([^<]*)<\/strong><span>([^<]*)<\/span><\/p><\/div>/g,
       '- **$1**: $2',
     )
+    .replace(/<span class="swatch"[^>]*><\/span> ?/g, '') // the name and hex code follow it
     .replace(/<span class="num">([^<]*)<\/span>/g, '$1')
     .replace(
       /(<a\b[^>]*>)([^]*?)<\/a>/g,
