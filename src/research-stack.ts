@@ -122,7 +122,7 @@ export const CLUSTERS: Cluster[] = [
     ],
   },
   {
-    // Packages that belong to several clusters: where they sit is still open.
+    // Packages that belong to several clusters.
     title: 'Everywhere',
     picks: [
       { name: 'tidyverse', job: 'clean, reshape, plot' },

@@ -58,13 +58,6 @@ tinytable's HTML is indented, so Astro's Markdown shows it as a code block, and 
 - Overleaf: Git, GitHub, and Dropbox need a paid plan; GitHub does not sync by itself; new projects use the latest TeX Live, old ones keep theirs ([premium features](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features), [GitHub](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github), [TeX Live](https://docs.overleaf.com/troubleshooting-and-support/tex-live), read 2026-12-28).
 - AJPS and APSR both check before publication that the code reproduces the results ([AJPS](https://ajps.org/ajps-verification-policy/), [APSR](https://www.cambridge.org/core/journals/american-political-science-review/information/author-instructions/preparing-your-materials), read 2026-12-28). The ASR rule could not be checked at the source, so it is not in the post.
 
-## Open
-
-- APSA sets *Source:*, *Note:*, and *N* in italics; `reg_table()` does not.
-- Negative numbers have a hyphen, not a minus sign.
-- The note is only as wide as the table, so with one model it can wrap in LaTeX.
-- TinyTeX has no manuals for an agent to read: test how to add the one for tabularray.
-
 ## For another time: standard errors
 
 Too long for the post, maybe a post of its own: which standard errors, and when. The options of `vcov` in `modelsummary()`, from the help page of version 2.6.0. Tried on a small `lm()`: everything down to "Time series", `"bootstrap"`, and `"outer-product"`. `"panel-corrected"` stopped because it also needs `cluster`. The rest is only from the help page:

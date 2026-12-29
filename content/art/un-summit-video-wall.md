@@ -6,8 +6,6 @@ order: 5
 cover: ./images/UN/summit-curved-wall.jpg
 ---
 
-<!-- TODO: your text (role, what ran on the walls, who you worked with) -->
-
 ![Curved blue video wall reading "Shaping our world together" in the lobby of UN Headquarters](./images/UN/summit-curved-wall.jpg)
 
 ![The curved video wall under the lobby balconies, with Summit of the Future banners above and a person standing in front](./images/UN/summit-wall-banners.jpg)
