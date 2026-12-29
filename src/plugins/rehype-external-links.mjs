@@ -2,7 +2,8 @@
 // Adds target="_blank" and rel="noopener noreferrer" (keeping any existing rel, e.g. "me").
 // mailto:, tel:, #anchors and relative/absolute-path links are left untouched.
 // Links in running text also get a class for a small sign (src/styles/prose.css): "outlink" (↗) to other
-// sites, "postlink" (°) from one post to another.
+// sites, "postlink" (°) from one post to another. Links to a GitHub repo also get "github": its logo in
+// front. Not links to a file or page inside a repo, where the logo would only distract.
 // Not functions in code font, images, or written-out URLs and DOIs: those already look like what they are.
 import { visit } from 'unist-util-visit';
 
@@ -51,7 +52,10 @@ export default function rehypeExternalLinks() {
       rel.add('noreferrer');
       node.properties.target = '_blank';
       node.properties.rel = [...rel];
-      if (isText(node)) addClass(node, 'outlink');
+      if (!isText(node)) return;
+      addClass(node, 'outlink');
+      if (/^https?:\/\/github\.com\/[^/?#]+\/[^/?#]+\/?$/.test(node.properties.href))
+        addClass(node, 'github');
     });
   };
 }

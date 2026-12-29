@@ -1,0 +1,20 @@
+[
+  "DBI",
+  "MASS",
+  "WDI",
+  "fixest",
+  "here",
+  "jsonlite",
+  "lme4",
+  "marginaleffects",
+  "modelsummary",
+  "nanoparquet",
+  "nnet",
+  "ordinal",
+  "pak",
+  "rdrobust",
+  "sandwich",
+  "srvyr",
+  "stargazer",
+  "survey"
+]

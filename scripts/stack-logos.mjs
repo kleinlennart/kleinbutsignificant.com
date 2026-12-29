@@ -36,9 +36,12 @@ const LOGOS = {
   easystats: raw('easystats/easystats', 'man/figures/logo.png'),
   parameters: raw('easystats/parameters', 'man/figures/logo.png'),
   paletteer: raw('EmilHvitfeldt/paletteer', 'man/figures/logo.png'),
-  // {R} and {Python} in posts: R flat (Simple Icons, CC0), Python in its two colours
+  // {R}, {uv}, {Docker}, … in posts: flat (Simple Icons, CC0), Python in its two colours
   r: `${iconify('simple-icons/r')}?color=%23276dc3`,
   python: iconify('logos/python'),
+  uv: `${iconify('simple-icons/uv')}?color=%23de5fe9`,
+  docker: `${iconify('simple-icons/docker')}?color=%236172ff`,
+  overleaf: `${iconify('simple-icons/overleaf')}?color=%2347a141`,
   // Icon sets: gilbarbara/logos (CC0), vscode-icons (MIT)
   vscode: iconify('logos/visual-studio-code'),
   playwright: iconify('logos/playwright'),

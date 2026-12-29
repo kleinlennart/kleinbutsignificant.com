@@ -429,9 +429,9 @@ Use one name everywhere: `trust-education` is the file and `tab:trust-education`
 
 Two things can go wrong, and the code above takes care of both. With pdfLaTeX and without `T1`, "p < .05" prints as "p ¡ .05". And a `%` in a note, as in "95% CI", breaks the document unless it is escaped, which [`format_tt()`](https://vincentarelbundock.github.io/tinytable/man/format_tt.html) does.
 
-### If you write in Overleaf
+### If you write in {Overleaf}
 
-Overleaf doesn't run your R scripts, so `tables/` has to get there. Uploading the folder by hand works, but you will forget it at some point. It is safer to keep the whole paper in one folder on your computer and sync it, with [Git, GitHub, or Dropbox](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features). All three need a paid plan, which many universities have. GitHub syncs [only when you click](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github), Dropbox by itself.
+{Overleaf} doesn't run your R scripts, so `tables/` has to get there. Uploading the folder by hand works, but you will forget it at some point. It is safer to keep the whole paper in one folder on your computer and sync it, with [Git, GitHub, or Dropbox](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features). All three need a paid plan, which many universities have. GitHub syncs [only when you click](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github), Dropbox by itself.
 
 If an old project doesn't compile, look at its [TeX Live version](https://docs.overleaf.com/troubleshooting-and-support/tex-live). New projects get the latest one, but old projects keep theirs until you change it in the settings.
 

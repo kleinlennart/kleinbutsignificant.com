@@ -1,17 +1,38 @@
 // {readr} in text becomes a link to the package's website, with muted braces (src/r-packages.json: the pkgdown site,
 // or CRAN for packages without one),
 // after a mini hex if there is a sticker (src/assets/hex/<name>.webp).
-// {R} and {Python} become the word after its logo, without braces or a link.
+// {R} and {Python} become the word after its logo, without braces. Tools also get a link: {uv} as a package,
+// {Docker} as a service, which looks like any other link (`service`).
 // Code stays as it is; in headings and links the name is styled but not linked.
 import fs from 'node:fs';
 import path from 'node:path';
 import { SKIP, visit } from 'unist-util-visit';
 
 const HEXES = path.resolve('src/assets/hex');
-/** Languages written as {R}, with their logo (scripts/stack-logos.mjs). */
-export const LANGUAGES = {
+/** Languages and tools written as {R}, with their logo (scripts/stack-logos.mjs), 16 px high. */
+export const TOOLS = {
   R: { logo: 'src/assets/stack/r.webp', width: 20, height: 16 },
   Python: { logo: 'src/assets/stack/python.webp', width: 16, height: 16 },
+  uv: {
+    logo: 'src/assets/stack/uv.webp',
+    width: 16,
+    height: 16,
+    href: 'https://docs.astral.sh/uv/',
+  },
+  Docker: {
+    logo: 'src/assets/stack/docker.webp',
+    width: 27,
+    height: 16,
+    href: 'https://www.docker.com',
+    service: true,
+  },
+  Overleaf: {
+    logo: 'src/assets/stack/overleaf.webp',
+    width: 14,
+    height: 16,
+    href: 'https://www.overleaf.com',
+    service: true,
+  },
 };
 const WIDTH = 20; // px; Astro adds a 2x version
 
@@ -35,10 +56,13 @@ function render(value, linked, file, packages) {
   const parts = value.split(/\{([A-Za-z][A-Za-z0-9.]*)\}/);
   return parts.flatMap((part, i) => {
     if (i % 2 === 0) return part ? [text(part)] : [];
-    if (Object.hasOwn(LANGUAGES, part)) {
-      const { logo, width, height } = LANGUAGES[part];
+    if (Object.hasOwn(TOOLS, part)) {
+      const { logo, width, height, href, service } = TOOLS[part];
       const image = icon(path.resolve(logo), width, height, file);
-      return [el('span', { className: ['language'] }, [...image, text(part)])];
+      const name = linked && href ? el('a', { href }, [text(part)]) : text(part);
+      return [
+        el('span', { className: ['language', ...(service ? ['service'] : [])] }, [...image, name]),
+      ];
     }
     const href = Object.hasOwn(packages, part) && packages[part];
     if (!href) return [text(`{${part}}`)];

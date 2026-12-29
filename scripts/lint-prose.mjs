@@ -8,9 +8,12 @@
 //   subtitle-full-stop  `subtitle` ends with a full stop
 //   function-link       an R function in the text, like `read_csv()`, without a link
 //   tag-unknown         a tag that isn't in src/tags.json (new tag? add it there)
+//   package-hex         {pkg} without a hex sticker that nobody looked for yet (pnpm hexes)
 //   code-width          an R or Python line longer than 60 characters (lines with a URL are fine)
 // Warnings (worth a look, can be wrong):
 //   package-braces      a package from src/r-packages.json that isn't written as {readr}
+//   planning-notes      a comment over several lines, which ends up in the page's source (not checked in drafts)
+//   tool-braces         a tool with a logo (uv, Docker, …) that isn't written as {uv} (not checked in the archive)
 //   package-unknown     {pkg} that isn't in src/r-packages.json, so it gets no link
 //   oxford-comma        "a, b and c"
 //   share-image         no `shareImage` (not checked in drafts and the archive)
@@ -20,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LANGUAGES } from '../src/plugins/rehype-r-packages.mjs';
+import { TOOLS } from '../src/plugins/rehype-r-packages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS = path.join(ROOT, 'content', 'writing');
@@ -33,7 +36,17 @@ const WORDS = new Set(
   'did glue haven here labelled margins mice ordinal parameters performance survey'.split(' '),
 );
 const WIDTH = 60;
-const ERRORS = new Set(['subtitle-full-stop', 'function-link', 'code-width', 'tag-unknown']);
+const ERRORS = new Set([
+  'subtitle-full-stop',
+  'function-link',
+  'package-hex',
+  'code-width',
+  'tag-unknown',
+]);
+const HEXES = path.join(ROOT, 'src', 'assets', 'hex');
+const NO_HEX = JSON.parse(fs.readFileSync(path.join(HEXES, 'none.json'), 'utf8'));
+const lacksHex = (name) =>
+  !NO_HEX.includes(name) && !fs.existsSync(path.join(HEXES, `${name.toLowerCase()}.webp`));
 
 /** The file a post is written in: the .qmd/.Rmd if there is one, not its rendered .md. */
 function source(slug) {
@@ -73,6 +86,11 @@ function lint(raw) {
     if (!/^(description|subtitle):/m.test(frontmatter))
       add(0, 'share-description', 'No description for link previews and search results');
   }
+
+  if (!/^draft: *true\b/m.test(frontmatter))
+    for (const { 0: note, index } of raw.matchAll(/<!--[\s\S]*?-->/g))
+      if (note.includes('\n'))
+        add(index, 'planning-notes', 'Readers can see this in the page source: remove it');
 
   // `tags: [a, b]` or one `- a` per line
   const tags = frontmatter.match(/^tags:[ \t]*(\[[^\]]*\]|(?:#.*)?(?:\n[ \t]*- .*)+)/m);
@@ -137,12 +155,25 @@ function lint(raw) {
       add(match.index, 'package-braces', `Write the package as {${name}}`);
   if (hasR)
     for (const match of words.matchAll(/(?<![\w$\\{])\{([A-Za-z][\w.]+)\}/g))
-      if (!PACKAGES.includes(match[1]) && !Object.hasOwn(LANGUAGES, match[1]))
+      if (!PACKAGES.includes(match[1]) && !Object.hasOwn(TOOLS, match[1]))
         add(
           match.index,
           'package-unknown',
           `{${match[1]}} has no link: add it to src/r-packages.json`,
         );
+
+  if (!/^archive: *true\b/m.test(frontmatter))
+    for (const name of Object.keys(TOOLS).filter((tool) => TOOLS[tool].href))
+      for (const { index } of words.matchAll(
+        new RegExp(`(?<![\\w{:./@-])${escape(name)}(?![\\w}:/-])`, 'g'),
+      ))
+        add(index, 'tool-braces', `Write {${name}}, which adds its logo and link`);
+  const seen = new Set();
+  for (const { 1: name, index } of words.matchAll(/(?<![\w$\\{])\{([A-Za-z][\w.]+)\}/g)) {
+    if (seen.has(name) || !PACKAGES.includes(name) || !lacksHex(name)) continue;
+    seen.add(name);
+    add(index, 'package-hex', `{${name}} has no hex sticker yet: pnpm hexes ${name}`);
+  }
 
   // "a, b and c". Skipped: a second part that starts a clause ("good, but x and y"), and sentences
   // that open with a clause of their own ("After that, x and y").

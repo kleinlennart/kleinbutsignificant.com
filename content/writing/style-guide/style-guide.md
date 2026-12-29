@@ -35,6 +35,10 @@ library(ggplot2)
 ggplot(mpg, aes(displ, hwy)) + geom_point()
 ```
 
+```bash
+quarto render report.qmd
+```
+
 Inline `code`, **bold**, *italic*, and a [regular link](https://quarto.org).
 
 [^1]: Like this one, set in the margin next to the line that references it.

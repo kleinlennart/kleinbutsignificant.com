@@ -14,6 +14,7 @@ import rehypeCodeFile from './src/plugins/rehype-code-file.mjs';
 import rehypeCodeLinks from './src/plugins/rehype-code-links.mjs';
 import rehypeCodeOutput from './src/plugins/rehype-code-output.mjs';
 import rehypeDecimalAlign from './src/plugins/rehype-decimal-align.mjs';
+import rehypeLatexPackages from './src/plugins/rehype-latex-packages.mjs';
 import rehypeQuartoFigures from './src/plugins/rehype-quarto-figures.mjs';
 import rehypeRPackages from './src/plugins/rehype-r-packages.mjs';
 import rehypeExternalLinks from './src/plugins/rehype-external-links.mjs';
@@ -82,6 +83,7 @@ export default defineConfig({
         rehypeCodeLinks, // [`labels`](#labels) jumps to that line of code
         // {readr} links to the package's website
         [rehypeRPackages, { packages: JSON.parse(fs.readFileSync(rPackages, 'utf8')) }],
+        rehypeLatexPackages, // [biblatex]{.pkg}: sans serif, first mention links to CTAN
         // `version` is only for Astro: it renders posts again when the config changes, but doesn't
         // notice changed plugin code.
         [rehypeExternalLinks, { version: pluginVersion }],

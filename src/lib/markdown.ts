@@ -1,10 +1,14 @@
 // Markdown copies of posts and pages for AI agents: the source text, made shorter, listed in
 // /llms.txt and behind the "Share" menu on posts.
 import type { CollectionEntry } from 'astro:content';
+import { TOOLS } from '../plugins/rehype-r-packages.mjs';
 import { isoDate } from './content';
 
 /** Pages from content/pages/ that get a copy, by id. */
 export const MARKDOWN_PAGES = ['cv', 'research'];
+
+/** {R}, {uv}, {Docker}, … */
+const TOOL = new RegExp(`\\{(${Object.keys(TOOLS).join('|')})\\}`, 'g');
 
 const FENCE = /^(```[^]*?^```[^\n]*$)/m;
 
@@ -23,6 +27,7 @@ const slim = (text: string) =>
     .replace(/<\/?(figure|figcaption|section)\b[^>]*>/g, '')
     .replace(/!\[\]\([^)]*src\/assets\/[^)]*\) ?/g, '') // the site's own decoration: hexes, logos
     .replace(/<span class="chain-hex">[^<]*<\/span>/g, '')
+    .replace(/<span class="pkg">([^<]*)<\/span>/g, '$1')
     // the drawn steps of a workflow (.steps): keep only the captions
     .replace(/<svg\b[^]*?<\/svg>/g, '')
     .replace(
@@ -35,7 +40,7 @@ const slim = (text: string) =>
       (_, tag, label) => `[${label.trim()}](${attr(tag, 'href')})`,
     )
     .replace(/\[(`[^`\n]+\([^`\n]*\)`)\]\([^)\s]+\)/g, '$1')
-    .replace(/\{(R|Python)\}/g, '$1') // only an icon on the page
+    .replace(TOOL, '$1') // only an icon on the page
     .replace(/^\|.*$/gm, (row) => row.replace(/ {2,}/g, ' ').replace(/-{4,}/g, '---'));
 
 /** Slim the text and make links absolute, leaving code blocks alone. */
