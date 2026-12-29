@@ -14,10 +14,10 @@ It needs the Node version from [.nvmrc](../.nvmrc). The reports never stop the r
 
 Upgrades go through a pull request. Change versions with the tools (`pnpm`, `uv`, `rig proj`, `gh actions-lock`), never by editing a lockfile.
 
-LaTeX has no lockfile, and TinyTeX is installed only on my machine. `pnpm maintain` updates it from the [daily TeX Live archive](https://www.texlive.info/) as it was 7 days ago, compiles the tables of the regression tables post, and records the snapshot and versions in [texlive.json](../src/texlive.json), which `/stack/` shows. After adding a LaTeX package to a post, run `node scripts/texlive.mjs`.
+LaTeX is pinned to one day of the TeX Live archive, in [.texlive-snapshot](../.texlive-snapshot). TinyTeX is installed only on my machine. `pnpm maintain` updates it from the [daily TeX Live archive](https://www.texlive.info/) as it was 7 days ago, compiles the tables of the regression tables post, moves the pin to that day, and records the package versions in [texlive.json](../src/texlive.json). `/stack/` shows both, and the `latex-manuals` skill reads the manuals of that day. After adding a LaTeX package to a post, run `node scripts/texlive.mjs`.
 
 - **New TeX Live year** (each spring): `tlmgr` refuses to update. Run `tinytex::reinstall_tinytex()` in R.
-- **Same LaTeX again later:** `tinytex::install_tinytex(version = "<YYYY.MM>", repository = "https://www.texlive.info/tlnet-archive/<YYYY/MM/DD>/tlnet")`, with the date of `snapshot` and a TinyTeX release from before it.
+- **Same LaTeX again later:** `tinytex::install_tinytex(version = "<YYYY.MM>", repository = "https://www.texlive.info/tlnet-archive/<YYYY/MM/DD>/tlnet")`, with the day in `.texlive-snapshot` and a TinyTeX release from before it.
 
 ## Dependencies
 
@@ -34,7 +34,7 @@ pnpm dedupe                               # merge duplicate npm packages (--chec
 
 ## Tests
 
-Run `pnpm build` first: the tests check `dist/`.
+`pnpm verify` runs every check except the browser tests, `pnpm verify --full` runs those too. To run only the browser tests, run `pnpm build` first: they check `dist/`.
 
 ```sh
 pnpm test                                 # all browser tests, desktop and phone

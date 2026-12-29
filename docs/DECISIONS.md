@@ -12,7 +12,11 @@ Each entry: what was decided, why, what else was considered. If a decision chang
 
 ### LaTeX updates come from a dated snapshot
 
-`pnpm maintain` updates TinyTeX from the TeX Live archive of 7 days ago ([texlive.mjs](../scripts/texlive.mjs)): the same waiting time as for the other packages, and the recorded day is enough to install the same versions again. The PDFs are committed, so nobody needs LaTeX to build the site. Considered: the live server (no waiting time, not repeatable), and Docker or Nix (too much for one post).
+`pnpm maintain` updates TinyTeX from the TeX Live archive of 7 days ago ([texlive.mjs](../scripts/texlive.mjs)): the same waiting time as for the other packages, and the day in [.texlive-snapshot](../.texlive-snapshot) is enough to install the same versions again. The [latex-manuals](https://github.com/kleinlennart/latex-manuals) skill reads the same file. The PDFs are committed, so nobody needs LaTeX to build the site. Considered: the live server (no waiting time, not repeatable), and Docker or Nix (too much for one post).
+
+### LaTeX packages in sans serif
+
+`[biblatex]{.pkg}`: the font of the interface, with a link to CTAN at the first mention ([rehype-latex-packages.mjs](../src/plugins/rehype-latex-packages.mjs)). There is no official rule, but LaTeX's own documentation and the TUGboat authors' guide mark packages, mostly in sans serif. Considered: braces and a hex as for R packages (an R habit, and the LaTeX logo repeats in every line), and code font (looks like commands and options).
 
 ### UI icons come from Phosphor
 
@@ -36,6 +40,10 @@ A workflow is shown as a row of small drawings with arrows between them and a ge
 
 A block with a file name (` ```{.latex filename="main.tex"} `) gets a frame, a bar with the name, and "LaTeX" on the right. In the R posts, LaTeX looked like more R code, and nothing said that it belongs in another file. The background is lighter than R code, but not white. Considered: only a grey label in the corner (easy to miss), and a green line with a label (one more colour).
 
+### Terminal commands get a bar
+
+Shell code has the same bar as a named file, with "Terminal" on the left and "Bash" on the right. Learners often mix up the terminal and the R console. The site adds it by itself. Considered: a grey label in the corner (easy to miss, and the copy button sits there), and a `$` before each command (doesn't name the shell, and must stay out of the copied text).
+
 ### Light/dark switch: a half-filled disc
 
 At the end of the menu, in its grey, and it turns over when clicked ([ThemeToggle.astro](../src/components/ThemeToggle.astro)). The site follows the system until a reader picks the other mode; picking the system's mode again goes back to following it. Print is always light. Considered: sun and moon icons (on every other site), and a third "system" setting (one more thing to explain, and the switch gets there by itself).
@@ -47,6 +55,8 @@ At the end of the menu, in its grey, and it turns over when clicked ([ThemeToggl
 ### Small signs after links: ↗ to other sites, ° to other posts
 
 The ↗ is the one from the project cards; the ° marks links between posts, as on LessWrong. An → like on the home page was tried first. Only links in running text get a sign. Not {packages} (they have their hex), functions in code font, or written-out URLs: those already show what they are, and an arrow on each would clutter the text.
+
+Links to a GitHub repo also get its logo in front, in the grey of the signs and with the ↗ kept, as on the project cards. Not links to a file or page inside a repo: there the logo distracted from the sentence.
 
 ### Computed numbers stand out in the text
 
@@ -104,7 +114,11 @@ Long lines wrap, and code is written for 60 characters, which fits the text colu
 
 ### R packages as `{readr}`
 
-Braces, a link to the package's website, and a mini hex where there is a good one. Considered: plain text, as in the tidyverse style guide, and code font. The website list is one file, [r-packages.json](../src/r-packages.json).
+Braces, a link to the package's website, and a mini hex where there is a good one. Considered: plain text, as in the tidyverse style guide, and code font. The website list is one file, [r-packages.json](../src/r-packages.json). `pnpm hexes` ([hexes.mjs](../scripts/hexes.mjs)) downloads the stickers; only real hexagons count, and packages without one keep just the braces.
+
+### Tools with their logo: `{uv}`, `{Docker}`, `{Overleaf}`
+
+Logo and link at every mention: consistent, and it makes the posts more interesting and easier to follow. Packages (uv) are in sans serif without a sign, services in the text font with ↗. Considered: the logo only at the first mention (an option for later, for a post that names one tool very often), and LaTeX's logo (it repeats the word). TeX Live, TinyTeX, and CTAN have no logo.
 
 ### R functions link to their help page at every mention
 
