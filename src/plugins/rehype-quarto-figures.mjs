@@ -5,7 +5,8 @@ import path from 'node:path';
 // - `#| fig-alt` arrives as data-fig-alt, which screen readers ignore: make it `alt`.
 // - A chart with a dark copy next to it (plot-1.svg, plot-1-dark.svg; scripts/theme-blog.R) follows
 //   the reader's light or dark mode (ThemeToggle.astro rewrites `media` when they switch).
-// - A table's title goes above it (APSA). Quarto's Markdown has it below and ignores tbl-cap-location.
+// - A table's title goes above it (APSA), with a bold number. Quarto's Markdown has it below and ignores
+//   tbl-cap-location.
 export default function rehypeQuartoFigures() {
   return (tree, file) => {
     const withDarkCopy = (img) => {
@@ -31,7 +32,19 @@ export default function rehypeQuartoFigures() {
       if (!isRaw(node, '<div id="tbl-')) return;
       const end = nodes.findIndex((other, j) => j > i && isRaw(other, '</div>'));
       const title = nodes.slice(i, end).findLastIndex((other) => other.tagName === 'p') + i;
-      if (title > i) nodes.splice(i + 1, 0, ...nodes.splice(title, 1));
+      if (title <= i) return;
+      const [paragraph] = nodes.splice(title, 1);
+      nodes.splice(i + 1, 0, paragraph);
+      const text = paragraph.children[0];
+      const number = text?.type === 'text' && text.value.match(/^Table\s\d+\./)?.[0];
+      if (!number) return;
+      text.value = text.value.slice(number.length);
+      paragraph.children.unshift({
+        type: 'element',
+        tagName: 'strong',
+        properties: {},
+        children: [{ type: 'text', value: number }],
+      });
     });
   };
 }

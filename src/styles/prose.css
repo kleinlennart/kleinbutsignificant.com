@@ -309,7 +309,6 @@
 .prose [id^='tbl-'] > p {
   margin: 0 0 var(--space-2);
   font-family: var(--font-sans);
-  font-weight: 600;
 }
 .prose .regression :is(th, td) {
   padding-block: 0.15em;

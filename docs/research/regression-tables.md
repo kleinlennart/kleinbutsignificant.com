@@ -1,6 +1,6 @@
 # Regression tables from lm()
 
-What is the simplest current way to get a regression table from R into a LaTeX paper and onto a website, without editing it by hand? Checked on 2026-12-28. The LaTeX route is tested with [test-regression-tables.R](../../scripts/test-regression-tables.R); the function is [reg_table.R](../../content/writing/regression-tables-r/reg_table.R).
+What is the simplest current way to get a regression table from R into a LaTeX paper and onto a website, without editing it by hand? Checked on 2026-12-28, typography on 2026-12-29. The LaTeX route is tested with [test-regression-tables.R](../../scripts/test-regression-tables.R); the function is [reg_table.R](../../content/writing/regression-tables-r/reg_table.R).
 
 **Short answer:** {modelsummary} makes the table, {tinytable} (its default backend) styles and saves it, and the paper reads the file with `\input{}`. One small function holds the style.
 
@@ -32,17 +32,23 @@ Versions on CRAN and downloads in the last month (cranlogs):
 
 ## What the test showed
 
-- The preamble needs only `tabularray` and its `siunitx` library, plus the T1 font encoding with pdfLaTeX. Without T1, "p < .05" prints as "p ¡ .05". LuaLaTeX needs no encoding. T1 alone gives bitmap (Type 3) fonts with TinyTeX; `lmodern` fixes that.
+- The table needs only `tabularray` and its `siunitx` library.
+- `format_tt(markdown = TRUE)` needs {litedown}. It writes `<` as `\textless{}`, so "p < .05" is right in pdfLaTeX without T1 too (before, it printed as "p ¡ .05"). Labels such as `Income ($1,000)`, `Share in % (a_b_c)`, `Age * woman`, and `Q&A #1` come out right in LuaLaTeX, HTML, and a Quarto PDF. Raw HTML in a label, such as `<b>`, disappears in LaTeX.
+- The star line starts with `*`, so its stars are written as `\\*`.
+- A minus as U+2212 stops pdfLaTeX with an error, and if it runs on, the PDF has no sign at all. `\DeclareUnicodeCharacter{2212}{\ensuremath{-}}` fixes it.
+- Table in Source Sans 3 (tried, too much for the post): `\usepackage{sourcesans}`, `\AddToHook{env/talltblr/begin}{\sffamily}`, and `font=sf` for `caption`. The package changes only the sans serif font. It loads T1, which gives bitmap (Type 3) fonts for the text with pdfLaTeX; `lmodern` fixes that, but has to come before `sourcesans`, or it takes the font of the table back.
+- arXiv: LuaLaTeX was only being considered in [November 2025](https://blog.arxiv.org/2025/11/05/attention-authors-updates-for-bib-file-processing-and-tex-in-arxiv-submissions). From a search excerpt.
 - `\label` before `\caption` makes `\ref` print the section number.
-- `modelsummary()` does not escape `%` in notes. "95% CI" then comments out the rest of the line, and LaTeX stops with "File ended while scanning use of \environment talltblr". `format_tt(escape = TRUE)` fixes it.
-- In a Quarto PDF, modelsummary knows the target is LaTeX, wraps numbers in `\num{}`, and escapes by itself. Together with `format_tt(escape = TRUE)` the table then prints "\num{-5.34}". So `reg_table()` sets `escape = FALSE` and `modelsummary_format_numeric_latex = "plain"`, and only tinytable escapes.
+- `modelsummary()` does not escape `%` in notes. "95% CI" then comments out the rest of the line, and LaTeX stops with "File ended while scanning use of \environment talltblr". `format_tt()` fixes it, with `escape = TRUE` or `markdown = TRUE`.
+- In a Quarto PDF, modelsummary knows the target is LaTeX, wraps numbers in `\num{}`, and escapes by itself. Together with `format_tt(escape = TRUE)` the table then prints "\num{-5.34}". So `reg_table()` sets `escape = FALSE` and `modelsummary_format_numeric_latex = "plain"`, and only tinytable escapes (since 2026-12-29 through `markdown = TRUE`).
 - One Quarto file gives HTML and PDF (LuaLaTeX and pdfLaTeX) with the caption, the number, and `@tbl-` references. No preamble needed: tinytable adds it.
 - With `stars = c(...)` alone, the star note comes first, which is the wrong order for APSA. With `estimate = "{estimate}{stars}"`, modelsummary writes no star note, and the function adds its own at the end.
 - `gof_map` also filters the rows of `gof_function`: they need an entry there. `reg_table()` writes it from `rows`.
 - `coef_map` skips names that are in no model, without a warning: one `labels` works for all tables, but a typo goes unnoticed.
 - `save_tt()` does not create the folder.
 - `modelsummary_format_numeric_latex = "plain"` only matters in a Quarto PDF: without it, `format_tt(escape = TRUE)` prints `\num{0.066}` as text. A `.tex` file from `save_tt()` is the same with and without it.
-- `align = "d"` (decimal alignment) fails in LaTeX on rows with text, such as "Yes" and "No". Columns are centred for now, and negative numbers keep a hyphen instead of a minus.
+- `align = "d"` (decimal alignment) fails in LaTeX on rows with text, such as "Yes" and "No". Columns are centred for now.
+- `fn` in two `format_tt()` calls on the same cells: the later one starts from the original values, so the first is lost. `replace` works in the same call as `markdown`.
 - `theme_latex(environment = "tabular")` gives a plain `tabular`, but drops the rules and the notes.
 - `feols(trust ~ education | cntry)` from fixest gives the same estimates, clustered standard errors, N, and R² as `lm()` with `cntry` in all models, and modelsummary adds the row `FE: cntry` by itself (X or blank). Both kinds of model can be in one table. The post first used `lm()` with a helper that searched the formula for `cntry` and wrote "Yes" or "No": dropped, because it was hacky and readers would copy it.
 - fixest 0.13.0 changed the default standard errors to iid; before, they were clustered when a model had fixed effects ([news](https://lrberge.github.io/fixest/news/index.html)).

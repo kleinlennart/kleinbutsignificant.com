@@ -1,6 +1,7 @@
 ---
 title: From Model to Regression Table
 date: 2026-12-28T21:28Z
+updated: '2026-12-29'
 description: >-
   How to turn regression models into clean tables for a LaTeX paper and a
   website, straight from R and without editing by hand
@@ -244,14 +245,17 @@ reg_table <- function(
   digits = 3,
   ...
 ) {
-  stars_note <-
-    "* p < .05; ** p < .01; *** p < .001 (two-tailed)"
+  # In Markdown, *p* is italic and \\* is a plain star
+  stars_note <- paste(
+    "\\* *p* < .05; \\*\\* *p* < .01;",
+    "\\*\\*\\* *p* < .001 (two-tailed)"
+  )
   # Below the coefficients, only rows named here appear
   extra_rows <- purrr::imap(rows, \(label, name) {
     list(raw = name, clean = label, fmt = NULL)
   })
   fit_rows <- list(
-    list(raw = "nobs", clean = "N", fmt = scales::comma),
+    list(raw = "nobs", clean = "*N*", fmt = scales::comma),
     list(raw = "r.squared", clean = "R²", fmt = 2)
   )
 
@@ -261,13 +265,19 @@ reg_table <- function(
     estimate = "{estimate}{stars}",
     stars = c("*" = .05, "**" = .01, "***" = .001),
     notes = as.list(c(note, stars_note)),
-    fmt = digits,
+    fmt = scales::label_comma(
+      accuracy = 10^-digits,
+      style_negative = "minus" # a real minus, not a hyphen
+    ),
     gof_map = c(unname(extra_rows), fit_rows),
-    escape = FALSE, # left to format_tt(): %, _, < and so on
+    escape = FALSE, # left to format_tt()
     output = "tinytable",
     ...
   ) |>
-    tinytable::format_tt(escape = TRUE)
+    tinytable::format_tt(
+      replace = list("Yes" = "X"), # fixed effects
+      markdown = TRUE # also escapes %, _, < and so on
+    )
 }
 ```
 
@@ -305,14 +315,14 @@ labels <- c(
   woman = "Woman"
 )
 ess_source <-
-  "Source: European Social Survey, round 11."
+  "*Source:* European Social Survey, round 11."
 
 reg_table(
   models = list("(1)" = lm_simple), # column title = model
   labels = labels,
   note = c(
     ess_source,
-    "Note: OLS. Robust standard errors (HC2)."
+    "*Note:* OLS. Robust standard errors (HC2)."
   ),
   vcov = "HC2"
 )
@@ -327,13 +337,13 @@ reg_table(
 <th align="center">(1)</th>
 </tr>
 </thead>
-<tfoot><tr><td colspan='2'>Source: European Social Survey, round 11.</td></tr>
-<tr><td colspan='2'>Note: OLS. Robust standard errors (HC2).</td></tr>
-<tr><td colspan='2'>* p &lt; .05; ** p &lt; .01; *** p &lt; .001 (two-tailed)</td></tr></tfoot>
+<tfoot><tr><td colspan='2'><em>Source:</em> European Social Survey, round 11.</td></tr>
+<tr><td colspan='2'><em>Note:</em> OLS. Robust standard errors (HC2).</td></tr>
+<tr><td colspan='2'>* <em>p</em> &lt; .05; ** <em>p</em> &lt; .01; *** <em>p</em> &lt; .001 (two-tailed)</td></tr></tfoot>
 <tbody>
 <tr><td>Education (years)</td><td align="center">0.066***</td></tr>
 <tr class="rule"><td></td><td align="center">(0.003)</td></tr>
-<tr><td>N</td><td align="center">48,147</td></tr>
+<tr><td><em>N</em></td><td align="center">48,147</td></tr>
 <tr class="rule"><td>R²</td><td align="center">0.01</td></tr>
 </tbody>
 </table>
@@ -342,6 +352,8 @@ Table 2. Education and Trust in Politicians
 </div>
 
 [`labels`](#labels) does three things: it names the rows, sorts them, and decides which ones appear. You can use the same [`labels`](#labels) for every table, because names that are not in a model are skipped. A typo is skipped too, without a warning, so check that every row is there.
+
+The notes are Markdown: `*Source:*` prints in italics, as APSA asks. This needs {litedown} installed.
 
 [`vcov`](#vcov) changes the standard errors without fitting the model again.[^3] Like everything else you add, it goes straight to [`modelsummary()`](https://modelsummary.com/man/modelsummary.html).
 
@@ -379,7 +391,7 @@ trust_table <- reg_table(
   labels = labels,
   note = c(
     ess_source,
-    "Note: OLS. Standard errors clustered by country."
+    "*Note:* OLS. Standard errors clustered by country."
   ),
   rows = c("FE: cntry" = "Country fixed effects"),
   vcov = ~cntry
@@ -398,9 +410,9 @@ trust_table
 <th align="center">(3)</th>
 </tr>
 </thead>
-<tfoot><tr><td colspan='4'>Source: European Social Survey, round 11.</td></tr>
-<tr><td colspan='4'>Note: OLS. Standard errors clustered by country.</td></tr>
-<tr><td colspan='4'>* p &lt; .05; ** p &lt; .01; *** p &lt; .001 (two-tailed)</td></tr></tfoot>
+<tfoot><tr><td colspan='4'><em>Source:</em> European Social Survey, round 11.</td></tr>
+<tr><td colspan='4'><em>Note:</em> OLS. Standard errors clustered by country.</td></tr>
+<tr><td colspan='4'>* <em>p</em> &lt; .05; ** <em>p</em> &lt; .01; *** <em>p</em> &lt; .001 (two-tailed)</td></tr></tfoot>
 <tbody>
 <tr><td>Education (years)</td><td align="center">0.066***</td><td align="center">0.038***</td><td align="center">0.040***</td></tr>
 <tr><td></td><td align="center">(0.016)</td><td align="center">(0.009)</td><td align="center">(0.008)</td></tr>
@@ -408,8 +420,8 @@ trust_table
 <tr><td></td><td align="center"></td><td align="center"></td><td align="center">(0.017)</td></tr>
 <tr><td>Woman</td><td align="center"></td><td align="center"></td><td align="center">0.040</td></tr>
 <tr class="rule"><td></td><td align="center"></td><td align="center"></td><td align="center">(0.033)</td></tr>
-<tr><td>Country fixed effects</td><td align="center"></td><td align="center">X</td><td align="center">X</td></tr>
-<tr><td>N</td><td align="center">48,147</td><td align="center">48,147</td><td align="center">48,147</td></tr>
+<tr><td>Country fixed effects</td><td align="center"></td><td align="center">Yes</td><td align="center">Yes</td></tr>
+<tr><td><em>N</em></td><td align="center">48,147</td><td align="center">48,147</td><td align="center">48,147</td></tr>
 <tr class="rule"><td>R²</td><td align="center">0.01</td><td align="center">0.15</td><td align="center">0.15</td></tr>
 </tbody>
 </table>
@@ -450,9 +462,9 @@ The file R writes
 ``` latex
 \begin{talltblr}[         %% tabularray outer open
 entry=none,label=none,
-note{}={Source: European Social Survey, round 11.},
-note{{}}={Note: OLS. Standard errors clustered by country.},
-note{{}{}}={* p < .05; ** p < .01; *** p < .001 (two-tailed)},
+note{}={\emph{Source:} European Social Survey, round 11.},
+note{{}}={\emph{Note:} OLS. Standard errors clustered by country.},
+note{{}{}}={* \emph{p} \textless{} .05; ** \emph{p} \textless{} .01; *** \emph{p} \textless{} .001 (two-tailed)},
 ]                     %% tabularray outer close
 {                     %% tabularray inner open
 colspec={Q[]Q[]Q[]Q[]},
@@ -470,8 +482,8 @@ Age (decades) &  &  & 0.025 \\
 &  &  & (0.017) \\
 Woman &  &  & 0.040 \\
 &  &  & (0.033) \\
-Country fixed effects &  & X & X \\
-N & 48,147 & 48,147 & 48,147 \\
+Country fixed effects &  & Yes & Yes \\
+\emph{N} & 48,147 & 48,147 & 48,147 \\
 R² & 0.01 & 0.15 & 0.15 \\
 \end{talltblr}
 ```
@@ -479,18 +491,18 @@ R² & 0.01 & 0.15 & 0.15 \\
 <p class="file-link"><a href="tables/trust-education.tex" download>Download the file</a></p>
 </details>
 
-The preamble needs this once:
+This is the complete preamble. Compile it with [LuaLaTeX](https://www.luatex.org),[^5] which the LaTeX Project [recommends for new documents](https://latex3.github.io/tagging-project/documentation/usage-instructions). The older [pdfLaTeX](https://ctan.org/pkg/pdftex) stops at the minus sign of negative numbers.
 
 **main.tex**
 
 ``` latex
-% these two only with pdfLaTeX
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\documentclass{article}
 
-\usepackage[labelsep=period,position=top]{caption}
 \usepackage{tabularray}
 \UseTblrLibrary{siunitx}
+% title: bold number, on the left
+\usepackage[labelfont=bf,labelsep=period,
+  singlelinecheck=off,position=top]{caption}
 ```
 
 And this is the results section, in its own file. `main.tex` loads it with `\input{sections/03-results}`:
@@ -504,7 +516,6 @@ People with more education trust politicians more
 (table~\ref{tab:trust-education}, model 1).
 
 \begin{table}
-  \centering
   \caption{Education and Trust in Politicians}
   \label{tab:trust-education}
   \input{tables/trust-education}
@@ -515,26 +526,28 @@ What comes out, compiled from exactly these files:
 
 <figure class="paper">
 <a href="paper.pdf"><img src="paper.png" width="1625" height="1190" alt="A page of a paper: table 1 with three models, its notes below, and the sentence that refers to it"></a>
-<figcaption>Compiled with pdfLaTeX, nothing edited by hand. <a href="paper.pdf">Open the PDF</a></figcaption>
+<figcaption>Compiled with LuaLaTeX, nothing edited by hand. <a href="paper.pdf">Open the PDF</a></figcaption>
 </figure>
 
 From now on, a new table only means running R and compiling again. `main.tex` and the text stay as they are.
 
 [`\ref`](https://latexref.xyz/_005cref.html) prints the number of the table, so it stays right when tables move. For that, the label has to come after the caption. The `~` keeps "table" and its number on the same line.
 
-Use one name everywhere: `trust-education` is the file and `tab:trust-education` the label. The outcome comes first, then the main variable.[^5]
+Use one name everywhere: `trust-education` is the file and `tab:trust-education` the label. The outcome comes first, then the main variable.[^6]
 
-Two things can go wrong, and the code above takes care of both. With pdfLaTeX and without `T1`, "p \< .05" prints as "p ¡ .05". And a `%` in a note, as in "95% CI", breaks the document unless it is escaped, which [`format_tt()`](https://vincentarelbundock.github.io/tinytable/man/format_tt.html) does.
+A `%` in a note, as in "95% CI", would break the document. [`format_tt()`](https://vincentarelbundock.github.io/tinytable/man/format_tt.html) takes care of that.
 
 ### If you write in {Overleaf}
 
 {Overleaf} doesn't run your R scripts, so `tables/` has to get there. Uploading the folder by hand works, but you will forget it at some point. It is safer to keep the whole paper in one folder on your computer and sync it, with [Git, GitHub, or Dropbox](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features). All three need a paid plan, which many universities have. GitHub syncs [only when you click](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github), Dropbox by itself.
 
+New projects still use pdfLaTeX, so [change the compiler](https://docs.overleaf.com/getting-started/recompiling-your-project/selecting-a-tex-live-version-and-latex-compiler) to LuaLaTeX in the settings.
+
 If an old project doesn't compile, look at its [TeX Live version](https://docs.overleaf.com/troubleshooting-and-support/tex-live). New projects get the latest one, but old projects keep theirs until you change it in the settings.
 
 ## On a website
 
-In a Quarto file, you don't need a saved file or a preamble. Print the table in a chunk, and it works for HTML and PDF:
+In a {Quarto} file, you don't need a saved file or a preamble. Print the table in a chunk, and it works for {HTML} and {PDF}:
 
 ```` markdown
 ```{r}
@@ -546,7 +559,7 @@ trust_table
 As @tbl-trust-education shows, …
 ````
 
-The label has to start with `tbl-`. Then `@tbl-trust-education` becomes a numbered link. For the APSA style of title and link, add this to the YAML header once:
+The label has to start with `tbl-`. Then `@tbl-trust-education` becomes a numbered link. For the APSA style of title and link, add this to the [YAML header](https://quarto.org/docs/get-started/hello/rstudio.html#yaml-header) once:
 
 ``` yaml
 tbl-cap-location: top
@@ -574,4 +587,6 @@ Make sure to rerun in a clean, fresh R session.
 
 [^4]: Always choose the standard errors yourself with `vcov`. With fixed effects, [`feols()`](https://lrberge.github.io/fixest/reference/feols.html) used to cluster them by default. [Since version 0.13](https://lrberge.github.io/fixest/news/index.html), it doesn't.
 
-[^5]: `tab:` is the [usual prefix](https://latexref.xyz/_005clabel.html) for tables in LaTeX. Quarto needs `tbl-` instead, in lowercase and without underscores.
+[^5]: LuaLaTeX and pdfLaTeX are two programs that turn the same `.tex` files into a PDF. An editor for LaTeX has a setting for which one it uses.
+
+[^6]: `tab:` is the [usual prefix](https://latexref.xyz/_005clabel.html) for tables in LaTeX. {Quarto} needs `tbl-` instead, in lowercase and without underscores.

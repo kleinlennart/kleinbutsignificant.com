@@ -28,6 +28,7 @@ countrycode = "*"
 modelsummary = "*"
 sandwich = "*"
 fixest = "*"
+litedown = "*"
 
 [dependency-groups.dev]
 btw = "*"

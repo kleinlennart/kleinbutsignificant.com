@@ -19,6 +19,7 @@
   "httr2": "https://httr2.r-lib.org",
   "jsonlite": "https://cran.r-project.org/package=jsonlite",
   "labelled": "https://larmarange.github.io/labelled/",
+  "litedown": "https://github.com/yihui/litedown",
   "lme4": "https://cran.r-project.org/package=lme4",
   "marginaleffects": "https://marginaleffects.com",
   "margins": "https://cran.r-project.org/package=margins",

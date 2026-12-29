@@ -1,7 +1,7 @@
 # Does reg_table() (content/writing/regression-tables-r/reg_table.R) reach a LaTeX paper without edits?
 #   Rscript scripts/test-regression-tables.R [--save]
 # Runs the code of the post itself on ESS round 11 (data/ess/ESS11e04_3.sav, not in git), saves the
-# table as .tex, and compiles the post's own LaTeX code with pdfLaTeX and LuaLaTeX in a temporary folder.
+# table as .tex, and compiles the post's own LaTeX code with LuaLaTeX in a temporary folder.
 # --save also renews what the post shows: paper.pdf, paper.png, and tables/trust-education.tex.
 post <- here::here("content/writing/regression-tables-r")
 code <- tempfile(fileext = ".R")
@@ -26,38 +26,28 @@ trust_table |>
   tinytable::theme_latex(environment_table = FALSE) |>
   tinytable::save_tt("tables/trust-education.tex")
 
-compile <- function(engine, t1 = TRUE) {
-  name <- paste(engine, if (t1) "t1" else "plain", sep = "-")
-  packages <- if (t1) preamble else str_remove_all(preamble, ".*(fontenc|lmodern).*\n")
-  body <- "\\begin{document}\n\\input{sections/03-results}\n\\end{document}"
-  write_lines(c("\\documentclass{article}", packages, body), paste0(name, ".tex"))
-  # Twice, so that \ref finds its number
-  status <- map_int(1:2, \(run) system2(engine, c("-interaction=nonstopmode", "-halt-on-error", name), stdout = FALSE))
-  text <- system2("pdftotext", c("-layout", paste0(name, ".pdf"), "-"), stdout = TRUE)
-  tibble(
-    name,
-    compiles = all(status == 0),
-    note_right = any(str_detect(text, fixed("p < .05"))),
-    ref_right = any(str_detect(text, "\\(table 1, model 1\\)"))
-  )
-}
-results <- bind_rows(
-  compile("pdflatex"),
-  compile("pdflatex", t1 = FALSE), # expected: "p < .05" prints wrong
-  compile("lualatex", t1 = FALSE)
+body <- "\\begin{document}\n\\input{sections/03-results}\n\\end{document}"
+write_lines(c(preamble, body), "main.tex")
+# Twice, so that \ref finds its number
+status <- map_int(1:2, \(run) {
+  system2("lualatex", c("-interaction=nonstopmode", "-halt-on-error", "main"), stdout = FALSE)
+})
+text <- system2("pdftotext", c("-layout", "main.pdf", "-"), stdout = TRUE)
+stopifnot(
+  "Does not compile" = status == 0,
+  "The note prints wrong" = any(str_detect(text, fixed("p < .05"))),
+  "The reference prints wrong" = any(str_detect(text, "\\(table 1, model 1\\)"))
 )
-print(results)
-stopifnot(results$compiles, results$ref_right, results$note_right == c(TRUE, FALSE, TRUE))
-cat("PDFs:", paper, "\n")
+cat("PDF:", paper, "\n")
 
 # What the post shows: the .tex file, the PDF, and a picture of it
 shown <- file.path(post, "tables/trust-education.tex")
 if ("--save" %in% commandArgs(trailingOnly = TRUE)) {
   dir.create(dirname(shown), showWarnings = FALSE)
   file.copy("tables/trust-education.tex", shown, overwrite = TRUE)
-  file.copy("pdflatex-t1.pdf", file.path(post, "paper.pdf"), overwrite = TRUE)
+  file.copy("main.pdf", file.path(post, "paper.pdf"), overwrite = TRUE)
   crop <- c("-r", 250, "-x", 250, "-y", 310, "-W", 1625, "-H", 1190)
-  system2("pdftoppm", c(crop, "-gray", "-png", "-singlefile", "pdflatex-t1.pdf", shQuote(file.path(post, "paper"))))
+  system2("pdftoppm", c(crop, "-gray", "-png", "-singlefile", "main.pdf", shQuote(file.path(post, "paper"))))
 }
 stopifnot(
   "The post shows an old table: run again with --save" = identical(

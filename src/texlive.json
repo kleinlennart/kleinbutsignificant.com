@@ -3,10 +3,6 @@
     "caption": {
       "ctan": "caption"
     },
-    "lmodern": {
-      "ctan": "lm",
-      "version": "2.005"
-    },
     "siunitx": {
       "ctan": "siunitx",
       "version": "3.6.8"

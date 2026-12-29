@@ -5,6 +5,7 @@
   "fixest",
   "here",
   "jsonlite",
+  "litedown",
   "lme4",
   "marginaleffects",
   "modelsummary",

@@ -66,6 +66,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "litedown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "modelsummary"
 constraint = "*"
 
@@ -266,6 +270,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "6c2106a74c44a748f2cea795d9686e27a0058a90debcfd8558b62b06aec0c7dd" }
+
+[[targets.packages]]
+package = "litedown"
+version = "1.1"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["xfun"]
+sources = ["https://p3m.dev/cran/2026-12-19/bin/macosx/sonoma-arm64/contrib/4.6/litedown_1.1.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/litedown_1.1-a7b1217a.tgz"
+groups = ["main"]
+metadata = { RemoteHash = "902cf0477878e5e1727960638b67bda31b0cf93b85980bb909b1dae46691712c" }
 
 [[targets.packages]]
 package = "prismatic"
@@ -2838,6 +2853,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "litedown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "modelsummary"
 constraint = "*"
 
@@ -3040,6 +3059,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "6c2106a74c44a748f2cea795d9686e27a0058a90debcfd8558b62b06aec0c7dd" }
+
+[[targets.packages]]
+package = "litedown"
+version = "1.1"
+binary = false
+platform = "source"
+dependencies = ["xfun"]
+sources = ["https://p3m.dev/cran/2026-12-19/src/contrib/litedown_1.1.tar.gz"]
+target = "src/litedown_1.1-a7b1217a.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "902cf0477878e5e1727960638b67bda31b0cf93b85980bb909b1dae46691712c" }
 
 [[targets.packages]]
 package = "prismatic"
@@ -5634,6 +5664,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "litedown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "modelsummary"
 constraint = "*"
 
@@ -5834,6 +5868,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "6c2106a74c44a748f2cea795d9686e27a0058a90debcfd8558b62b06aec0c7dd" }
+
+[[targets.packages]]
+package = "litedown"
+version = "1.1"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = ["xfun"]
+sources = ["https://p3m.dev/cran/2026-12-19/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/litedown_1.1.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/litedown_1.1-a7b1217a.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "902cf0477878e5e1727960638b67bda31b0cf93b85980bb909b1dae46691712c" }
 
 [[targets.packages]]
 package = "prismatic"
@@ -8406,6 +8451,10 @@ name = "knitr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "litedown"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "modelsummary"
 constraint = "*"
 
@@ -8606,6 +8655,17 @@ groups = [
     "main",
 ]
 metadata = { RemoteHash = "6c2106a74c44a748f2cea795d9686e27a0058a90debcfd8558b62b06aec0c7dd" }
+
+[[targets.packages]]
+package = "litedown"
+version = "1.1"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["xfun"]
+sources = ["https://p3m.dev/cran/2026-12-19/bin/windows/contrib/4.6/litedown_1.1.zip"]
+target = "bin/windows/4.6/litedown_1.1-a7b1217a.zip"
+groups = ["main"]
+metadata = { RemoteHash = "902cf0477878e5e1727960638b67bda31b0cf93b85980bb909b1dae46691712c" }
 
 [[targets.packages]]
 package = "prismatic"

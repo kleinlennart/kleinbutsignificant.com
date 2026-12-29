@@ -11,14 +11,17 @@ reg_table <- function(
   digits = 3,
   ...
 ) {
-  stars_note <-
-    "* p < .05; ** p < .01; *** p < .001 (two-tailed)"
+  # In Markdown, *p* is italic and \\* is a plain star
+  stars_note <- paste(
+    "\\* *p* < .05; \\*\\* *p* < .01;",
+    "\\*\\*\\* *p* < .001 (two-tailed)"
+  )
   # Below the coefficients, only rows named here appear
   extra_rows <- purrr::imap(rows, \(label, name) {
     list(raw = name, clean = label, fmt = NULL)
   })
   fit_rows <- list(
-    list(raw = "nobs", clean = "N", fmt = scales::comma),
+    list(raw = "nobs", clean = "*N*", fmt = scales::comma),
     list(raw = "r.squared", clean = "R²", fmt = 2)
   )
 
@@ -28,11 +31,17 @@ reg_table <- function(
     estimate = "{estimate}{stars}",
     stars = c("*" = .05, "**" = .01, "***" = .001),
     notes = as.list(c(note, stars_note)),
-    fmt = digits,
+    fmt = scales::label_comma(
+      accuracy = 10^-digits,
+      style_negative = "minus" # a real minus, not a hyphen
+    ),
     gof_map = c(unname(extra_rows), fit_rows),
-    escape = FALSE, # left to format_tt(): %, _, < and so on
+    escape = FALSE, # left to format_tt()
     output = "tinytable",
     ...
   ) |>
-    tinytable::format_tt(escape = TRUE)
+    tinytable::format_tt(
+      replace = list("Yes" = "X"), # fixed effects
+      markdown = TRUE # also escapes %, _, < and so on
+    )
 }

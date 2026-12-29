@@ -1,7 +1,7 @@
 ---
 title: "From Model to Regression Table"
 date: '2026-12-28T21:28Z' # with time: several posts that day
-# updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date
+updated: '2026-12-29'
 description: How to turn regression models into clean tables for a LaTeX paper and a website, straight from R and without editing by hand
 shareImage: ./share.png # link previews; made with `pnpm cover posts/regression-tables-r`
 tags: [R, LaTeX, Quarto, packages, regression, surveys, political science, guide] # from src/tags.json
@@ -269,20 +269,22 @@ labels <- c(
   woman = "Woman"
 )
 ess_source <-
-  "Source: European Social Survey, round 11."
+  "*Source:* European Social Survey, round 11."
 
 reg_table(
   models = list("(1)" = lm_simple), # column title = model
   labels = labels,
   note = c(
     ess_source,
-    "Note: OLS. Robust standard errors (HC2)."
+    "*Note:* OLS. Robust standard errors (HC2)."
   ),
   vcov = "HC2"
 )
 ```
 
 [`labels`](#labels) does three things: it names the rows, sorts them, and decides which ones appear. You can use the same [`labels`](#labels) for every table, because names that are not in a model are skipped. A typo is skipped too, without a warning, so check that every row is there.
+
+The notes are Markdown: `*Source:*` prints in italics, as APSA asks. This needs {litedown} installed.
 
 [`vcov`](#vcov) changes the standard errors without fitting the model again.[^vcov] Like everything else you add, it goes straight to [`modelsummary()`](https://modelsummary.com/man/modelsummary.html).
 
@@ -327,7 +329,7 @@ trust_table <- reg_table(
   labels = labels,
   note = c(
     ess_source,
-    "Note: OLS. Standard errors clustered by country."
+    "*Note:* OLS. Standard errors clustered by country."
   ),
   rows = c("FE: cntry" = "Country fixed effects"),
   vcov = ~cntry
@@ -382,16 +384,18 @@ trust_table |>
 
 </details>
 
-The preamble needs this once:
+This is the complete preamble. Compile it with [LuaLaTeX](https://www.luatex.org),[^engines] which the LaTeX Project [recommends for new documents](https://latex3.github.io/tagging-project/documentation/usage-instructions). The older [pdfLaTeX](https://ctan.org/pkg/pdftex) stops at the minus sign of negative numbers.
+
+[^engines]: LuaLaTeX and pdfLaTeX are two programs that turn the same `.tex` files into a PDF. An editor for LaTeX has a setting for which one it uses.
 
 ```{.latex filename="main.tex"}
-% these two only with pdfLaTeX
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\documentclass{article}
 
-\usepackage[labelsep=period,position=top]{caption}
 \usepackage{tabularray}
 \UseTblrLibrary{siunitx}
+% title: bold number, on the left
+\usepackage[labelfont=bf,labelsep=period,
+  singlelinecheck=off,position=top]{caption}
 ```
 
 And this is the results section, in its own file. `main.tex` loads it with `\input{sections/03-results}`:
@@ -403,7 +407,6 @@ People with more education trust politicians more
 (table~\ref{tab:trust-education}, model 1).
 
 \begin{table}
-  \centering
   \caption{Education and Trust in Politicians}
   \label{tab:trust-education}
   \input{tables/trust-education}
@@ -415,7 +418,7 @@ What comes out, compiled from exactly these files:
 ```{=html}
 <figure class="paper">
 <a href="paper.pdf"><img src="paper.png" width="1625" height="1190" alt="A page of a paper: table 1 with three models, its notes below, and the sentence that refers to it"></a>
-<figcaption>Compiled with pdfLaTeX, nothing edited by hand. <a href="paper.pdf">Open the PDF</a></figcaption>
+<figcaption>Compiled with LuaLaTeX, nothing edited by hand. <a href="paper.pdf">Open the PDF</a></figcaption>
 </figure>
 ```
 
@@ -425,19 +428,21 @@ From now on, a new table only means running R and compiling again. `main.tex` an
 
 Use one name everywhere: `trust-education` is the file and `tab:trust-education` the label. The outcome comes first, then the main variable.[^prefix]
 
-[^prefix]: `tab:` is the [usual prefix](https://latexref.xyz/_005clabel.html) for tables in LaTeX. Quarto needs `tbl-` instead, in lowercase and without underscores.
+[^prefix]: `tab:` is the [usual prefix](https://latexref.xyz/_005clabel.html) for tables in LaTeX. {Quarto} needs `tbl-` instead, in lowercase and without underscores.
 
-Two things can go wrong, and the code above takes care of both. With pdfLaTeX and without `T1`, "p < .05" prints as "p ¡ .05". And a `%` in a note, as in "95% CI", breaks the document unless it is escaped, which [`format_tt()`](https://vincentarelbundock.github.io/tinytable/man/format_tt.html) does.
+A `%` in a note, as in "95% CI", would break the document. [`format_tt()`](https://vincentarelbundock.github.io/tinytable/man/format_tt.html) takes care of that.
 
 ### If you write in {Overleaf}
 
 {Overleaf} doesn't run your R scripts, so `tables/` has to get there. Uploading the folder by hand works, but you will forget it at some point. It is safer to keep the whole paper in one folder on your computer and sync it, with [Git, GitHub, or Dropbox](https://docs.overleaf.com/getting-started/free-and-premium-plans/premium-features). All three need a paid plan, which many universities have. GitHub syncs [only when you click](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github), Dropbox by itself.
 
+New projects still use pdfLaTeX, so [change the compiler](https://docs.overleaf.com/getting-started/recompiling-your-project/selecting-a-tex-live-version-and-latex-compiler) to LuaLaTeX in the settings.
+
 If an old project doesn't compile, look at its [TeX Live version](https://docs.overleaf.com/troubleshooting-and-support/tex-live). New projects get the latest one, but old projects keep theirs until you change it in the settings.
 
 ## On a website
 
-In a Quarto file, you don't need a saved file or a preamble. Print the table in a chunk, and it works for HTML and PDF:
+In a {Quarto} file, you don't need a saved file or a preamble. Print the table in a chunk, and it works for {HTML} and {PDF}:
 
 ````markdown
 ```{{r}}
@@ -449,7 +454,7 @@ trust_table
 As @tbl-trust-education shows, …
 ````
 
-The label has to start with `tbl-`. Then `@tbl-trust-education` becomes a numbered link. For the APSA style of title and link, add this to the YAML header once:
+The label has to start with `tbl-`. Then `@tbl-trust-education` becomes a numbered link. For the APSA style of title and link, add this to the [YAML header](https://quarto.org/docs/get-started/hello/rstudio.html#yaml-header) once:
 
 ```yaml
 tbl-cap-location: top
