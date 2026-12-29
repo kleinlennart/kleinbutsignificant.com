@@ -36,7 +36,8 @@ export const pinned = {
   python: () => read('.python-version').trim(),
   r: () => find('rproj.lock', /^r_version = "([^"]+)"/m, 'R'),
   uv: () => `≥ ${find('pyproject.toml', /^required-version = ">=([^"]+)"/m, 'uv')}`,
-  texlive: () => texlive.year, // recorded by scripts/texlive.mjs, not a pin
+  /** The day of the TeX Live archive that LaTeX is installed from. */
+  texlive: () => find('.texlive-snapshot', /^(\d{4}-\d\d-\d\d)$/m, 'TeX Live snapshot'),
   quarto: () => `≥ ${find('_quarto.yml', /^quarto-required: ">=([^"]+)"/m, 'Quarto')}`,
 };
 

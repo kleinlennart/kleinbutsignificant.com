@@ -53,7 +53,7 @@ report rig proj scan --check # R packages used in posts but missing from rproj.t
 report gh actions-lock --verify
 report vercel doctor
 
-## LaTeX (TinyTeX): updates from a 7-day-old TeX Live snapshot and records it in src/texlive.json.
+## LaTeX (TinyTeX): updates from a 7-day-old TeX Live snapshot and moves the pin in .texlive-snapshot to that day.
 ## The test compiles the tables of the LaTeX post.
 report node scripts/texlive.mjs --update
 report Rscript scripts/test-regression-tables.R
