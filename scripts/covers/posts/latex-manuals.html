@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../cover.css" />
+<link rel="stylesheet" href="card.css" />
+<style>
+  /* Latin Modern, the font of LaTeX (GUST Font License, https://ctan.org/pkg/lm) */
+  @font-face {
+    font-family: 'Latin Modern Roman';
+    src: url('../fonts/lmroman12-regular.otf');
+  }
+  @font-face {
+    font-family: 'Latin Modern Mono';
+    src: url('../fonts/lmmono12-regular.otf');
+  }
+  /* Manuals of three versions, the right one on top */
+  .manuals {
+    position: relative;
+    width: 960px;
+    height: 1160px;
+  }
+  .manual {
+    position: absolute;
+    box-sizing: border-box;
+    width: 690px;
+    height: 900px;
+    padding: 34px 56px;
+    border-radius: 14px;
+    background: var(--cover-surface);
+    box-shadow:
+      0 40px 90px rgb(0 0 0 / 0.12),
+      0 8px 24px rgb(0 0 0 / 0.07);
+    font-family: 'Latin Modern Roman';
+    text-align: center;
+  }
+  .manual header {
+    text-align: right;
+    font-size: 50px;
+    color: var(--cover-muted);
+  }
+  .manual:nth-child(1) {
+    left: -30px;
+    top: 0;
+    transform: rotate(-7deg);
+  }
+  .manual:nth-child(2) {
+    left: 95px;
+    top: 95px;
+    transform: rotate(-2deg);
+  }
+  .manual:nth-child(3) {
+    left: 220px;
+    top: 215px;
+    transform: rotate(3deg);
+  }
+  .manual h2 {
+    margin: 84px 0 0;
+    font-size: 70px;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .manual code {
+    font-family: 'Latin Modern Mono';
+  }
+  .manual strong {
+    display: block;
+    margin: 26px 0 60px;
+    font-size: 52px;
+    font-weight: 400;
+    color: #008080;
+  }
+  .manual i {
+    display: block;
+    height: 14px;
+    margin-top: 26px;
+    border-radius: 7px;
+    background: var(--cover-line);
+  }
+</style>
+<main class="card">
+  <div class="text">
+    <h1>Your Agent Hasn’t<br />Read the Right<br />LaTeX Manual</h1>
+    <p>Lennart Klein <span>kleinbutsignificant.com</span></p>
+  </div>
+  <div class="manuals">
+    <div class="manual">
+      <header>2022A</header>
+    </div>
+    <div class="manual">
+      <header>2023A</header>
+    </div>
+    <div class="manual">
+      <h2>The <code>tabularray</code><br />Package</h2>
+      <strong>Version 2025C</strong>
+      <i></i>
+      <i style="width: 94%"></i>
+      <i style="width: 98%"></i>
+      <i></i>
+      <i style="width: 91%"></i>
+      <i style="width: 60%"></i>
+    </div>
+  </div>
+</main>

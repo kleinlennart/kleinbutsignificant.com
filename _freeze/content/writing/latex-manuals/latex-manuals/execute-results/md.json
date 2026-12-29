@@ -1,0 +1,15 @@
+{
+  "hash": "4edccdc3e70858606df33d1e0b6d9ca6",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Your Agent Hasn't Read the Right LaTeX Manual\"\ndate: '2026-12-29'\n# updated: 'YYYY-MM-DD'   # after a revision; `date` stays the publish date\n# subtitle: One line under the title, no full stop\n# description: One or two sentences for link previews and search results; without it, the subtitle\n# shareImage: ./share.png # link previews; made with `pnpm cover posts/latex-manuals`\ntags: [R] # from src/tags.json\ndraft: true # remove to publish (drafts only show in `pnpm dev`)\n# showToc: true   # table of contents beside the post\n# numberSections: true   # 1, 2, 3 beside the section headings\n# archive: true   # file under Writing → Archive\n---\n\n<!--\nHints (delete this block):\n- Render:    pnpm render latex-manuals   (or the \"render post\" task with this file open)\n             then commit latex-manuals.md, latex-manuals.markdown_strict_files/ and _freeze/. Vercel never runs R.\n- Packages:  `rig proj add <pkg>` (writes rproj.toml + rproj.lock and installs).\n- In text:   {readr} links to the package's site (list: src/r-packages.json); functions as `read_csv()`.\n- Frontmatter lives HERE; the .md is overwritten on every render.\n- Cite:      [@citekey], [@citekey, 12], [@a; @b] or @citekey (keys from Zotero via Better BibTeX).\n             References are listed at the end, or where you put [^ref].\n- Sidenote:  text[^1] … [^1]: The note.     Callout: > [!note] Title\n- Figure:    #| fig-cap: \"Caption\"  inside a chunk. Chart rules: docs/STYLE.md.\n-->\n\n\n\nStart writing here.\n\n\n::: {.cell}\n\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": null,
+    "postProcess": false
+  }
+}

@@ -105,6 +105,11 @@ const ownPlugins: Tool[] = [
     note: 'R packages with link and hex',
   },
   {
+    name: 'rehype-latex-packages',
+    href: own('src/plugins/rehype-latex-packages.mjs'),
+    note: 'LaTeX packages with link to CTAN',
+  },
+  {
     name: 'rehype-quarto-figures',
     href: own('src/plugins/rehype-quarto-figures.mjs'),
     note: 'alt texts, dark charts',
@@ -479,6 +484,12 @@ export const STACK_SECTIONS: { title: string; tools: Tool[] }[] = [
             icon: siAstro,
             href: 'https://github.com/withastro/docs-mcp',
             note: 'MCP server; Astro docs',
+          },
+          {
+            name: 'kleinlennart/latex-manuals',
+            icon: siLatex,
+            href: 'https://github.com/kleinlennart/latex-manuals',
+            note: 'skill',
           },
           {
             name: 'posit-dev/skills/quarto-authoring',
