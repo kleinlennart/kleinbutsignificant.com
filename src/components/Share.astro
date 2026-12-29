@@ -1,0 +1,150 @@
+---
+import { COPY, DOCUMENT, LINK, SHARE } from '../lib/icons';
+
+// Label item with a menu that copies the post's link, the link to its Markdown copy
+// (src/lib/markdown.ts) or that copy itself. Use inside <Label>. Hidden without JavaScript.
+interface Props {
+  /** Path of the Markdown copy. */
+  markdown: string;
+}
+const { markdown } = Astro.props;
+// The public address, also when copied from the dev server or a preview.
+const link = new URL(Astro.url.pathname, Astro.site).href;
+const markdownLink = new URL(markdown, Astro.site).href;
+---
+
+<div class="share" hidden>
+  <dt class="sr-only">Share</dt>
+  <dd>
+    <button type="button" class="trigger" popovertarget="share-menu">
+      <span class="icon" set:html={SHARE} />
+      <span class="text" aria-live="polite">
+        Share
+      </span>
+    </button>
+    <div id="share-menu" popover>
+      <button type="button" data-copy={link}>
+        <Fragment set:html={LINK} />
+        Copy link
+      </button>
+      <button type="button" data-copy={markdownLink}>
+        <Fragment set:html={DOCUMENT} />
+        Copy link to Markdown
+      </button>
+      <button type="button" data-copy-file={markdown}>
+        <Fragment set:html={COPY} />
+        Copy as Markdown
+      </button>
+    </div>
+  </dd>
+</div>
+
+<script>
+  import { CHECK, SHARE } from '../lib/icons';
+
+  const item = document.querySelector<HTMLElement>('.share');
+  if (item) {
+    const icon = item.querySelector('.trigger .icon')!;
+    const label = item.querySelector<HTMLElement>('.trigger .text')!;
+    const menu = item.querySelector<HTMLElement>('#share-menu')!;
+    const text = label.textContent;
+    let timer: number | undefined;
+    item.hidden = false;
+
+    const copyFile = (url: string) => {
+      // Safari only allows this if the write starts with the click, before the text has arrived.
+      const file = fetch(url).then(async (response) => {
+        if (!response.ok) throw new Error(`${url}: ${response.status}`);
+        return new Blob([await response.text()], { type: 'text/plain' });
+      });
+      return navigator.clipboard.write([new ClipboardItem({ 'text/plain': file })]);
+    };
+
+    menu.addEventListener('click', async (event) => {
+      const button = (event.target as Element).closest('button');
+      if (!button) return;
+      const { copy, copyFile: file } = button.dataset;
+      try {
+        await (file ? copyFile(file) : navigator.clipboard.writeText(copy!));
+      } catch {
+        location.href = file ?? copy!; // can't copy: open it instead
+        return;
+      }
+      menu.hidePopover();
+      icon.innerHTML = CHECK;
+      label.textContent = 'Copied';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        icon.innerHTML = SHARE;
+        label.textContent = text;
+      }, 1500);
+    });
+  }
+</script>
+
+<style>
+  /* No visible label: level with the first line of the values beside it, also when the tags wrap.
+     Its empty label line does that; on phones the button has its own row and needs none. */
+  @media (min-width: 40rem) {
+    .share::before {
+      content: '\200b';
+      display: block;
+      font-size: 0.75rem; /* = dt in Label.astro */
+    }
+    .trigger {
+      min-width: 4.5rem; /* "Copied" is longer than "Share": don't move the tags */
+    }
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0;
+    font: inherit;
+    font-weight: 400;
+    text-align: left;
+    color: var(--color-muted);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--color-fg);
+  }
+  .trigger {
+    anchor-name: --share;
+  }
+  button :global(svg) {
+    display: block;
+    flex: none;
+  }
+  #share-menu {
+    padding: var(--space-2) 0;
+    font-size: var(--step--1);
+    color: var(--color-fg);
+    background: var(--color-bg);
+    border: 1px solid var(--color-rule);
+  }
+  #share-menu button {
+    gap: 0.6em;
+    width: 100%;
+    padding: 0.35rem var(--space-3) 0.35rem var(--space-2);
+    color: inherit;
+  }
+  #share-menu :global(svg) {
+    color: var(--color-muted);
+  }
+  #share-menu button:is(:hover, :focus-visible) {
+    background: var(--color-code-bg);
+  }
+  /* Below the button; browsers without anchor positioning show the menu mid-screen. */
+  @supports (position-area: bottom) {
+    #share-menu {
+      position-anchor: --share;
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-inline, flip-block;
+      inset: auto;
+      margin: var(--space-2) 0;
+    }
+  }
+</style>

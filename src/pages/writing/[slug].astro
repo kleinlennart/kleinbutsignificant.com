@@ -1,10 +1,10 @@
 ---
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
-import CopyMarkdown from '../../components/CopyMarkdown.astro';
 import HexRow from '../../components/HexRow.astro';
 import Label from '../../components/Label.astro';
 import PostToc from '../../components/PostToc.astro';
+import Share from '../../components/Share.astro';
 import {
   sourceUrl,
   fmtDate,
@@ -46,7 +46,7 @@ const time = (date: Date) => `<time datetime="${isoDate(date)}">${fmtDate(date)}
       ['Tags', d.tags, { muted: true }],
     ]}
   >
-    <CopyMarkdown href={`/writing/${post.id}.md`} />
+    <Share markdown={`/writing/${post.id}.md`} />
   </Label>
   <HexRow slot="meta" post={post.id} />
   {d.showToc && <PostToc slot="meta" headings={headings} numbered={d.numberSections} />}

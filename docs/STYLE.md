@@ -62,6 +62,26 @@ R posts load [scripts/theme-blog.R](../scripts/theme-blog.R) in their setup chun
 - grey shapes, UN blue `#009edb` only for the one thing to follow; other colours only where they name a thing (red PDF label, the Mac window buttons)
 - packages and functions: hexes in the order they run (`.chain`, in the same post), a box around what one function hides, grey arrows (the hexes bring the colour). Written as Markdown inside `<figure>` and `<section>`, because Quarto drops `:::` divs from the `.md`
 
+## Icons, signs, and logos
+
+Look here before adding one: use what exists, then the same source, never a new icon set. No emojis on the site.
+
+| What | Where it shows | Source |
+| --- | --- | --- |
+| UI icons | Share menu, copy button on code, ✓ after copying | [Phosphor](https://phosphoricons.com), regular weight, in [icons.ts](../src/lib/icons.ts); add a path there |
+| heart | footer | Phosphor, filled, inline in [Base.astro](../src/layouts/Base.astro) |
+| half-filled disc | light/dark switch | own drawing, [ThemeToggle.astro](../src/components/ThemeToggle.astro) |
+| envelope | home page | own drawing, [SocialIcons.astro](../src/components/SocialIcons.astro) |
+| brand logos, one colour | social icons, GitHub on project cards, `/stack/` | Simple Icons: paths in [consts.ts](../src/consts.ts), the `simple-icons` package on `/stack/` |
+| brand logos, in colour | `/stack/`, `{R}` and `{Python}` in posts | `src/assets/stack/`, downloaded by `pnpm logos` |
+| hex stickers | `{readr}` in posts, under post titles, share images | `src/assets/hex/<name>.webp` |
+| callout icons | callouts in posts | Lucide, built into `rehype-callouts` |
+| ↗ to other sites, ° to other posts | after links; ↗ also on project cards and reports | own SVG signs in [prose.css](../src/styles/prose.css) (`--sign`); the character ↗ on cards |
+| → ↓ | home page links, steps in drawings and hex chains | characters in the text font |
+
+- UI icons are 16 px and `--color-muted`, or the colour of their text; an icon has a text label or an `aria-label`
+- colour comes only from logos and hexes, never from UI icons
+
 ## Share images
 
 Every published post gets a title card ✓ (`shareImage: ./share.png`); without one, link previews show the headshot. Copy `scripts/covers/posts/import-data-r.html`, change the title and hexes, and run `pnpm cover posts/<slug>`. Something without a hex sticker gets a tile like `duckdb.svg` there. Posts in the archive don't need a card.

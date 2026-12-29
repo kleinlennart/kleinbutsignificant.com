@@ -1,5 +1,5 @@
 // Markdown copies of posts and pages for AI agents: the source text, made shorter, listed in
-// /llms.txt and behind the "Copy as Markdown" button on posts.
+// /llms.txt and behind the "Share" menu on posts.
 import type { CollectionEntry } from 'astro:content';
 import { isoDate } from './content';
 

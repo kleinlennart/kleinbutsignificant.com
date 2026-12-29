@@ -307,9 +307,7 @@
     color 120ms;
 }
 .prose .copy-code svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
+  display: block;
 }
 .prose .code-block:hover .copy-code,
 .prose .copy-code:focus-visible {

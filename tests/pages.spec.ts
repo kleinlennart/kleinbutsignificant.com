@@ -78,14 +78,24 @@ test('llms.txt lists pages that exist', async ({ request }) => {
   for (const path of paths) expect((await request.get(path)).status(), path).toBe(200);
 });
 
-test('a post copies as Markdown', async ({ page, context }) => {
+test('a post can be shared: link, link to Markdown, Markdown', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const path = await newestPost(page);
   await page.goto(path);
-  await page.getByRole('button', { name: 'Copy as Markdown' }).click();
-  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
-  const file = await page.request.get(`${path.replace(/\/$/, '')}.md`);
+  const copy = async (name: string) => {
+    await page.getByRole('button', { name: 'Share' }).click();
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+    await expect(page.locator('#share-menu')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Share' })).toBeVisible();
+    return page.evaluate(() => navigator.clipboard.readText());
+  };
+  const site = 'https://www.kleinbutsignificant.com';
+  const markdown = `${path.replace(/\/$/, '')}.md`;
+  expect(await copy('Copy link')).toBe(site + path);
+  expect(await copy('Copy link to Markdown')).toBe(site + markdown);
+  const copied = await copy('Copy as Markdown');
+  const file = await page.request.get(markdown);
   expect(copied).toBe(await file.text());
   expect(copied).toMatch(/^# /);
 });
