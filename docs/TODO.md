@@ -36,8 +36,6 @@
 - post idea: which standard errors, and when (options in `docs/research/regression-tables.md`)
 - regression tables in APA style: own post or follow-up (code in `docs/research/regression-tables.md`)
 - `reg_table()`, details left open in the regression tables post:
-    - APSA sets *Source:*, *Note:*, and *N* in italics; `reg_table()` does not
-    - negative numbers have a hyphen, not a minus sign
     - the note is only as wide as the table, so with one model it can wrap in LaTeX
 
 ## Upkeep

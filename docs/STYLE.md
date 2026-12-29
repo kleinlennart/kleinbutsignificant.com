@@ -33,17 +33,19 @@ The same thing looks the same in every post, so a new look also goes into the cu
 | What | Write in a `.qmd` | Shows |
 | --- | --- | --- |
 | R package, also `{rig}` | `{readr}`, every time ✓ | hex, braces, link |
-| other package or tool | `{uv}`, every time ✓ | logo, sans serif, link |
+| other package or tool | `{uv}`, `{Quarto}`, every time ✓ | logo, sans serif, link |
 | service | `{Docker}`, `{Overleaf}`, every time ✓ | logo, link with ↗ |
 | language | `{Python}` at the first mention; `{R}` almost never, since most posts are about R | logo |
+| file format | `{HTML}`, `{PDF}`, once, where the text is about the output | logo |
 | LaTeX package | `[biblatex]{.pkg}`, every time | sans serif; the first one links to CTAN |
 | repo | `[kleinlennart/latex-manuals](https://github.com/…)`, named like the repo | GitHub logo, link with ↗ |
 | page of a service, or file in a repo | normal link: `[TeX Live version](…)`, `[this script](…)` | ↗, no logo: it would distract |
-| tool without a logo | link at the first mention: `[TinyTeX](…)`, LaTeX, CTAN | ↗ |
+| tool without a logo | link at the first mention ✓: `[TinyTeX](…)`, LaTeX, LuaLaTeX, pdfLaTeX, CTAN | ↗ |
 | tool that every reader knows | plain: Git | |
 | number from data, version | `` `r num(x)` ``, `[2025A]{.num}` | semibold sans serif |
 | function, argument, command, option, file name | `` `read_csv()` ``, `` `\fakeverb` `` | code font |
 
+- readers see braces only around R packages. For everything else, such as `{Quarto}`, `{HTML}`, or `{Overleaf}`, they are just how the source asks for the logo, and the page shows the plain word. If the braces of a new name show up on the dev server, it needs a restart
 - in a `.md`, a LaTeX package is `<span class="pkg">biblatex</span>`
 - new R package: `src/r-packages.json`, then `pnpm hexes`. New tool or service: `TOOLS` in [rehype-r-packages.mjs](../src/plugins/rehype-r-packages.mjs) and its logo in `scripts/stack-logos.mjs`, then `pnpm logos`
 - numbers from data are computed, not typed: `` `r num(ess$people)` ``. They then show in semibold Source Sans, like in the charts; for percentages, put the sign in the code (`pct()`). Slow tests save their results as a CSV next to the post. Where words depend on a number ("five variables differ"), a `stopifnot()` in the setup chunk stops the render when it no longer holds (example: `duckdb-for-social-science.qmd`)
@@ -70,6 +72,7 @@ The same thing looks the same in every post, so a new look also goes into the cu
   - `pkg::fun()` inside functions, as in R packages; named arguments where the call isn't obvious (`models = list(…)`)
   - regression models are `lm_simple`, `lm_fe`, `lm_controls`; a cleaned dataset gets a new name instead of overwriting the old one
   - a short comment on lines a beginner can't guess, such as `options()` or what the names in a vector do
+- table titles, on the site and in LaTeX: on the left, only the number in bold (**Table 1.** Education and Trust in Politicians)
 - labels for tables and figures: outcome first, then the main variable, with hyphens (`trust-education`)
 - LaTeX in posts always names its file: ` ```{.latex filename="main.tex"} ` in a `.qmd`; in a `.md`, a bold line `**main.tex**` right before the block. R code only when readers save it as a file: `#| filename: "R/utils/reg_table.R"`
 - commands for the terminal go in a ` ```bash ` block, never in R code. The site adds a bar that says "Terminal", because learners mix it up with the R console. In the text, say where to type when it could be either: "in the terminal", "in the R console"
@@ -119,7 +122,7 @@ Look here before adding one: use what exists, then the same source, never a new 
 | half-filled disc | light/dark switch | own drawing, [ThemeToggle.astro](../src/components/ThemeToggle.astro) |
 | envelope | home page | own drawing, [SocialIcons.astro](../src/components/SocialIcons.astro) |
 | brand logos, one colour | social icons, GitHub on project cards and before links to a repo in posts, `/stack/` | Simple Icons: paths in [consts.ts](../src/consts.ts), the `simple-icons` package on `/stack/` |
-| brand logos, in colour | `/stack/`, `{R}`, `{Python}`, `{uv}`, `{Docker}`, and `{Overleaf}` in posts | `src/assets/stack/`, downloaded by `pnpm logos` |
+| brand logos, in colour | `/stack/`, `{R}`, `{Python}`, `{uv}`, `{Quarto}`, `{Docker}`, `{Overleaf}`, `{HTML}`, and `{PDF}` in posts | `src/assets/stack/`, downloaded by `pnpm logos`; the one for PDF is a Phosphor icon in red |
 | hex stickers | `{readr}` in posts, under post titles, share images | `src/assets/hex/<name>.webp`, downloaded by `pnpm hexes`; packages without one are listed in `none.json` there |
 | callout icons | callouts in posts | Lucide, built into `rehype-callouts` |
 | ↗ to other sites, ° to other posts | after links; ↗ also on project cards and reports | own SVG signs in [prose.css](../src/styles/prose.css) (`--sign`); the character ↗ on cards |

@@ -58,8 +58,8 @@ Match the checks to the edit, and run them once per round of changes, not after 
 - **None running and you need one:** `pnpm dev --background` (or `pnpm dev:public --background`). It then shows in `astro dev status`, `pnpm astro dev logs` works, and the owner can see it. Stop it with `pnpm astro dev stop` when done.
 - **Quarto posts:** the dev server renders a post's `.qmd`/`.Rmd` on every save, so with it running, just edit the file; don't also run `pnpm render` or `pnpm watch`. Look for `rendered <slug>` or `did not render` in `.astro/dev.log`. Edits made while no server ran need one more save.
 - **Is it ready?** `curl -s localhost:4321/_astro/status` returns `{"ok":true}` (dev server only).
-- **Never** start a second server (`--ignore-lock`, other ports) and never `pkill` broadly; stop only a server you started. Port 4321 is fixed (`strictPort`).
-- **Restart it** after changing `src/plugins/` or `src/r-packages.json` (`pnpm astro dev stop`, then `pnpm dev --background`), but only if you started it; otherwise ask the owner.
+- **Never** start a second server (`--ignore-lock`, other ports) and never `pkill` broadly; stop only a server you started, except for the restart below. Port 4321 is fixed (`strictPort`).
+- **Restart it** after changing `src/plugins/` or `src/r-packages.json` (`pnpm astro dev stop`, then `pnpm dev --background`, or `pnpm dev:public --background` if drafts were hidden). Do it right away, without asking, also when the owner started it: otherwise they look at an old version of the page. Say that it was restarted.
 - For a production check without touching the dev server: `pnpm build` and inspect `dist/`.
 
 ## Content (`content/` is also an Obsidian vault)

@@ -6,6 +6,20 @@ Each entry: what was decided, why, what else was considered. If a decision chang
 
 ## 2026-12-29
 
+### `{Quarto}`, `{HTML}`, and `{PDF}` with their logo
+
+Quarto is a tool like `{uv}`: logo and link at every mention. HTML and PDF get a logo only where a post is about the output. PDF has none in Simple Icons, so it is Phosphor's filled file icon in the red of the drawings. Considered: the Acrobat file icons of vscode-icons (unreadable at text size).
+
+### Table titles: bold number, plain title, on the left
+
+**Table 1.** Education and Trust in Politicians, in the PDF and on the site. Readers look for the number. The APSA manual sets the wording and the capitals, not the weight. Considered: all plain, as in the manual's example, and all bold, as in the APSR template.
+
+### Regression tables: Markdown inside, LuaLaTeX outside
+
+`reg_table()` ends with `format_tt(markdown = TRUE)`: it sets *Source:*, *Note:*, *p*, and *N* in italics and escapes special characters, in LaTeX and HTML. Negative numbers get a real minus from `scales::label_comma(style_negative = "minus")`, and fixed effects say "Yes" instead of "X". Considered: a second function with regular expressions for each format (long, and unreadable for beginners), and tabularray's `remark{}` for the labels (tinytable writes only `note{}`).
+
+The post compiles with LuaLaTeX, which the LaTeX Project [recommends for new documents](https://latex3.github.io/tagging-project/documentation/usage-instructions). pdfLaTeX, still the default in Overleaf, stops at the minus sign, so the post tells readers to switch. Considered: extra preamble lines for pdfLaTeX, and table and caption in Source Sans 3 (both made the preamble too complicated for an example).
+
 ### A Share menu on every post
 
 "Copy link" for colleagues, "Copy link to Markdown" (the `.md` address) for AI models that open links, and "Copy as Markdown" (the text) for those that don't ([Share.astro](../src/components/Share.astro)). It replaces the single "Copy as Markdown" button. The links are always the public address, also on the dev server. Considered: "Copy link for AI" as the name.
