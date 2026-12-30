@@ -21,7 +21,7 @@ The owner adds projects often and wants it quick and consistent. The agent does 
 
 ```yaml
 ---
-title: Cuisine Court              # the project's own name, styled as the project styles it (roamR, zoter)
+title: Cuisine Court              # the project's own name, styled as the project styles it; R packages in braces and quotes: "{zoter}"
 group: Fun                        # + `type: skill | package | data` for non-websites
 summary: Rank cuisines head to head and get called out when your taste goes in circles.
 years: "2026"                     # quoted string; creation year, or "2024–2026" (en dash) if worked on across years

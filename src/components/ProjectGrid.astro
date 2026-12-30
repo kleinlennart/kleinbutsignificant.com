@@ -21,7 +21,9 @@ const domain = (url?: string) => {
   const path = host.endsWith('.github.io') ? pathname.replace(/\/$/, '') : '';
   return host.replace(/^www\./, '') + path;
 };
-const isGitHub = (url?: string) => Boolean(url) && new URL(url!).host === 'github.com';
+// GitHub logo: repos and GitHub Pages sites
+const isGitHub = (url?: string) =>
+  Boolean(url) && /(^|\.)github\.(com|io)$/.test(new URL(url!).host);
 const githubIcon = SOCIAL.find((s) => s.label === 'GitHub')?.icon;
 const hasBody = (p: CollectionEntry<'projects'>) =>
   Boolean(p.body?.replace(/<!--[\s\S]*?-->/g, '').trim());

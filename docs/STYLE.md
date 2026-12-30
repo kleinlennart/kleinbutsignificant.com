@@ -74,7 +74,7 @@ The same thing looks the same in every post, so a new look also goes into the cu
   - a short comment on lines a beginner can't guess, such as `options()` or what the names in a vector do
 - table titles, on the site and in LaTeX: on the left, only the number in bold (**Table 1.** Education and Trust in Politicians)
 - labels for tables and figures: outcome first, then the main variable, with hyphens (`trust-education`)
-- LaTeX in posts always names its file: ` ```{.latex filename="main.tex"} ` in a `.qmd`; in a `.md`, a bold line `**main.tex**` right before the block. R code only when readers save it as a file: `#| filename: "R/utils/reg_table.R"`
+- LaTeX in posts always names its file: ` ```{.latex filename="main.tex"} ` in a `.qmd`; in a `.md`, a bold line `**main.tex**` right before the block. R code only when readers save it as a file: `#| filename: "R/utils/regression_table.R"`
 - commands for the terminal go in a ` ```bash ` block, never in R code. The site adds a bar that says "Terminal", because learners mix it up with the R console. In the text, say where to type when it could be either: "in the terminal", "in the R console"
 
 ### Before publishing
@@ -121,7 +121,7 @@ Look here before adding one: use what exists, then the same source, never a new 
 | heart | footer | Phosphor, filled, inline in [Base.astro](../src/layouts/Base.astro) |
 | half-filled disc | light/dark switch | own drawing, [ThemeToggle.astro](../src/components/ThemeToggle.astro) |
 | envelope | home page | own drawing, [SocialIcons.astro](../src/components/SocialIcons.astro) |
-| brand logos, one colour | social icons, GitHub on project cards and before links to a repo in posts, `/stack/` | Simple Icons: paths in [consts.ts](../src/consts.ts), the `simple-icons` package on `/stack/` |
+| brand logos, one colour | social icons, GitHub on project cards (repos and `github.io` sites) and before links to a repo in posts, `/stack/` | Simple Icons: paths in [consts.ts](../src/consts.ts), the `simple-icons` package on `/stack/` |
 | brand logos, in colour | `/stack/`, `{R}`, `{Python}`, `{uv}`, `{Quarto}`, `{Docker}`, `{Overleaf}`, `{HTML}`, and `{PDF}` in posts | `src/assets/stack/`, downloaded by `pnpm logos`; the one for PDF is a Phosphor icon in red |
 | hex stickers | `{readr}` in posts, under post titles, share images | `src/assets/hex/<name>.webp`, downloaded by `pnpm hexes`; packages without one are listed in `none.json` there |
 | callout icons | callouts in posts | Lucide, built into `rehype-callouts` |
@@ -137,6 +137,7 @@ Every published post gets a title card ✓ (`shareImage: ./share.png`); without 
 
 ## Project covers
 
+- Titles of R packages have braces, as in posts: `title: "{papertable}"`. Without the quotes, the build fails.
 - Screenshots where the project has a site worth showing (16:10, 2880×1800): `pnpm shot <slug> <url>` (1440×900 at 2×, light mode).
 - Otherwise a made cover: `scripts/covers/<slug>.html`, rendered with `pnpm cover <slug>` to `content/projects/images/<slug>.png` (headless Chrome).
 - Every made cover links `scripts/covers/cover.css` and uses its tokens: background `#f5f4f2` (same as the Fun covers), white tiles with the shared shadow, Source Sans 3 for the name, `.line` bars for abstract text. Don't hard-code new colours there; add a token if one is missing.
