@@ -35,7 +35,7 @@
 - post idea: checking a regression model before reporting it, with `performance::check_model()`
 - post idea: which standard errors, and when (options in `docs/research/regression-tables.md`)
 - regression tables in APA style: own post or follow-up (code in `docs/research/regression-tables.md`)
-- `reg_table()`, details left open in the regression tables post:
+- `regression_table()`, details left open in the regression tables post:
     - the note is only as wide as the table, so with one model it can wrap in LaTeX
 
 ## Upkeep

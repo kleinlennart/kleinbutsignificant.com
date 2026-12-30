@@ -1,7 +1,7 @@
 // A code block with a file name gets a header bar (src/styles/prose.css). In a .qmd, write
 //   ```{.latex filename="main.tex"}
 // which Quarto turns into a bold line before the code; in a .md, write that line: **main.tex**
-// or, for a chunk that runs, `#| filename: "R/utils/reg_table.R"`. The bar also names the language, so LaTeX
+// or, for a chunk that runs, `#| filename: "R/utils/regression_table.R"`. The bar also names the language, so LaTeX
 // doesn't pass for R code.
 // Shell code without a file name is typed into a terminal, not the R console: its bar says "Terminal".
 const LABELS = { latex: 'LaTeX', tex: 'LaTeX', r: 'R', bash: 'Bash', sh: 'Bash' };

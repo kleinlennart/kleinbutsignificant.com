@@ -3,7 +3,7 @@
 options(modelsummary_format_numeric_latex = "plain")
 
 # One style for every regression table in the project
-reg_table <- function(
+regression_table <- function(
   models,
   labels,
   note,

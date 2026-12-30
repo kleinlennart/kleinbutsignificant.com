@@ -288,12 +288,17 @@ export const CLUSTERS: Cluster[] = [
   {
     title: 'Report',
     post: 'regression-tables-r',
-    postHexes: ['fixest', 'modelsummary', 'tinytable', 'LaTeX', 'Quarto'],
+    postHexes: ['papertable', 'fixest', 'modelsummary', 'tinytable', 'LaTeX', 'Quarto'],
     picks: [
       {
         name: 'modelsummary',
         job: 'regression tables',
         goesWith: ['tinytable', 'Quarto'],
+      },
+      {
+        name: 'papertable',
+        job: 'regression tables',
+        goesWith: ['modelsummary', 'tinytable', 'LaTeX', 'Quarto'],
       },
       {
         name: 'tinytable',

@@ -1,4 +1,4 @@
-# Does reg_table() (content/writing/regression-tables-r/reg_table.R) reach a LaTeX paper without edits?
+# Does regression_table() (content/writing/regression-tables-r/regression_table.R) reach a LaTeX paper without edits?
 #   Rscript scripts/test-regression-tables.R [--save]
 # Runs the code of the post itself on ESS round 11 (data/ess/ESS11e04_3.sav, not in git), saves the
 # table as .tex, and compiles the post's own LaTeX code with LuaLaTeX in a temporary folder.
@@ -8,7 +8,7 @@ code <- tempfile(fileext = ".R")
 invisible(knitr::purl(file.path(post, "regression-tables-r.qmd"), output = code, quiet = TRUE))
 setwd(post) # as when Quarto renders it
 suppressPackageStartupMessages({
-  source(file.path(post, "reg_table.R"), encoding = "UTF-8") # purl() leaves out code from `file`
+  source(file.path(post, "regression_table.R"), encoding = "UTF-8") # purl() leaves out code from `file`
   source(code, encoding = "UTF-8")
 })
 

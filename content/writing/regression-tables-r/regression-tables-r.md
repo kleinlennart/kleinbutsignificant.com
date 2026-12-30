@@ -1,7 +1,7 @@
 ---
 title: From Model to Regression Table
 date: 2026-12-28T21:28Z
-updated: '2026-12-29'
+updated: '2026-12-30'
 description: >-
   How to turn regression models into clean tables for a LaTeX paper and a
   website, straight from R and without editing by hand
@@ -33,6 +33,8 @@ A regression table in your paper should come straight from the model. When the d
 
 This takes two packages and one short function: {modelsummary} turns models into a table, and {tinytable} styles and saves it. The function keeps your style in one place, so every table in the paper looks the same.
 
+If you don't want to write the function yourself, use {papertable}: it does [the same and more](#the-same-as-a-package).
+
 This is how they fit together:
 
 <figure class="chain">
@@ -50,7 +52,7 @@ fit the model
 <section class="chain-box">
 <!-- lint-ignore function-link -->
 
-**`reg_table()`** the one function you write
+**`regression_table()`** the one function you write
 
 <section class="chain-step">
 
@@ -229,7 +231,7 @@ Check the journal's own guidelines as well. Stars, notes, and their order go int
 
 ## One function for every table
 
-**R/utils/reg_table.R**
+**R/utils/regression_table.R**
 
 ``` r
 # For PDFs from Quarto: write 0.066, not \num{0.066}.
@@ -237,7 +239,7 @@ Check the journal's own guidelines as well. Stars, notes, and their order go int
 options(modelsummary_format_numeric_latex = "plain")
 
 # One style for every regression table in the project
-reg_table <- function(
+regression_table <- function(
   models,
   labels,
   note,
@@ -288,11 +290,11 @@ my-paper/
 ├── my-paper.Rproj
 ├── data/
 ├── R/
-│   ├── 01-import.R         # the data step
-│   ├── 02-tables.R         # models and tables
+│   ├── 01-import.R             # the data step
+│   ├── 02-tables.R             # models and tables
 │   └── utils/
-│       └── reg_table.R     # the function
-├── tables/                 # made by 02-tables.R
+│       └── regression_table.R  # the function
+├── tables/                     # made by 02-tables.R
 │   └── trust-education.tex
 ├── sections/
 │   └── 03-results.tex
@@ -302,7 +304,7 @@ my-paper/
 What goes into `data/` is in [Getting Data into R](../import-data-r/). Load the function at the top of `02-tables.R`:
 
 ``` r
-source(here::here("R/utils/reg_table.R"))
+source(here::here("R/utils/regression_table.R"))
 ```
 
 Then make the first table:
@@ -317,7 +319,7 @@ labels <- c(
 ess_source <-
   "*Source:* European Social Survey, round 11."
 
-reg_table(
+regression_table(
   models = list("(1)" = lm_simple), # column title = model
   labels = labels,
   note = c(
@@ -386,7 +388,7 @@ models <- list(
   "(3)" = lm_controls
 )
 
-trust_table <- reg_table(
+trust_table <- regression_table(
   models = models,
   labels = labels,
   note = c(
@@ -578,6 +580,43 @@ source(here::here("R/02-tables.R"))
 ```
 
 Make sure to rerun in a clean, fresh R session.
+
+## The same as a package
+
+<!-- lint-ignore function-link -->
+
+`regression_table()` is short, so that you can read it and change it. {papertable} does the same and much more. Its [`reg_table()`](https://kleinlennart.github.io/papertable/reference/reg_table.html) takes the same arguments:
+
+``` r
+# install.packages("pak")
+pak::pak("kleinlennart/papertable")
+library(papertable)
+
+trust_table <- reg_table(
+  models = models,
+  labels = labels,
+  note = c(
+    ess_source,
+    "*Note:* OLS. Standard errors clustered by country."
+  ),
+  rows = c("FE: cntry" = "Country fixed effects"),
+  vcov = ~cntry
+)
+save_tex(
+  trust_table,
+  here::here("tables/trust-education.tex")
+)
+```
+
+It also points out what could confuse your readers. If you fit the three models to `ess` instead of `model_dat`, it says:
+
+``` text
+! The models don't use the same observations: 48,462 in
+  "(1)" and "(2)"; 48,147 in "(3)". [different-samples]
+ℹ Values are missing in: `age` (315).
+```
+
+It names misspelled labels, too. For categorical variables, it adds the reference category, and [`desc_table()`](https://kleinlennart.github.io/papertable/reference/desc_table.html) describes the sample with the same [`labels`](#labels). The file from [`save_tex()`](https://kleinlennart.github.io/papertable/reference/save_tex.html) also compiles with pdfLaTeX.
 
 [^1]: The models here are unweighted to keep the code short. For a real analysis, the ESS [asks you to use weights](https://www.europeansocialsurvey.org/methodology/ess-methodology/data-processing-and-archiving/weighting): keep `anweight` in the data and add `weights = anweight` to [`lm()`](https://rdrr.io/r/stats/lm.html). It matters: the coefficient in this first model drops from <span class="num">0.066</span> to <span class="num">0.040</span>.
 

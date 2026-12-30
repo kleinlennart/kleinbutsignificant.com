@@ -1,6 +1,6 @@
 # Regression tables from lm()
 
-What is the simplest current way to get a regression table from R into a LaTeX paper and onto a website, without editing it by hand? Checked on 2026-12-28, typography on 2026-12-29. The LaTeX route is tested with [test-regression-tables.R](../../scripts/test-regression-tables.R); the function is [reg_table.R](../../content/writing/regression-tables-r/reg_table.R).
+What is the simplest current way to get a regression table from R into a LaTeX paper and onto a website, without editing it by hand? Checked on 2026-12-28, typography on 2026-12-29. The LaTeX route is tested with [test-regression-tables.R](../../scripts/test-regression-tables.R); the function is [regression_table.R](../../content/writing/regression-tables-r/regression_table.R).
 
 **Short answer:** {modelsummary} makes the table, {tinytable} (its default backend) styles and saves it, and the paper reads the file with `\input{}`. One small function holds the style.
 
@@ -40,10 +40,10 @@ Versions on CRAN and downloads in the last month (cranlogs):
 - arXiv: LuaLaTeX was only being considered in [November 2025](https://blog.arxiv.org/2025/11/05/attention-authors-updates-for-bib-file-processing-and-tex-in-arxiv-submissions). From a search excerpt.
 - `\label` before `\caption` makes `\ref` print the section number.
 - `modelsummary()` does not escape `%` in notes. "95% CI" then comments out the rest of the line, and LaTeX stops with "File ended while scanning use of \environment talltblr". `format_tt()` fixes it, with `escape = TRUE` or `markdown = TRUE`.
-- In a Quarto PDF, modelsummary knows the target is LaTeX, wraps numbers in `\num{}`, and escapes by itself. Together with `format_tt(escape = TRUE)` the table then prints "\num{-5.34}". So `reg_table()` sets `escape = FALSE` and `modelsummary_format_numeric_latex = "plain"`, and only tinytable escapes (since 2026-12-29 through `markdown = TRUE`).
+- In a Quarto PDF, modelsummary knows the target is LaTeX, wraps numbers in `\num{}`, and escapes by itself. Together with `format_tt(escape = TRUE)` the table then prints "\num{-5.34}". So `regression_table()` sets `escape = FALSE` and `modelsummary_format_numeric_latex = "plain"`, and only tinytable escapes (since 2026-12-29 through `markdown = TRUE`).
 - One Quarto file gives HTML and PDF (LuaLaTeX and pdfLaTeX) with the caption, the number, and `@tbl-` references. No preamble needed: tinytable adds it.
 - With `stars = c(...)` alone, the star note comes first, which is the wrong order for APSA. With `estimate = "{estimate}{stars}"`, modelsummary writes no star note, and the function adds its own at the end.
-- `gof_map` also filters the rows of `gof_function`: they need an entry there. `reg_table()` writes it from `rows`.
+- `gof_map` also filters the rows of `gof_function`: they need an entry there. `regression_table()` writes it from `rows`.
 - `coef_map` skips names that are in no model, without a warning: one `labels` works for all tables, but a typo goes unnoticed.
 - `save_tt()` does not create the folder.
 - `modelsummary_format_numeric_latex = "plain"` only matters in a Quarto PDF: without it, `format_tt(escape = TRUE)` prints `\num{0.066}` as text. A `.tex` file from `save_tt()` is the same with and without it.
@@ -82,7 +82,7 @@ Most are computed by {sandwich}, which modelsummary only suggests, so it has to 
 
 ## For another time: APA style
 
-Left out of the post, because the switch made `reg_table()` too complicated for a guide. It worked in HTML, pdfLaTeX, and LuaLaTeX. An argument `apa = FALSE`, and in `modelsummary()`:
+Left out of the post, because the switch made `regression_table()` too complicated for a guide. It worked in HTML, pdfLaTeX, and LuaLaTeX. An argument `apa = FALSE`, and in `modelsummary()`:
 
 ```r
 estimate = if (apa) "estimate" else "{estimate}{stars}",
@@ -92,7 +92,7 @@ notes = as.list(c(note, if (!apa) stars_note)),
 fmt = fmt_decimal(digits = digits, pdigits = 3),
 ```
 
-The note then needs "95% CI in brackets, p in parentheses." First check APA's rules in the manual itself. A second function, `reg_table_apa()`, may be easier to read than the switch.
+The note then needs "95% CI in brackets, p in parentheses." First check APA's rules in the manual itself. A second function, `regression_table_apa()`, may be easier to read than the switch.
 
 ## Docs for agents
 

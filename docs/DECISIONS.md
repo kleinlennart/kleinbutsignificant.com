@@ -4,6 +4,12 @@ Why the site is the way it is, newest first. One entry per choice someone could 
 
 Each entry: what was decided, why, what else was considered. If a decision changes, add a new entry and mark the old one as replaced.
 
+## 2026-12-30
+
+### The regression tables post keeps its own function, and points to {papertable}
+
+The post teaches `regression_table()`, renamed from `reg_table()`, because the package has a function with that name. A line in the introduction and a section at the end lead to [{papertable}](https://github.com/kleinlennart/papertable), which does more. Its code there is shown but not run, so the site doesn't need the package. Considered: building the post on the package (a rewrite, and the reader no longer sees how it works), and a footnote (easy to miss).
+
 ## 2026-12-29
 
 ### `{Quarto}`, `{HTML}`, and `{PDF}` with their logo

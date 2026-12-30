@@ -32,6 +32,7 @@
   "ordinal": "https://cran.r-project.org/package=ordinal",
   "pak": "https://pak.r-lib.org",
   "paletteer": "https://emilhvitfeldt.github.io/paletteer/",
+  "papertable": "https://kleinlennart.github.io/papertable/",
   "parameters": "https://easystats.github.io/parameters/",
   "performance": "https://easystats.github.io/performance/",
   "purrr": "https://purrr.tidyverse.org",
